@@ -20,12 +20,27 @@ This repository contains the static portfolio site for `nitishprasad.com`, inclu
 - crawler discovery files: `robots.txt`, `sitemap.xml`, and `llms.txt`
 - supporting assets, diagrams, blogs, and legal pages
 
+## Editing the recruiter-facing pages
+
+Home, Amplify, SproutRoute, Sprout Math, Resume, About, and the AI OS stub are generated. Edit the copy in `content/*.json`, never the HTML:
+
+```bash
+npm run build        # render content/*.json into the seven pages (templates in scripts/templates.mjs, styles in site.css)
+npm run resume:pdf   # after changing content/resume.json: print resume.html to downloads/Nitish_Prasad_Resume.pdf
+npm test             # fails if a page or the PDF is out of date with its content
+```
+
+- Images and videos render only when the file exists, so you can add a slot to the JSON before the asset is ready. Drop the file at the listed `src` and rebuild.
+- Optional sections that are empty or `null`, such as Amplify's `innovation` (Agentic Oncall) or About's "Where I'm from", stay hidden until they have text.
+- The resume PDF uses local Chrome. Set `CHROME_PATH` if Chrome isn't in `/Applications`.
+- The labs and technical case studies still use `platform-system.css` and `founder-system.css`. They are linked only from the footer's Labs page.
+
 ## Tech Stack
 
 - static HTML
 - CSS
 - small native JavaScript in `founder-system.js` for navigation and printing
-- a local, source-linked portfolio guide in `recruiter-assistant.js`; no model calls or chat storage
+- `recruiter-assistant.js` (portfolio guide): not loaded on any page until it is re-grounded on the revamped content
 
 ## Run
 

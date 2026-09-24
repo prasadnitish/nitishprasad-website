@@ -1,0 +1,41 @@
+{
+  "title": "Nitish Prasad · Senior Product Manager, Amazon",
+  "description": "Senior Product Manager at Amazon. I own seller incentive programs that drive $16B+ in annual sales, and I build products, including Amplify for ~1,600 account managers.",
+  "path": "/",
+  "meta": "Senior Product Manager · Amazon · Bellevue, WA",
+  "headline": "I own seller fee and incentive programs at Amazon, and I build products myself.",
+  "spec": [
+    {
+      "label": "Seller programs",
+      "value": "$16B+",
+      "caption": "Annual sales driven by the three incentive programs I own."
+    },
+    {
+      "label": "Amplify",
+      "value": "45 → 5 min",
+      "caption": "Average seller-call prep in a 10-account-manager study. Primary seller-insights tool for ~1,600 account managers.",
+      "bar": { "before": 45, "after": 5, "unit": "min" }
+    }
+  ],
+  "sub": "10+ years at Amazon across marketplaces and payments. Looking for Principal / Staff IC ownership of a product area.",
+  "programs": {
+    "intro": "Three programs I own, driving $16B+ in annual sales (GMS).",
+    "items": [
+      {
+        "name": "Value-Based Incentives",
+        "line": "Rewards sellers for launching in-demand products. In an A/B test, sellers in the treatment group added 171% more products than the control group and saw 41% higher sales."
+      },
+      {
+        "name": "FBA Jumpstart",
+        "line": "Lets sellers test new products in one region before a national launch."
+      },
+      {
+        "name": "High-ASP Incentives",
+        "line": "Removes structural barriers so sellers of products priced over $50 bring new products into FBA."
+      }
+    ]
+  },
+  "domains": ["Marketplaces", "Seller incentives", "Payments", "AI in operational workflows", "0→1 builds"],
+  "buildsWith": "I build with React, Node, Swift, and Python.",
+  "contact": "Hiring for a product area?"
+}

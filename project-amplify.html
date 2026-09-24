@@ -2,146 +2,47 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amplify: from seller signals to a useful next action | Nitish Prasad</title>
-<meta name="description" content="How Nitish Prasad built Amplify for Amazon account managers, recovered after losing a sponsor, and reduced preparation from 45 to 5 minutes in a 10-person study.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amplify: seller-call prep for Amazon account managers | Nitish Prasad</title>
+<meta name="description" content="Amplify is the primary seller-insights tool for ~1,600 Amazon account managers. Average seller-call prep fell from 45 to 5 minutes.">
 <link rel="canonical" href="https://www.nitishprasad.com/project-amplify">
-<link rel="icon" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="platform-system.css?v=20260908">
-<link rel="stylesheet" href="founder-system.css?v=20260909">
-<link rel="stylesheet" href="recruiter-assistant.css?v=20260908">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Amplify: from seller signals to a useful next action | Nitish Prasad">
-<meta property="og:description" content="How Nitish Prasad built Amplify for Amazon account managers, recovered after losing a sponsor, and reduced preparation from 45 to 5 minutes in a 10-person study.">
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nitish Prasad">
 <meta property="og:url" content="https://www.nitishprasad.com/project-amplify">
+<meta property="og:title" content="Amplify: seller-call prep for Amazon account managers | Nitish Prasad">
+<meta property="og:description" content="Amplify is the primary seller-insights tool for ~1,600 Amazon account managers. Average seller-call prep fell from 45 to 5 minutes.">
 <meta property="og:image" content="https://www.nitishprasad.com/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=799333171f">
 </head>
-<body class="founder-site founder-case">
+<body class="founder-site site">
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="platform-nav">
-    <a class="platform-brand" href="index.html" aria-label="Nitish Prasad, home">
-<strong>Nitish Prasad</strong>
-</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
-      <a href="index.html#work">Work</a>
-<a href="about.html">About</a>
-<a class="nav-cta" href="resume.html">Resume <span aria-hidden="true">↗</span>
-</a>
-    </nav>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">Nitish Prasad</a>
+    <nav class="primary-nav" aria-label="Primary"><a href="index.html#work" aria-current="page">Work</a><a href="about.html">About</a><a class="nav-cta" href="resume.html">Resume</a></nav>
+  </div>
+</header>
+<main id="main" class="case">
+  <header class="case-head wrap">
+    <p class="meta-line"><a href="index.html#work">Work</a> <span aria-hidden="true">/</span> Amazon · Internal tool</p>
+    <h1>Amplify</h1>
+    <p class="case-lede">Seller-call prep for ~1,600 Amazon account managers. Average prep time fell from 45 to 5 minutes.</p>
+    <dl class="meta-row"><div><dt>Role</dt><dd>Senior PM. Found the problem, wrote the PR-FAQ, built it</dd></div><div><dt>Timeframe</dt><dd>2025–</dd></div><div><dt>Context</dt><dd>Amazon internal tool. Launched in North America; European engineering adapted it</dd></div><div><dt>Access</dt><dd>Internal. No public link or screenshots</dd></div></dl>
+    
   </header>
-<main id="main" class="case-container">
-<section class="case-intro">
-<p class="kicker">Amazon · Senior PM · Current role since May 2025</p>
-<h1>Amplify.<br>Less preparation.<br>A clearer next action.</h1>
-<p class="case-lead">Account managers had seller data, dashboards, and playbooks. They still had to piece together what mattered before each call. I built a seller-insights product around that work.</p>
-<dl class="case-facts">
-<div>
-<dt>Customer</dt>
-<dd>NA/EU marketplace account managers</dd>
-</div>
-<div>
-<dt>Rollout reach</dt>
-<dd>Approximately 1,600 account managers</dd>
-</div>
-<div>
-<dt>Measured preparation time</dt>
-<dd>45 → 5 minutes<br>
-<small>Study of 10 account managers</small>
-</dd>
-</div>
-</dl>
-<div class="button-row">
-<a class="button red" href="#quick-read">Read the decisions ↓</a>
-<a class="text-link" href="#artifact">See the workflow ↓</a>
-</div>
-</section>
-<section class="case-chapter" id="quick-read">
-<div class="chapter-label">01 / Customer and decision</div>
-<div>
-<h2>I changed the brief from reporting to preparation.</h2>
-<p>The original request was a dashboard aggregating seller signals. Account managers already had dashboards, tribal knowledge, and ad hoc requests to business teams. They needed help deciding what to do next.</p>
-<p>I chose a preparation workflow: bring seller context, recommended actions, and supporting evidence together. A reporting-only product would still have left the account manager doing the synthesis.</p>
-<div class="case-callout">
-<strong>The approach I set aside</strong>
-<p>Another reporting surface as the whole solution. I kept the focus on preparing for seller conversations and prioritizing actions.</p>
-</div>
-</div>
-</section>
-<section class="case-chapter" id="what-this-proves">
-<div class="chapter-label">02 / Ownership and rollout</div>
-<div>
-<h2>I built it, then worked with regional teams to launch.</h2>
-<p>I identified the problem, conceptualized the solution, wrote the PR-FAQ, advocated for it with leadership, and built the tool using AI-assisted coding. I partnered with North American data engineering on the pipelines and launched in North America.</p>
-<p>Amplify became the primary seller-insights tool for account managers across the North American and European third-party marketplaces. European engineering adapted it for Europe.</p>
-</div>
-</section>
-<section class="case-chapter" id="what-broke">
-<div class="chapter-label">03 / What went wrong</div>
-<div>
-<h2>I failed to revalidate a new sponsor’s commitment.</h2>
-<p>Our anchor customer changed leaders shortly before the PR-FAQ review. I did not confirm the new leader’s decision criteria and support. The customer withdrew during the review.</p>
-<p>I formed a cross-functional working group, sent weekly updates on decisions and risks, and expanded the pilot to two other account-management teams. Those pilots also revealed campaign workflow gaps, which informed a campaign-performance module. The original customer later returned and asked us to launch.</p>
-<p>Adoption slipped three months. I now brief material stakeholders before a formal review, especially after a leadership change, and confirm their concerns and commitment.</p>
-</div>
-</section>
-<section class="case-chapter" id="evidence">
-<div class="chapter-label">04 / Results</div>
-<div>
-<h2>Average preparation fell from 45 to 5 minutes.</h2>
-<p>A before-and-after time-and-motion study involving <strong>10 account managers</strong> measured average seller-call preparation falling from <strong>45 to 5 minutes</strong>, an 89% reduction.</p>
-<p>Amplify became the primary seller-insights tool for approximately 1,600 account managers across North America and Europe.</p>
-<div class="case-callout">
-<strong>Supporting operational evidence</strong>
-<p>Sub-500ms P95 latency. Monthly production inference spend fell from $3,000 to $250, a 92% reduction at the same workload, while recommendation and email quality stayed above release thresholds.</p>
-</div>
-</div>
-</section>
-<section class="case-chapter" id="tradeoffs">
-<div class="chapter-label">05 / Product tradeoffs</div>
-<div>
-<h2>Make recommendations fast enough to use and clear enough to question.</h2>
-<p>I used deterministic rules for eligibility, permissions, freshness, and routing. Models synthesized and explained the evidence. Pre-computation, task-specific models, and batch processing reduced the need for live generation on every request.</p>
-<p>These choices supported the account manager’s workflow and the product’s operating cost. They were implementation decisions in service of a useful recommendation.</p>
-<details id="architecture">
-<summary>Technical detail: how a recommendation reaches the account manager</summary>
-<p>The workflow combines structured seller signals with policy and playbook context. The service checks permissions, seller state, eligibility, and freshness before retrieval and selective generation. The interface presents the recommended action, its evidence, and a feedback path.</p>
-</details>
-</div>
-</section>
-<section class="case-chapter" id="artifact">
-<div class="chapter-label">06 / Workflow illustration</div>
-<div>
-<h2>From a seller signal to a conversation.</h2>
-<p>An account manager preparing for a seller call needs to know what deserves attention, why it matters, and who can help. This reconstructed catalog-recovery example shows how those pieces fit together.</p>
-<figure class="amplify-workflow">
-<img src="assets/amplify-workflow.svg" width="440" height="794" loading="lazy" alt="Illustrative catalog-recovery workflow: a blocking catalog defect and rising revenue impact lead to a matching remediation playbook; the account manager prioritizes resolving the defect with a catalog specialist before discussing expansion.">
-<figcaption>Illustrative reconstruction based on anonymized workflow notes.</figcaption>
-</figure>
-<h3>What changed for the account manager</h3>
-<p>Instead of piecing together signals and searching for the relevant playbook, the account manager gets a recommended action with supporting context. They can review the evidence and prepare the seller conversation.</p>
-<details><summary>About this illustration</summary><p>I reconstructed this example to explain the workflow while protecting Amazon’s internal product details. The catalog-recovery scenario comes from the <a href="demos/amplify/artifacts/workflow-states.json">anonymized workflow notes</a>. The <a href="demos/amplify/artifacts/manifest.json">source manifest</a> records their provenance.</p></details>
-<p><a class="text-link" href="index.html#work">Back to selected work →</a></p>
-</div>
-</section>
-<div data-portfolio-guide></div>
+  <section class="case-section" aria-labelledby="the-problem"><div class="wrap case-grid"><h2 id="the-problem">The problem</h2><div class="case-body"><p>Marketplace account managers had seller data, dashboards, and playbooks. Before each seller call they still had to piece together what mattered and decide what to do.</p></div></div></section><section class="case-section" aria-labelledby="why-it-mattered"><div class="wrap case-grid"><h2 id="why-it-mattered">Why it mattered</h2><div class="case-body"><p>Account managers felt it on every call: preparation averaged 45 minutes in a 10-person time study.</p><p>The original request was a dashboard aggregating seller signals. They already had dashboards. Another reporting surface would have left them doing the same synthesis.</p></div></div></section><section class="case-section" aria-labelledby="what-i-did"><div class="wrap case-grid"><h2 id="what-i-did">What I did</h2><div class="case-body"><ul><li>Changed the brief from reporting to preparation. Amplify brings seller context, a recommended action, and the evidence behind it into one place.</li><li>Rules decide, models explain. Deterministic rules handle eligibility, permissions, freshness, and routing; models synthesize and explain the evidence.</li><li>Precompute instead of generating live. Pre-computation, task-specific models, and batch processing keep it fast and cheap.</li></ul><p>I wrote the PR-FAQ, made the case to leadership, and built it with AI-assisted coding. North American data engineering built the pipelines for the NA launch; European engineering adapted it for Europe.</p><details class="disclosure"><summary>How a recommendation is produced</summary><p>The workflow combines structured seller signals with policy and playbook context. The service checks permissions, seller state, eligibility, and freshness before retrieval and selective generation. The interface shows the recommended action, its evidence, and a feedback path.</p></details></div></div></section><section class="case-section" aria-labelledby="what-went-wrong"><div class="wrap case-grid"><h2 id="what-went-wrong">What went wrong</h2><div class="case-body"><p>Our anchor customer changed leaders shortly before the PR-FAQ review. I didn&#39;t confirm the new leader&#39;s decision criteria and support, and the customer withdrew during the review.</p><p>I formed a cross-functional working group, sent weekly updates on decisions and risks, and expanded the pilot to two other account-management teams. Those pilots exposed gaps in the campaign workflow, which became a campaign-performance module. The original customer came back and asked us to launch.</p><p>Adoption slipped three months. I now brief key stakeholders before any formal review, especially after a leadership change.</p></div></div></section><section class="case-section" aria-labelledby="stack"><div class="wrap case-grid"><h2 id="stack">Stack</h2><div class="case-body"><p>Rules engine with task-specific models, precomputed and batch generation, built with AI-assisted coding.</p></div></div></section><section class="case-section" aria-labelledby="proof"><div class="wrap case-grid"><h2 id="proof">Proof</h2><div class="case-body"><dl class="proof-grid"><div><dt>NA/EU account managers</dt><dd class="proof-value">~1,600</dd><dd class="proof-basis">Primary seller-insights tool</dd></div><div><dt>Average seller-call prep (−89%)</dt><dd class="proof-value">45 → 5 min</dd><dd class="proof-basis">Before-and-after time study, 10 account managers</dd></div><div><dt>P95 latency</dt><dd class="proof-value">&lt; 500 ms</dd><dd class="proof-basis">Production</dd></div><div><dt>Monthly inference spend (−92%)</dt><dd class="proof-value">$3,000 → $250</dd><dd class="proof-basis">Same workload; recommendation and email quality stayed above release thresholds</dd></div></dl></div></div></section>
+  <nav class="wrap case-foot" aria-label="Case study"><a class="text-link" href="index.html#work"><span aria-hidden="true">←</span> Back to work</a></nav>
 </main>
-<footer class="platform-footer">
-<span>© 2026 Nitish Prasad</span>
-<nav aria-label="Footer">
-<a href="enterprise-ai-platform.html">AI Platform</a>
-<a href="archive.html">All work</a>
-<a href="portfolio-privacy.html">Privacy</a>
-<a href="terms.html">Terms</a>
-</nav>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 Nitish Prasad</p>
+    <nav aria-label="Footer"><a href="mailto:hello@nitishprasad.com">Email</a><a href="https://www.linkedin.com/in/nitishprasad/" target="_blank" rel="noopener">LinkedIn</a><a href="archive.html">Labs</a><a href="portfolio-privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  </div>
 </footer>
-<script src="founder-system.js" defer>
-</script>
-<script src="recruiter-assistant.js?v=20260909-2" defer>
-</script>
 </body>
 </html>

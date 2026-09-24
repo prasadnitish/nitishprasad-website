@@ -1,0 +1,183 @@
+{
+  "slug": "project-sproutmath",
+  "title": "Sprout Math: offline math practice for kids | Nitish Prasad",
+  "description": "Sprout Math is an offline iOS math practice app for kids. No accounts, ads, or analytics; progress stays on the device. Designed and built by Nitish Prasad.",
+  "path": "/project-sproutmath",
+  "ogImage": "og-sproutmath.png",
+  "name": "Sprout Math",
+  "context": "Independent product · Native iOS",
+  "headline": "Short, offline math practice for kids. No accounts, ads, or analytics, and progress stays on the device.",
+  "meta": [
+    {
+      "label": "Role",
+      "value": "Designed and built it, 0→1"
+    },
+    {
+      "label": "Context",
+      "value": "Independent product for children and parents"
+    },
+    {
+      "label": "Status",
+      "value": "iOS beta on TestFlight"
+    },
+    {
+      "label": "Privacy",
+      "value": "No accounts, ads, analytics, or subscriptions"
+    }
+  ],
+  "links": [
+    {
+      "label": "sproutmath.app",
+      "href": "https://sproutmath.app",
+      "external": true
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/prasadnitish/mathquest-kids",
+      "external": true
+    }
+  ],
+  "tile": {
+    "meta": "Independent · iOS beta on TestFlight",
+    "line": "Short, offline math practice for kids, with no accounts or ads.",
+    "image": {
+      "src": "assets/mathquest/candyland-background.webp",
+      "aspect": "16/10",
+      "alt": "Candyland, one of Sprout Math's six visual worlds",
+      "position": "center 30%"
+    },
+    "links": [
+      {
+        "label": "sproutmath.app",
+        "href": "https://sproutmath.app",
+        "external": true
+      }
+    ]
+  },
+  "proofFirst": true,
+  "storyboard": {
+    "heading": "A tour of the app",
+    "video": {
+      "type": "video",
+      "src": "assets/video/sproutmath-storyboard.mp4",
+      "poster": "assets/video/sproutmath-storyboard.jpg",
+      "aspect": "9/16",
+      "alt": "Sprout Math walkthrough: themes, quest maps, question types, narration, parent controls, and privacy"
+    },
+    "beats": [
+      {
+        "title": "A magical adventure",
+        "body": "",
+        "media": []
+      },
+      {
+        "title": "Themes",
+        "body": "Six visual worlds to practice in.",
+        "media": [
+          {
+            "src": "assets/mathquest/candyland-background.webp",
+            "aspect": "3/4",
+            "alt": "Candyland visual world",
+            "caption": "Candyland"
+          },
+          {
+            "src": "assets/mathquest/axolotl-background.png",
+            "aspect": "3/4",
+            "alt": "Axolotl Lagoon visual world",
+            "caption": "Axolotl Lagoon"
+          },
+          {
+            "src": "assets/mathquest/rainbow-unicorn-background.png",
+            "aspect": "3/4",
+            "alt": "Rainbow Unicorn visual world",
+            "caption": "Rainbow Unicorn"
+          },
+          {
+            "src": "assets/mathquest/stars-space-background.png",
+            "aspect": "3/4",
+            "alt": "Stars and Space visual world",
+            "caption": "Stars and Space"
+          },
+          {
+            "src": "assets/mathquest/superhero-background.png",
+            "aspect": "3/4",
+            "alt": "Superhero City visual world",
+            "caption": "Superhero City"
+          },
+          {
+            "src": "assets/mathquest/turbo-cars-background.png",
+            "aspect": "3/4",
+            "alt": "Turbo Cars visual world",
+            "caption": "Turbo Cars"
+          }
+        ]
+      },
+      {
+        "title": "Question types and stickers",
+        "body": "Question variety comes from a maintained template bank, not remote generation. Stickers and progress are saved on the device.",
+        "media": []
+      },
+      {
+        "title": "Narration",
+        "body": "Narration is built in and bundled with the app.",
+        "media": []
+      },
+      {
+        "title": "Parent curriculum and gates",
+        "body": "A bundled K–5 practice curriculum, with settings behind a parent gate.",
+        "media": []
+      }
+    ]
+  },
+  "sections": [
+    {
+      "heading": "The problem",
+      "body": [
+        "Kids' math apps lose parents' trust when they lag, require accounts, push subscriptions, or bury parents under settings."
+      ]
+    },
+    {
+      "heading": "Why it mattered",
+      "body": [
+        "Children need predictable help and short sessions. Parents need control over their child's data. A first release for kids should have a small privacy surface."
+      ]
+    },
+    {
+      "heading": "Privacy",
+      "body": [
+        "Profiles, attempts, mastery, lesson state, stickers, and history stay on the device. There are no accounts, ads, analytics, or subscriptions, and no surprise network dependency. Settings sit behind a parent gate, and diagnostics export locally instead of going to a remote service."
+      ]
+    },
+    {
+      "heading": "What I did",
+      "list": [
+        "Short sessions over endless play, so practice stays repeatable and parent-friendly.",
+        "Deterministic hints over generated tutoring. Kids need predictable help before cleverness.",
+        "Universal iOS with portrait lock. Fewer layout modes protect quality in a first version.",
+        "Local diagnostics export instead of remote analytics."
+      ]
+    },
+    {
+      "heading": "Stack",
+      "body": [
+        "Native iOS (universal, portrait). Core Data for profiles, attempts, mastery, history, and progress. Bundled content, templates, and narration; no network dependency."
+      ]
+    }
+  ],
+  "proof": {
+    "metrics": [],
+    "media": []
+  },
+  "innovation": {
+    "heading": "Three-tier deterministic hints",
+    "body": [
+      "After repeated misses, the app steps through three fixed hint levels and then shows a predictable correction. Nothing is generated on the fly."
+    ]
+  },
+  "footerLinks": [
+    {
+      "label": "Sprout Math privacy and terms",
+      "href": "sproutmath-legal.html"
+    }
+  ]
+}

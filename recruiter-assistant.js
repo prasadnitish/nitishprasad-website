@@ -10,20 +10,20 @@ function portfolioGuideAnswer(key) {
     fees: {
       question: 'Fees portfolio',
       title: 'Commercial mechanisms for third-party sellers.',
-      body: 'Since May 2025, Nitish has owned strategy and operating mechanisms across a $16B+ seller fee-incentive portfolio as a Senior Product Manager at Amazon. He launched three programs associated with 171% lift in targeted ASINs and 41% GMS lift. Earlier Amazon Pay CX work delivered $4.8M in free-cash-flow impact.',
-      sources: [{ label: 'Seller fees and incentives', url: '/project-seller-incentives.html' }, { label: 'Experience and results', url: '/resume.html#experience' }]
+      body: 'Since May 2025, Nitish has owned strategy and operating mechanisms for three seller incentive programs that drive $16B+ in annual sales (GMS) as a Senior Product Manager at Amazon. In an A/B test of the Value-Based Incentive Program, sellers in the treatment group added 171% more products than the control group and saw 41% higher sales. Earlier, at Amazon Pay, reducing customer defects and support contacts added $4.8M in annual free cash flow.',
+      sources: [{ label: 'Seller incentive programs', url: '/index.html#seller-programs' }, { label: 'Experience and results', url: '/resume.html#experience-title' }]
     },
     ninety: {
       question: '90 days with 2 engineers',
       title: 'Start with one customer problem.',
       body: 'I would start by observing the customer workflow, agreeing on one problem and a baseline, and choosing what to leave out. With two engineers, I would build the smallest useful end-to-end flow and test it with a small group of users. I would use the results to improve adoption and decide whether to expand, change direction, or stop. Customer access and technical constraints would shape the sequence.',
-      sources: [{ label: 'Frame / Bound / Prove / Scale', url: '/index.html#operate' }]
+      sources: [{ label: 'Amplify: what I did', url: '/project-amplify.html#what-i-did' }]
     },
     scope: {
       question: 'Principal vs Staff AI Platform',
       title: 'Principal / Staff IC ownership of a product area.',
       body: 'Nitish’s current title is Senior Product Manager at Amazon. He is exploring Principal and Staff individual-contributor roles across marketplaces, fintech, and AI products. The intended scope includes the customer problem, commercial tradeoffs, roadmap, rollout, and adoption. His projects include hands-on work with latency, cost, evaluation, and migrations. A Staff AI Platform role may fit when those systems serve clear product and customer outcomes.',
-      sources: [{ label: 'About and role fit', url: '/about.html' }, { label: 'Technical portfolio', url: '/enterprise-ai-platform.html' }]
+      sources: [{ label: 'About and role fit', url: '/about.html' }]
     }
   };
   return Object.prototype.hasOwnProperty.call(answers, key) ? answers[key] : null;

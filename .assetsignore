@@ -31,3 +31,6 @@ evidence/
 scripts/
 package.json
 package-lock.json
+content/
+.wrangler/
+downloads/resume.sha256

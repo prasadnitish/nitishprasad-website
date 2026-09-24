@@ -55,14 +55,14 @@ class FounderSite(unittest.TestCase):
             for image in doc.matching('img'):
                 self.assertIn('alt', image, name)
 
-    def test_small_homepage_demo_surface_and_static_content(self):
+    def test_homepage_static_content_without_labs(self):
         text = (ROOT / 'index.html').read_text()
         doc = Document(text)
         demos = [a['href'] for a in doc.matching('a') if a.get('href', '').startswith('demos/')]
-        self.assertEqual(demos, ['demos/llm-gateway/', 'demos/rag-guardrails/'])
-        self.assertIn('10 account managers', text)
-        self.assertIn('Principal / Staff IC roles', text)
-        self.assertIn('three months', text)
+        self.assertEqual(demos, [])
+        self.assertIn('10-account-manager study', text)
+        self.assertIn('Principal / Staff IC ownership', text)
+        self.assertIn('three months', (ROOT / 'project-amplify.html').read_text())
         self.assertNotIn('platform-system.js', text)
         self.assertNotIn('GraphRAG', text)
         self.assertNotIn('PyRIT', text)
@@ -72,7 +72,8 @@ class FounderSite(unittest.TestCase):
             self.assertTrue((ROOT / f'mocks/founder-screen/{direction}.html').exists())
         tree = ET.fromstring((ROOT / 'sitemap.xml').read_text())
         urls = [e.text for e in tree.findall('.//{*}loc')]
-        self.assertIn('https://www.nitishprasad.com/project-seller-incentives', urls)
+        self.assertIn('https://www.nitishprasad.com/project-amplify', urls)
+        self.assertNotIn('https://www.nitishprasad.com/project-seller-incentives', urls)
         self.assertEqual(len(urls), len(set(urls)))
 
 

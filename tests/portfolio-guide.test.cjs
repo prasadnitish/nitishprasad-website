@@ -19,11 +19,11 @@ test('Amplify retains study size, measured result, and rollout population', () =
   assert.match(result.body, /European engineering adapted it/);
 });
 
-test('commercial scope does not claim the portfolio as incremental revenue', () => {
+test('commercial scope uses the confirmed program wording', () => {
   const result = answer('fees');
-  assert.match(result.body, /171%.*41%/);
-  assert.match(result.body, /across a \$16B\+ seller fee-incentive portfolio/);
-  assert.doesNotMatch(result.body, /generated \$16B|delivered \$16B/);
+  assert.match(result.body, /171% more products.*41% higher sales/);
+  assert.match(result.body, /three seller incentive programs that drive \$16B\+ in annual sales/);
+  assert.doesNotMatch(result.body, /fee-incentive portfolio|associated with|targeted ASINs/);
   assert.match(result.body, /Senior Product Manager at Amazon/);
 });
 

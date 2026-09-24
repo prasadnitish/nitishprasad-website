@@ -1,0 +1,84 @@
+{
+  "title": "Resume | Nitish Prasad, Senior Product Manager at Amazon",
+  "description": "Resume of Nitish Prasad: Senior Product Manager at Amazon with 10+ years across marketplaces, payments, and seller systems.",
+  "path": "/resume",
+  "name": "Nitish Prasad",
+  "role": "Senior Product Manager · Amazon",
+  "location": "Bellevue, WA",
+  "email": "hello@nitishprasad.com",
+  "linkedin": "https://www.linkedin.com/in/nitishprasad/",
+  "github": "https://github.com/prasadnitish",
+  "pdf": "downloads/Nitish_Prasad_Resume.pdf",
+  "summary": "Senior Product Manager at Amazon with 10+ years across marketplaces, payments, and seller systems. I own commercial programs, build products, and train colleagues to automate their work with AI-assisted coding. Looking for Principal / Staff IC ownership of a product area.",
+  "focus": ["Marketplaces", "Seller incentives", "Payments", "AI in operational workflows", "0→1 builds"],
+  "buildsWith": "React, Node, Swift, Python",
+  "independent": [
+    { "name": "SproutRoute", "line": "Family trip planner. Live on the web; iOS beta on TestFlight.", "href": "https://sproutroute.app" },
+    { "name": "Sprout Math", "line": "Offline math practice for kids. iOS beta on TestFlight.", "href": "https://sproutmath.app" }
+  ],
+  "roles": [
+    {
+      "dates": "May 2025 – Present",
+      "years": "2025–",
+      "org": "Amazon",
+      "title": "Senior Product Manager, Seller Fees & Incentives",
+      "ledgerRole": "Senior PM, Seller Fees & Incentives",
+      "ledgerResult": "$16B+ annual sales from three programs · built Amplify",
+      "intro": "Own strategy and operating mechanisms for three seller incentive programs that drive $16B+ in annual sales (GMS).",
+      "bullets": [
+        "Value-Based Incentive Program: in an A/B test, sellers in the treatment group added 171% more products than the control group and saw 41% higher sales.",
+        "Launched FBA Jumpstart, which lets sellers test new products regionally before a national launch, and the High-ASP Incentive Program for sellers of products priced over $50.",
+        "Identified gaps in account-manager preparation, then defined and built Amplify. Launched in North America with data-engineering support; European engineering adapted it for Europe.",
+        "Amplify is the primary seller-insights tool for ~1,600 NA/EU account managers. Average prep time fell 89% (45 to 5 minutes) in a 10-account-manager study.",
+        "Kept Amplify under 500ms P95 latency and cut monthly inference spend 92% ($3,000 to $250) at the same workload while meeting quality thresholds.",
+        "Trained colleagues to build Python automations with AI-assisted coding."
+      ]
+    },
+    {
+      "dates": "Jun 2022 – May 2025",
+      "years": "2022–25",
+      "org": "Amazon",
+      "title": "Senior Product & Customer Insights Manager, CXBT",
+      "ledgerRole": "Senior Product & Customer Insights Manager",
+      "ledgerResult": "Customer research behind Director and VP roadmap sequencing",
+      "intro": "Translated customer evidence into roadmap decisions across 3P Seller and 1P Vendor ecosystems. Led studies covering returns, order management, Vendor Central UX, API discoverability, third-party software, and Supplier Chain Connect.",
+      "bullets": [
+        "Produced PR-FAQ inputs and decision memos.",
+        "Influenced Director and VP roadmap sequencing."
+      ]
+    },
+    {
+      "dates": "Apr 2020 – Jun 2022",
+      "years": "2020–22",
+      "org": "Amazon",
+      "title": "Senior Program Manager, PSAS Operations",
+      "ledgerRole": "Senior Program Manager, PSAS Operations",
+      "ledgerResult": "JIRA → Workfront for 29 teams and 6,000+ users",
+      "intro": "Led an enterprise platform migration from JIRA to Workfront for 29 teams and 6,000+ users. Built PMO and analytics functions, owned VP-level goals, and supported a 700-member organization.",
+      "bullets": [
+        "Migrated 29 teams.",
+        "Reached 100% operating-goal attainment."
+      ]
+    },
+    {
+      "dates": "Oct 2017 – Apr 2020",
+      "years": "2017–20",
+      "org": "Amazon Pay",
+      "title": "Senior Program Manager, Payments CX",
+      "ledgerRole": "Senior Program Manager, Payments CX",
+      "ledgerResult": "$4.8M annual free cash flow from fewer defects and support contacts",
+      "intro": "Managed customer experience across 30+ Amazon Pay products. Reduced customer defects and the customer-service contacts they caused through self-service workflows and automated data pipelines, adding $4.8M in annual free cash flow.",
+      "bullets": []
+    },
+    {
+      "dates": "Nov 2015 – Oct 2017",
+      "years": "2015–17",
+      "org": "Amazon India",
+      "title": "Program Manager II, Sales Operations",
+      "ledgerRole": "Program Manager II, Sales Operations",
+      "ledgerResult": "200K+ leads and a Salesforce CRM migration",
+      "intro": "Drove 200K+ leads, led a Salesforce CRM migration, and designed automated lead assignment, KPI dashboards, and commercial operating improvements.",
+      "bullets": []
+    }
+  ]
+}

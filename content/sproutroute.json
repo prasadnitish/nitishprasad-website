@@ -1,0 +1,189 @@
+{
+  "slug": "project-sproutroute",
+  "title": "SproutRoute: family trip planner | Nitish Prasad",
+  "description": "SproutRoute is a family trip planner with day-by-day itineraries, route maps, packing, and safety guidance. Designed, built, and operated by Nitish Prasad.",
+  "path": "/project-sproutroute",
+  "ogImage": "og-sproutroute.png",
+  "name": "SproutRoute",
+  "context": "Independent product · Live on the web",
+  "headline": "A family trip planner with a day-by-day itinerary, route maps, packing, and safety guidance in one place.",
+  "meta": [
+    {
+      "label": "Role",
+      "value": "Designed, built, and operate it"
+    },
+    {
+      "label": "Context",
+      "value": "Independent product, idea to launch"
+    },
+    {
+      "label": "Status",
+      "value": "Live on the web · iOS beta on TestFlight"
+    }
+  ],
+  "links": [
+    {
+      "label": "Open SproutRoute",
+      "href": "https://sproutroute.app",
+      "external": true
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/prasadnitish/SproutRoute",
+      "external": true
+    }
+  ],
+  "tile": {
+    "meta": "Independent · Live on web · iOS beta on TestFlight",
+    "line": "Plans family trips: day-by-day itinerary, route maps, packing, and safety guidance.",
+    "image": {
+      "src": "assets/screenshots/sproutroute-web-route-20260909.jpg",
+      "aspect": "1514/815",
+      "alt": "SproutRoute Tokyo itinerary beside an ordered daily street route and numbered stop list"
+    },
+    "links": [
+      {
+        "label": "Open SproutRoute",
+        "href": "https://sproutroute.app",
+        "external": true
+      }
+    ]
+  },
+  "sections": [
+    {
+      "heading": "The problem",
+      "body": [
+        "A list of attractions isn't a trip plan. Families also have to decide which cities to visit, how to move between each day's stops, what to pack, and what to check before leaving."
+      ]
+    },
+    {
+      "heading": "Why it mattered",
+      "body": [
+        "A plan families can rely on needs clear loading states, recoverable failures, and an honest line between AI suggestions and sourced information."
+      ]
+    },
+    {
+      "heading": "What I did",
+      "list": [
+        "AI for suggestions, rules and APIs for facts. AI proposes the itinerary; rules produce packing lists; dedicated services supply weather, place details, and map directions.",
+        "Moved packing from AI to rules after the AI output proved inconsistent.",
+        "Put safety highlights on the main plan instead of a separate tab. The full guidance stays one click away.",
+        "Plan cities in parallel. Two city plans run at once, and packing and safety start without waiting for the itinerary."
+      ],
+      "body": [
+        "I took SproutRoute from the first idea through design, implementation, and launch, and I operate it."
+      ]
+    },
+    {
+      "heading": "What went wrong",
+      "body": [
+        "A Japan demo exposed missing attractions, slow generation, and maps that showed a city instead of the day's route. I traced the browser requests and production timings, repaired the failure paths, and rechecked the full trip on desktop and a narrow screen.",
+        "AI still proposes venues and safety tips. A map route doesn't prove every suggestion is open, suitable, or safe; broader venue and safety evaluation is the next piece of work."
+      ]
+    },
+    {
+      "heading": "Stack",
+      "body": [
+        "React and Express on Railway, Google Maps, weather and place-detail APIs, and a model chosen per task (Gemini Flash for itineraries)."
+      ]
+    }
+  ],
+  "proof": {
+    "metrics": [
+      {
+        "value": "12.2 s",
+        "label": "First city ready",
+        "basis": "One production run: Tokyo → Kyoto → Hakone, 8 days, Sep 9, 2026"
+      },
+      {
+        "value": "25.0 s",
+        "label": "Full three-city route ready",
+        "basis": "Same run; timing starts after route confirmation"
+      }
+    ],
+    "media": [
+      {
+        "type": "video",
+        "src": "assets/video/sproutroute-demo.mp4",
+        "poster": "assets/video/sproutroute-demo.jpg",
+        "aspect": "16/9",
+        "alt": "SproutRoute demo: planning a multi-city family trip"
+      },
+      {
+        "src": "assets/screenshots/sproutroute-web-route-20260909.jpg",
+        "aspect": "1514/815",
+        "alt": "Tokyo itinerary beside an ordered daily street route and numbered stop list",
+        "caption": "Attractions and the day's route, side by side."
+      },
+      {
+        "src": "assets/screenshots/sproutroute-web-safety-20260909.jpg",
+        "aspect": "1514/815",
+        "alt": "Location-specific safety highlights directly below the Japan trip heading",
+        "caption": "Safety highlights on the main plan."
+      }
+    ]
+  },
+  "innovation": {
+    "heading": "A route for each day",
+    "body": [
+      "Named attractions stay on the map even when coordinates are missing, and Google Maps connects the day's stops in itinerary order. The map answers \"how do we get between these?\" instead of showing a city pin."
+    ]
+  },
+  "buildNotes": {
+    "summary": "Build notes: model choice, reliability, architecture",
+    "blocks": [
+      {
+        "heading": "Model choice against the real workload",
+        "body": [
+          "I compared three models on the production prompt: Tokyo trips of three and six days for adults, and a three-day Kyoto trip with children. Two passes gave six samples per model. GPT-5.4 nano averaged 28.1 s and produced an invalid activity reference and a repeated activity. Gemini 3.8 Flash averaged 13.8 s and met the requested activity coverage and reference checks, so it runs itineraries. Gemini 3.5 Flash Lite averaged 10.7 s but returned fewer than four activities on some days.",
+          "The benchmark checks output structure and coverage. It doesn't establish venue accuracy, opening hours, or safety quality."
+        ]
+      },
+      {
+        "heading": "Reliability fixes after the Japan demo",
+        "list": [
+          "API-origin fixes and explicit retry and edit actions replaced blocked requests and silent regeneration after a stream error.",
+          "Named attractions stay on the map without coordinates; the route follows itinerary order.",
+          "I restored the protected metrics dashboard's sign-in and metric mappings, then used stage and model timings to find the slow calls."
+        ]
+      },
+      {
+        "heading": "Architecture",
+        "list": [
+          "Parse and review: the parser extracts travel constraints, and travelers confirm or reorder a multi-city route.",
+          "Plan and stream: the backend resolves destinations, retrieves weather and cached attraction candidates, and streams itinerary results.",
+          "Prepare: rules produce packing items; separate requests supply safety guidance and place details.",
+          "Measure and recover: protected metrics record model latency, trip stages, and errors. Partial results stay visible when a later stage fails."
+        ]
+      },
+      {
+        "heading": "Checks",
+        "body": [
+          "533 unit and integration tests and 73 browser tests passed for the September 9 release. The 25.0 s figure is one observed run, not a response-time guarantee."
+        ],
+        "links": [
+          {
+            "label": "Release and checks",
+            "href": "https://github.com/prasadnitish/SproutRoute/pull/22",
+            "external": true
+          },
+          {
+            "label": "Benchmark method and limits",
+            "href": "https://github.com/prasadnitish/SproutRoute/blob/f6b41b45b1825b2e5cdc61ba624f9f62c09ff052/docs/ai-change-log/2026-09-09-trip-performance-and-routes.md",
+            "external": true
+          }
+        ]
+      }
+    ]
+  },
+  "footerLinks": [
+    {
+      "label": "SproutRoute privacy and data handling",
+      "href": "privacy-policy.html"
+    },
+    {
+      "label": "Terms",
+      "href": "terms.html"
+    }
+  ]
+}

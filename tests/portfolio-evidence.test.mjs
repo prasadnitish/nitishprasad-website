@@ -153,17 +153,12 @@ test("case studies link source reports and documentation preserves reproduction 
   }
 });
 
-test("the retired Amplify lookup leads to the illustrated case study", async () => {
+test("the retired Amplify lookup leads to the case study", async () => {
   const redirect = await text("demos/amplify/index.html");
-  const page = await text("project-amplify.html");
-  assert.match(redirect, /http-equiv="refresh" content="0; url=\/project-amplify.html#artifact"/);
-  assert.ok(redirect.includes('href="/project-amplify.html#artifact"'));
+  assert.match(redirect, /http-equiv="refresh" content="0; url=\/project-amplify.html"/);
+  assert.ok(redirect.includes('href="/project-amplify.html"'));
   assert.ok(!redirect.includes("amplify-form"));
   assert.ok(!redirect.includes("demo-system.js"));
-  assert.ok(page.includes('id="artifact"'));
-  assert.ok(page.includes('src="assets/amplify-workflow.svg"'));
-  assert.ok(page.includes("Illustrative reconstruction"));
-  assert.match(await text("assets/amplify-workflow.svg"), /<svg[^>]+viewBox=/);
 });
 
 test("public copy does not expose drafting and verification notes", async () => {

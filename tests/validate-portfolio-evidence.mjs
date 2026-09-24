@@ -49,9 +49,9 @@ for (const banned of [
   assert.ok(!demoSystem.includes(banned), `Legacy superficial rendering remains: ${banned}`);
 }
 
-const homepage = await readFile(join(root, "index.html"), "utf8");
+const labs = await readFile(join(root, "archive.html"), "utf8");
 for (const route of ["demos/llm-gateway/", "demos/rag-guardrails/"]) {
-  assert.ok(homepage.includes(`href="${route}"`), `Homepage is missing selected evidence demo: ${route}`);
+  assert.ok(labs.includes(`href="${route}"`), `Labs page is missing selected evidence demo: ${route}`);
 }
 
 console.log(`Validated ${portfolioEvidenceSources.length} evidence manifests and all public artifact hashes.`);
