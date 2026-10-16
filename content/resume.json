@@ -12,6 +12,9 @@
   "summary": "Senior Product Manager at Amazon with 10+ years across marketplaces, payments, and seller systems. I own commercial programs, build products, and train colleagues to automate their work with AI-assisted coding. Looking for Principal / Staff IC ownership of a product area.",
   "focus": ["Marketplaces", "Seller incentives", "Payments", "AI in operational workflows", "0→1 builds"],
   "buildsWith": "React, Node, Swift, Python",
+  "certifications": [
+    { "name": "Claude Certified Architect, Professional (CCAR-P)", "issuer": "Anthropic", "logo": "assets/ccar-p.png", "alt": "Claude Certified Architect, Professional badge" }
+  ],
   "independent": [
     { "name": "SproutRoute", "line": "Family trip planner. Live on the web; iOS beta on TestFlight.", "href": "https://sproutroute.app" },
     { "name": "Sprout Math", "line": "Offline math practice for kids. iOS beta on TestFlight.", "href": "https://sproutmath.app" }

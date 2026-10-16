@@ -191,6 +191,10 @@ img,video{display:block;max-width:100%}
 .resume-side ul{list-style:none;padding:0}
 .resume-side li,.resume-side p{font-size:14px;line-height:1.5}
 .resume-side li+li{margin-top:6px}
+.certs{list-style:none;padding:0;margin-top:16px}
+.resume-side .certs{margin-top:0}
+.cert{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.4}
+.cert img{flex:none;width:56px;height:56px}
 .resume-summary{max-width:62ch;margin-bottom:28px;font-size:clamp(1.05rem,1rem + .3vw,1.2rem);line-height:1.5}
 .role{padding-block:16px;border-top:1px solid var(--line)}
 .role h3{font-size:1.05rem}

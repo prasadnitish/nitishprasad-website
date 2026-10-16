@@ -5,6 +5,8 @@ const SITE = "https://www.nitishprasad.com";
 const EMAIL = "hello@nitishprasad.com";
 const LINKEDIN = "https://www.linkedin.com/in/nitishprasad/";
 
+const certBadge = (c, ctx) => `<li class="cert">${ctx.exists(c.logo) ? `<img src="${esc(c.logo)}" alt="${esc(c.alt)}" width="56" height="56" loading="lazy">` : ""}<span><strong>${esc(c.name)}</strong><br>${esc(c.issuer)}</span></li>`;
+
 export const esc = (value = "") =>
   String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -158,6 +160,7 @@ export function home(c, ctx) {
       <div>
         <p class="domains">${h.domains.map(esc).join('<span class="sep" aria-hidden="true"> · </span>')}</p>
         <p class="muted">${esc(h.buildsWith)}</p>
+        ${c.resume.certifications?.length ? `<ul class="certs">${join(c.resume.certifications, (x) => certBadge(x, ctx))}</ul>` : ""}
       </div>
     </div>
   </section>
@@ -250,6 +253,7 @@ export function resume(r, ctx) {
       </ul></section>
       <section><h2>Focus</h2><ul>${join(r.focus, (f) => `<li>${esc(f)}</li>`)}</ul></section>
       <section><h2>Builds with</h2><p>${esc(r.buildsWith)}</p></section>
+      ${r.certifications?.length ? `<section><h2>Certification</h2><ul class="certs">${join(r.certifications, (c) => certBadge(c, ctx))}</ul></section>` : ""}
       <section><h2>Independent products</h2><ul>${join(r.independent, (p) => `<li><a href="${esc(p.href)}"><strong>${esc(p.name)}</strong></a><br>${esc(p.line)}</li>`)}</ul></section>
     </aside>
     <div class="resume-main">
