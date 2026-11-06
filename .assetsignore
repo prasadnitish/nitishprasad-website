@@ -26,6 +26,7 @@ nitishprasad-website-threat-model.md
 security_best_practices_report.md
 
 .agents/
+kiara/
 skills-lock.json
 evidence/
 scripts/
@@ -34,3 +35,16 @@ package-lock.json
 content/
 .wrangler/
 downloads/resume.sha256
+
+# Backups and notes from the security fix pass
+fixes/
+
+# Unlinked files (not referenced by any page): keep them out of the deploy
+platform-system.js
+blogs/ai-evaluation-operating-system-principal-pm.md
+downloads/Nitish_Prasad_Principal_Staff_PM_Resume.docx
+downloads/Nitish_Prasad_Principal_Staff_PM_Resume.pdf
+downloads/Nitish_Prasad_Resume_v5_2.docx
+downloads/Nitish_Prasad_Resume_v5_2.pdf
+design-options/
+DESIGN.md

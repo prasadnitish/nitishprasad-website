@@ -1,6 +1,6 @@
 {
   "title": "Resume | Nitish Prasad, Senior Product Manager at Amazon",
-  "description": "Resume of Nitish Prasad: Senior Product Manager at Amazon with 10+ years across marketplaces, payments, and seller systems.",
+  "description": "Resume of Nitish Prasad: Senior Product Manager at Amazon with 12+ years across applied AI, marketplaces, and payments. Built Amplify and leads seller-incentive programs.",
   "path": "/resume",
   "name": "Nitish Prasad",
   "role": "Senior Product Manager · Amazon",
@@ -9,79 +9,121 @@
   "linkedin": "https://www.linkedin.com/in/nitishprasad/",
   "github": "https://github.com/prasadnitish",
   "pdf": "downloads/Nitish_Prasad_Resume.pdf",
-  "summary": "Senior Product Manager at Amazon with 10+ years across marketplaces, payments, and seller systems. I own commercial programs, build products, and train colleagues to automate their work with AI-assisted coding. Looking for Principal / Staff IC ownership of a product area.",
-  "focus": ["Marketplaces", "Seller incentives", "Payments", "AI in operational workflows", "0→1 builds"],
-  "buildsWith": "React, Node, Swift, Python",
+  "tenure": "12+ years at Amazon",
+  "summary": "Product leader with 12+ years at Amazon across applied AI, marketplaces, and payments. Built Amplify, an AI seller-insights product for 1,600 account managers, cutting call preparation 89% in a 10-person study. Allocated $250M in seller incentives, launched a program driving $40M in incremental sales, and delivered $4.8M in Amazon Pay customer-service savings.",
+  "skills": ["AI product strategy", "Product discovery", "Product roadmaps", "Agentic workflows", "LLM evaluation", "AI guardrails", "RAG", "Experimentation", "Marketplace monetization", "Payments", "API integrations", "LangGraph", "MCP", "SQL", "Python", "TypeScript", "React", "AWS", "Model cost optimization"],
+  "buildsWith": "Python, TypeScript, React, Node, Swift, SQL",
   "certifications": [
     { "name": "Claude Certified Architect, Professional (CCAR-P)", "issuer": "Anthropic", "logo": "assets/ccar-p.png", "alt": "Claude Certified Architect, Professional badge" }
   ],
+  "awards": ["AI Champion Award 2025", "AI Champion Award 2026"],
+  "education": [
+    { "school": "Institute of Management Technology", "degree": "Post Graduate Diploma in Management (PGDM)" },
+    { "school": "University of Pune", "degree": "Bachelor of Engineering (BE)" }
+  ],
+  "additional": "Finitiatives Learning India Pvt Ltd: Assistant Manager, Business Development; earlier Management Trainee.",
   "independent": [
-    { "name": "SproutRoute", "line": "Family trip planner. Live on the web; iOS beta on TestFlight.", "href": "https://sproutroute.app" },
-    { "name": "Sprout Math", "line": "Offline math practice for kids. iOS beta on TestFlight.", "href": "https://sproutmath.app" }
+    {
+      "name": "SproutRoute",
+      "title": "Founder & Sole Builder, SproutRoute",
+      "dates": "2026 – Present",
+      "location": "Bellevue, WA",
+      "line": "AI family trip planner. Live on the web; iOS beta on TestFlight.",
+      "href": "https://sproutroute.app",
+      "caseStudy": "project-sproutroute.html",
+      "bullets": [
+        "Founded and launched SproutRoute, an AI trip planner that creates family itineraries grounded in verified attractions. It reached about 100 organic weekly users within three months of launch.",
+        "Integrated four LLM providers with Google Places, weather, and geocoding APIs through a four-agent LangGraph orchestrator and an MCP server, tracing agent handoffs for status and latency.",
+        "Validated releases with a published evaluation rubric, an eight-model comparison across 17 cases, and automated failure testing; all 10 injected-failure recovery tests pass."
+      ]
+    }
   ],
   "roles": [
     {
-      "dates": "May 2025 – Present",
+      "dates": "Jun 2025 – Present",
       "years": "2025–",
-      "org": "Amazon",
+      "org": "Amazon · Third-Party Marketplace",
+      "location": "Seattle, WA",
       "title": "Senior Product Manager, Seller Fees & Incentives",
       "ledgerRole": "Senior PM, Seller Fees & Incentives",
-      "ledgerResult": "$16B+ annual sales from three programs · built Amplify",
-      "intro": "Own strategy and operating mechanisms for three seller incentive programs that drive $16B+ in annual sales (GMS).",
+      "ledgerResult": "Built Amplify for ~1,600 account managers · allocated $250M in seller incentives · $40M incremental sales",
+      "caseStudies": [
+        { "label": "Amplify case study", "href": "project-amplify.html" },
+        { "label": "Seller Incentives case study", "href": "project-seller-incentives.html" }
+      ],
       "bullets": [
-        "Value-Based Incentive Program: in an A/B test, sellers in the treatment group added 171% more products than the control group and saw 41% higher sales.",
-        "Launched FBA Jumpstart, which lets sellers test new products regionally before a national launch, and the High-ASP Incentive Program for sellers of products priced over $50.",
-        "Identified gaps in account-manager preparation, then defined and built Amplify. Launched in North America with data-engineering support; European engineering adapted it for Europe.",
-        "Amplify is the primary seller-insights tool for ~1,600 NA/EU account managers. Average prep time fell 89% (45 to 5 minutes) in a 10-account-manager study.",
-        "Kept Amplify under 500ms P95 latency and cut monthly inference spend 92% ($3,000 to $250) at the same workload while meeting quality thresholds.",
-        "Trained colleagues to build Python automations with AI-assisted coding."
+        "Conceived and built Amplify, an AI seller-insights product that replaced fragmented dashboards, after 15 customer-shadowing sessions. Average call preparation fell 89%, from 45 to 5 minutes, in a 10-person study.",
+        "Expanded Amplify from a 40-person pilot to 1,600 account managers serving about 20,000 sellers across North America and Europe, with about 75% weekly and over 90% monthly usage as of October 2026.",
+        "Set AI evaluation and release controls: held two features back over quality and privacy failures, cut incorrect recommendations from 40% to 3%, and cut off-guideline emails from 30% to 3%.",
+        "Cut monthly inference cost 92%, from $3,000 to $250, with weekly batching, deterministic rules, and smaller models, keeping P95 page loads under 500 ms.",
+        "Redesigned seller-incentive measurement with a senior economist and statistically valid controls. Over six months, the measured incentive delivered 171% higher product-level sales and 41% higher merchandise sales versus control.",
+        "Launched the first high-average-selling-price incentive owned end to end by the seller business. It reached an 80% pitch rate and drove $40M in incremental sales in Q2 2026.",
+        "Aligned two VP-level organizations to move ownership of the $1.4B seller-incentive portfolio to the U.S. seller business, and allocated $250M to targeted incentives across seven launched programs and five experiments."
       ]
     },
     {
       "dates": "Jun 2022 – May 2025",
       "years": "2022–25",
-      "org": "Amazon",
-      "title": "Senior Product & Customer Insights Manager, CXBT",
+      "org": "Amazon · Customer & Competitive Insights",
+      "location": "Arlington, VA",
+      "title": "Senior Product & Customer Insights Manager",
       "ledgerRole": "Senior Product & Customer Insights Manager",
-      "ledgerResult": "Customer research behind Director and VP roadmap sequencing",
-      "intro": "Translated customer evidence into roadmap decisions across 3P Seller and 1P Vendor ecosystems. Led studies covering returns, order management, Vendor Central UX, API discoverability, third-party software, and Supplier Chain Connect.",
+      "ledgerResult": "Return-policy recommendation that cut seller reimbursements $200M over two years",
       "bullets": [
-        "Produced PR-FAQ inputs and decision memos.",
-        "Influenced Director and VP roadmap sequencing."
+        "Guided product strategy across six global seller and vendor businesses and shaped their multi-year roadmaps. Four recommendations were implemented, including return-policy changes that reduced seller reimbursements by $200M over two years.",
+        "Recommended seller and vendor portal changes that reduced support contacts 2%, about $7M a year, and identified reporting gaps that led to a profit analytics tool used weekly by 10% of sellers."
       ]
     },
     {
-      "dates": "Apr 2020 – Jun 2022",
-      "years": "2020–22",
-      "org": "Amazon",
-      "title": "Senior Program Manager, PSAS Operations",
-      "ledgerRole": "Senior Program Manager, PSAS Operations",
-      "ledgerResult": "JIRA → Workfront for 29 teams and 6,000+ users",
-      "intro": "Led an enterprise platform migration from JIRA to Workfront for 29 teams and 6,000+ users. Built PMO and analytics functions, owned VP-level goals, and supported a 700-member organization.",
+      "dates": "Nov 2021 – Jun 2022",
+      "years": "2021–22",
+      "org": "Amazon · Selling Partner Services",
+      "location": "Arlington, VA",
+      "title": "Senior Program Manager, Escalations Resolution",
+      "ledgerRole": "Senior Program Manager, Escalations Resolution",
+      "ledgerResult": "Set up Level 2 escalation resolution for the U.S. third-party marketplace",
       "bullets": [
-        "Migrated 29 teams.",
-        "Reached 100% operating-goal attainment."
+        "Established the Level 2 escalation-resolution function for the U.S. third-party marketplace, aligning Legal, Policy, Product, and Operations on issue triage, resolution, and executive reporting."
+      ]
+    },
+    {
+      "dates": "Apr 2020 – Nov 2021",
+      "years": "2020–21",
+      "org": "Amazon · Selling Partner Services",
+      "location": "Bengaluru, India",
+      "title": "Manager, Program Management, Analytics & PMO",
+      "ledgerRole": "Manager, Program Management, Analytics & PMO",
+      "ledgerResult": "Jira → Workfront for 29 teams and 6,000+ users, avoiding ~$2.5M a year",
+      "bullets": [
+        "Directed the Jira-to-Adobe Workfront migration across 29 teams, 6,000+ users, and 125+ workflows, avoiding about $2.5M a year against projected Jira Cloud licensing costs.",
+        "Created the PMO and analytics function for a 700-person organization, with service-level goals, executive reporting, and operating reviews. The organization met all of its defined operating targets."
       ]
     },
     {
       "dates": "Oct 2017 – Apr 2020",
       "years": "2017–20",
       "org": "Amazon Pay",
-      "title": "Senior Program Manager, Payments CX",
+      "location": "Bengaluru, India",
+      "title": "Senior Program Manager, Payments Customer Experience",
       "ledgerRole": "Senior Program Manager, Payments CX",
-      "ledgerResult": "$4.8M annual free cash flow from fewer defects and support contacts",
-      "intro": "Managed customer experience across 30+ Amazon Pay products. Reduced customer defects and the customer-service contacts they caused through self-service workflows and automated data pipelines, adding $4.8M in annual free cash flow.",
-      "bullets": []
+      "ledgerResult": "$4.8M in customer-service cost savings against the 2019 forecast",
+      "bullets": [
+        "Improved customer experience across 30+ Amazon Pay products through defect fixes and self-service, avoiding about 4M projected contacts in 2019 and saving $4.8M in customer-service costs against the 2019 forecast.",
+        "Improved Amazon Pay–ICICI Bank credit card onboarding with automated KYC reporting and tighter vendor service levels, cutting status-related contacts from 30% of beta cardholders to under 5% at launch.",
+        "Automated SQL, Python, and Tableau reporting on payment failures and customer-contact drivers, cutting weekly business review preparation from 24 hours to 2."
+      ]
     },
     {
-      "dates": "Nov 2015 – Oct 2017",
-      "years": "2015–17",
-      "org": "Amazon India",
-      "title": "Program Manager II, Sales Operations",
-      "ledgerRole": "Program Manager II, Sales Operations",
-      "ledgerResult": "200K+ leads and a Salesforce CRM migration",
-      "intro": "Drove 200K+ leads, led a Salesforce CRM migration, and designed automated lead assignment, KPI dashboards, and commercial operating improvements.",
-      "bullets": []
+      "dates": "Jun 2014 – Sep 2017",
+      "years": "2014–17",
+      "org": "Amazon India · Third-Party Seller Business",
+      "location": "Bengaluru, India",
+      "title": "Program Manager, Sales Operations; earlier Onboarding Specialist",
+      "ledgerRole": "Program Manager, Sales Operations",
+      "ledgerResult": "200K+ qualified leads and 350+ sellers onboarded",
+      "bullets": [
+        "Streamlined seller acquisition with a Salesforce CRM migration, automated lead assignment, and KPI reporting, generating 200K+ qualified leads and onboarding 350+ sellers."
+      ]
     }
   ]
 }

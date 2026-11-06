@@ -6,8 +6,7 @@
 <title>SproutRoute: family trip planner | Nitish Prasad</title>
 <meta name="description" content="SproutRoute is a family trip planner with day-by-day itineraries, route maps, packing, and safety guidance. Designed, built, and operated by Nitish Prasad.">
 <link rel="canonical" href="https://www.nitishprasad.com/project-sproutroute">
-<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nitish Prasad">
 <meta property="og:url" content="https://www.nitishprasad.com/project-sproutroute">
@@ -16,33 +15,89 @@
 <meta property="og:image" content="https://www.nitishprasad.com/og-sproutroute.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=27fe72ec03">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="site.css?v=8468199223">
 </head>
 <body class="founder-site site">
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site-header">
-  <div class="wrap header-inner">
+<header class="top">
+  <div class="wrap bar">
     <a class="brand" href="index.html">Nitish Prasad</a>
-    <nav class="primary-nav" aria-label="Primary"><a href="index.html#work" aria-current="page">Work</a><a href="about.html">About</a><a class="nav-cta" href="resume.html">Resume</a></nav>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="index.html#work" aria-current="page">Work</a></li><li><a href="index.html#builder">Builder</a></li><li><a href="about.html">About</a></li><li><a href="resume.html">Résumé</a></li><li><a href="#contact">Contact</a></li></ul></nav>
   </div>
+  <div class="progress" aria-hidden="true"></div>
 </header>
 <main id="main" class="case">
-  <header class="case-head wrap">
-    <p class="meta-line"><a href="index.html#work">Work</a> <span aria-hidden="true">/</span> Independent product · Live on the web</p>
-    <h1>SproutRoute</h1>
-    <p class="case-lede">A family trip planner with a day-by-day itinerary, route maps, packing, and safety guidance in one place.</p>
-    <dl class="meta-row"><div><dt>Role</dt><dd>Designed, built, and operate it</dd></div><div><dt>Context</dt><dd>Independent product, idea to launch</dd></div><div><dt>Status</dt><dd>Live on the web · iOS beta on TestFlight</dd></div></dl>
-    <p class="links"><a class="button" href="https://sproutroute.app" target="_blank" rel="noopener">Open SproutRoute <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/prasadnitish/SproutRoute" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p>
-  </header>
-  <section class="case-section" aria-labelledby="the-problem"><div class="wrap case-grid"><h2 id="the-problem">The problem</h2><div class="case-body"><p>A list of attractions isn&#39;t a trip plan. Families also have to decide which cities to visit, how to move between each day&#39;s stops, what to pack, and what to check before leaving.</p></div></div></section><section class="case-section" aria-labelledby="why-it-mattered"><div class="wrap case-grid"><h2 id="why-it-mattered">Why it mattered</h2><div class="case-body"><p>A plan families can rely on needs clear loading states, recoverable failures, and an honest line between AI suggestions and sourced information.</p></div></div></section><section class="case-section" aria-labelledby="what-i-did"><div class="wrap case-grid"><h2 id="what-i-did">What I did</h2><div class="case-body"><ul><li>AI for suggestions, rules and APIs for facts. AI proposes the itinerary; rules produce packing lists; dedicated services supply weather, place details, and map directions.</li><li>Moved packing from AI to rules after the AI output proved inconsistent.</li><li>Put safety highlights on the main plan instead of a separate tab. The full guidance stays one click away.</li><li>Plan cities in parallel. Two city plans run at once, and packing and safety start without waiting for the itinerary.</li></ul><p>I took SproutRoute from the first idea through design, implementation, and launch, and I operate it.</p></div></div></section><section class="case-section" aria-labelledby="what-went-wrong"><div class="wrap case-grid"><h2 id="what-went-wrong">What went wrong</h2><div class="case-body"><p>A Japan demo exposed missing attractions, slow generation, and maps that showed a city instead of the day&#39;s route. I traced the browser requests and production timings, repaired the failure paths, and rechecked the full trip on desktop and a narrow screen.</p><p>AI still proposes venues and safety tips. A map route doesn&#39;t prove every suggestion is open, suitable, or safe; broader venue and safety evaluation is the next piece of work.</p></div></div></section><section class="case-section" aria-labelledby="stack"><div class="wrap case-grid"><h2 id="stack">Stack</h2><div class="case-body"><p>React and Express on Railway, Google Maps, weather and place-detail APIs, and a model chosen per task (Gemini Flash for itineraries).</p></div></div></section><section class="case-section" aria-labelledby="proof"><div class="wrap case-grid"><h2 id="proof">Proof</h2><div class="case-body"><dl class="proof-grid"><div><dt>First city ready</dt><dd class="proof-value">12.2 s</dd><dd class="proof-basis">One production run: Tokyo → Kyoto → Hakone, 8 days, Sep 9, 2026</dd></div><div><dt>Full three-city route ready</dt><dd class="proof-value">25.0 s</dd><dd class="proof-basis">Same run; timing starts after route confirmation</dd></div></dl><div class="media-list"><figure class="media-fig"><div class="media" style="--ar:1514/815"><img src="assets/screenshots/sproutroute-web-route-20260909.jpg" alt="Tokyo itinerary beside an ordered daily street route and numbered stop list" loading="lazy" decoding="async"></div><figcaption>Attractions and the day&#39;s route, side by side.</figcaption></figure><figure class="media-fig"><div class="media" style="--ar:1514/815"><img src="assets/screenshots/sproutroute-web-safety-20260909.jpg" alt="Location-specific safety highlights directly below the Japan trip heading" loading="lazy" decoding="async"></div><figcaption>Safety highlights on the main plan.</figcaption></figure></div></div></div></section><section class="case-section case-highlight" aria-labelledby="innovation"><div class="wrap case-grid"><h2 id="innovation">A route for each day</h2><div class="case-body"><p>Named attractions stay on the map even when coordinates are missing, and Google Maps connects the day&#39;s stops in itinerary order. The map answers &quot;how do we get between these?&quot; instead of showing a city pin.</p></div></div></section><section class="case-section" aria-label="Build notes"><div class="wrap case-grid"><div class="case-body case-body-full"><details class="disclosure build-notes"><summary>Build notes: model choice, reliability, architecture</summary><div class="notes-block"><h3>Model choice against the real workload</h3><p>I compared three models on the production prompt: Tokyo trips of three and six days for adults, and a three-day Kyoto trip with children. Two passes gave six samples per model. GPT-5.4 nano averaged 28.1 s and produced an invalid activity reference and a repeated activity. Gemini 3.8 Flash averaged 13.8 s and met the requested activity coverage and reference checks, so it runs itineraries. Gemini 3.5 Flash Lite averaged 10.7 s but returned fewer than four activities on some days.</p><p>The benchmark checks output structure and coverage. It doesn&#39;t establish venue accuracy, opening hours, or safety quality.</p></div><div class="notes-block"><h3>Reliability fixes after the Japan demo</h3><ul><li>API-origin fixes and explicit retry and edit actions replaced blocked requests and silent regeneration after a stream error.</li><li>Named attractions stay on the map without coordinates; the route follows itinerary order.</li><li>I restored the protected metrics dashboard&#39;s sign-in and metric mappings, then used stage and model timings to find the slow calls.</li></ul></div><div class="notes-block"><h3>Architecture</h3><ul><li>Parse and review: the parser extracts travel constraints, and travelers confirm or reorder a multi-city route.</li><li>Plan and stream: the backend resolves destinations, retrieves weather and cached attraction candidates, and streams itinerary results.</li><li>Prepare: rules produce packing items; separate requests supply safety guidance and place details.</li><li>Measure and recover: protected metrics record model latency, trip stages, and errors. Partial results stay visible when a later stage fails.</li></ul></div><div class="notes-block"><h3>Checks</h3><p>533 unit and integration tests and 73 browser tests passed for the September 9 release. The 25.0 s figure is one observed run, not a response-time guarantee.</p><p class="links"><a class="text-link" href="https://github.com/prasadnitish/SproutRoute/pull/22" target="_blank" rel="noopener">Release and checks <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/prasadnitish/SproutRoute/blob/f6b41b45b1825b2e5cdc61ba624f9f62c09ff052/docs/ai-change-log/2026-09-09-trip-performance-and-routes.md" target="_blank" rel="noopener">Benchmark method and limits <span aria-hidden="true">↗</span></a></p></div></details></div></div></section>
-  <nav class="wrap case-foot" aria-label="Case study"><a class="text-link" href="index.html#work"><span aria-hidden="true">←</span> Back to work</a><a class="text-link" href="privacy-policy.html">SproutRoute privacy and data handling</a><a class="text-link" href="terms.html">Terms</a></nav>
+<section class="stage stage-sub" data-p="hero" data-tilt="5" data-tilt-target=".slab" aria-labelledby="hero-title">
+  <div class="wrap stage-inner">
+    <nav class="crumb fade" style="--d:100ms" aria-label="Breadcrumb"><a href="index.html#work">Work</a><span>Case study 3 of 4</span><span>Independent product · Live on the web</span></nav>
+    <div class="slab-wrap"><div class="slab"><h1 id="hero-title"><span class="h1-name" data-split>SproutRoute</span> <span class="h1-tail">— family trip planner</span></h1></div></div>
+    <p class="case-lede lede fade" style="--d:600ms">SproutRoute is a family trip planner that brings day-by-day itineraries, route maps, packing, and safety guidance into one plan.</p>
+    <dl class="meta fade" style="--d:800ms"><div><dt>Role</dt><dd>Designed, built, and operate it</dd></div><div><dt>Context</dt><dd>Independent product, idea to launch</dd></div><div><dt>Status</dt><dd>Live on the web · iOS beta on TestFlight</dd></div></dl>
+    <ul class="crumb stage-links fade" style="--d:900ms"><li><a class="more" href="https://sproutroute.app" target="_blank" rel="noopener"><span>Open SproutRoute</span> <span aria-hidden="true">↗</span></a></li><li><a class="more" href="https://github.com/prasadnitish/SproutRoute" target="_blank" rel="noopener"><span>GitHub</span> <span aria-hidden="true">↗</span></a></li></ul>
+  </div>
+</section>
+<section class="sec" aria-labelledby="proof">
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="sec-head"><p class="sec-no">1</p><h2 id="proof">Proof</h2></div></div>
+    <div class="sec-body"><ul><li class="stat" data-r="flip" style="--i:0"><p class="stat-v" data-odo>12.2 s</p><div class="stat-d"><p class="stat-l">First city ready</p><p class="stat-b">One production run: Tokyo → Kyoto → Hakone, 8 days, Sep 9, 2026</p></div></li><li class="stat" data-r="flip" style="--i:1"><p class="stat-v" data-odo>25.0 s</p><div class="stat-d"><p class="stat-l">Full three-city route ready</p><p class="stat-b">Same run; timing starts after route confirmation</p></div></li></ul><div class="media-list"><figure class="media-fig plane-wrap"><div class="media plane" data-p="plane" style="--ar:1514/815"><img src="assets/screenshots/sproutroute-web-route-20260909.jpg" alt="Tokyo itinerary beside an ordered daily street route and numbered stop list" loading="lazy" decoding="async"></div><figcaption>Attractions and the day&#39;s route, side by side.</figcaption></figure><figure class="media-fig plane-wrap"><div class="media plane" data-p="plane" style="--ar:1514/815"><img src="assets/screenshots/sproutroute-web-safety-20260909.jpg" alt="Location-specific safety highlights directly below the Japan trip heading" loading="lazy" decoding="async"></div><figcaption>Safety highlights on the main plan.</figcaption></figure></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="story-title">
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="sticky">
+      <div class="sec-head"><p class="sec-no">2</p><h2 id="story-title">The work</h2></div>
+      <p class="toc-count" data-toc-count aria-live="polite">6 chapters</p>
+      <ol class="toc" data-toc><li><a href="#the-problem"><span>1</span>The problem</a></li><li><a href="#why-it-mattered"><span>2</span>Why it mattered</a></li><li><a href="#what-i-did"><span>3</span>What I did</a></li><li><a href="#what-went-wrong"><span>4</span>What went wrong</a></li><li><a href="#stack"><span>5</span>Stack</a></li><li><a href="#a-route-for-each-day"><span>6</span>A route for each day</a></li></ol>
+    </div></div>
+    <div class="sec-body"><section class="chapter" id="the-problem" aria-labelledby="the-problem-h">
+        <div class="sec-head"><p class="sec-no">2.1</p><h2 id="the-problem-h">The problem</h2></div>
+        <div class="prose"><p class="big">A list of attractions isn&#39;t a trip plan. Families also have to decide which cities to visit, how to move between each day&#39;s stops, what to pack, and what to check before leaving.</p></div>
+      </section><section class="chapter" id="why-it-mattered" aria-labelledby="why-it-mattered-h">
+        <div class="sec-head"><p class="sec-no">2.2</p><h2 id="why-it-mattered-h">Why it mattered</h2></div>
+        <div class="prose"><p>A plan families can rely on needs clear loading states, recoverable failures, and an honest line between AI suggestions and sourced information.</p></div>
+      </section><section class="chapter" id="what-i-did" aria-labelledby="what-i-did-h">
+        <div class="sec-head"><p class="sec-no">2.3</p><h2 id="what-i-did-h">What I did</h2></div>
+        <ul class="steps"><li data-r="flip" style="--i:0"><span aria-hidden="true">—</span><p>AI for suggestions, rules and APIs for facts. AI proposes the itinerary; rules produce packing lists; dedicated services supply weather, place details, and map directions.</p></li><li data-r="flip" style="--i:1"><span aria-hidden="true">—</span><p>Moved packing from AI to rules after the AI output proved inconsistent.</p></li><li data-r="flip" style="--i:2"><span aria-hidden="true">—</span><p>Put safety highlights on the main plan instead of a separate tab. The full guidance stays one click away.</p></li><li data-r="flip" style="--i:3"><span aria-hidden="true">—</span><p>Plan cities in parallel. Two city plans run at once, and packing and safety start without waiting for the itinerary.</p></li></ul><div class="prose"><p>I took SproutRoute from the first idea through design, implementation, and launch, and I operate it.</p></div>
+      </section><section class="chapter" id="what-went-wrong" aria-labelledby="what-went-wrong-h">
+        <div class="sec-head"><p class="sec-no">2.4</p><h2 id="what-went-wrong-h">What went wrong</h2></div>
+        <div class="prose"><p>A Japan demo exposed missing attractions, slow generation, and maps that showed a city instead of the day&#39;s route. I traced the browser requests and production timings, repaired the failure paths, and rechecked the full trip on desktop and a narrow screen.</p><p>AI still proposes venues and safety tips. A map route doesn&#39;t prove every suggestion is open, suitable, or safe; broader venue and safety evaluation is the next piece of work.</p></div>
+      </section><section class="chapter" id="stack" aria-labelledby="stack-h">
+        <div class="sec-head"><p class="sec-no">2.5</p><h2 id="stack-h">Stack</h2></div>
+        <div class="prose"><p>React and Express on Railway, Google Maps, weather and place-detail APIs, and a model chosen per task (Gemini Flash for itineraries).</p></div>
+      </section><section class="chapter" id="a-route-for-each-day" aria-labelledby="a-route-for-each-day-h">
+        <div class="sec-head"><p class="sec-no">2.6</p><h2 id="a-route-for-each-day-h">A route for each day</h2></div>
+        <div class="prose"><p>Named attractions stay on the map even when coordinates are missing, and Google Maps connects the day&#39;s stops in itinerary order. The map answers &quot;how do we get between these?&quot; instead of showing a city pin.</p></div>
+      </section><details class="disclosure build-notes"><summary>Build notes: model choice, reliability, architecture</summary><div class="prose"><h3>Model choice against the real workload</h3><p>I compared three models on the production prompt: Tokyo trips of three and six days for adults, and a three-day Kyoto trip with children. Two passes gave six samples per model. GPT-5.4 nano averaged 28.1 s and produced an invalid activity reference and a repeated activity. Gemini 3.8 Flash averaged 13.8 s and met the requested activity coverage and reference checks, so it runs itineraries. Gemini 3.5 Flash Lite averaged 10.7 s but returned fewer than four activities on some days.</p><p>The benchmark checks output structure and coverage. It doesn&#39;t establish venue accuracy, opening hours, or safety quality.</p><h3>Reliability fixes after the Japan demo</h3><ul class="steps"><li><span aria-hidden="true">—</span><p>API-origin fixes and explicit retry and edit actions replaced blocked requests and silent regeneration after a stream error.</p></li><li><span aria-hidden="true">—</span><p>Named attractions stay on the map without coordinates; the route follows itinerary order.</p></li><li><span aria-hidden="true">—</span><p>I restored the protected metrics dashboard&#39;s sign-in and metric mappings, then used stage and model timings to find the slow calls.</p></li></ul><h3>Architecture</h3><ul class="steps"><li><span aria-hidden="true">—</span><p>Parse and review: the parser extracts travel constraints, and travelers confirm or reorder a multi-city route.</p></li><li><span aria-hidden="true">—</span><p>Plan and stream: the backend resolves destinations, retrieves weather and cached attraction candidates, and streams itinerary results.</p></li><li><span aria-hidden="true">—</span><p>Prepare: rules produce packing items; separate requests supply safety guidance and place details.</p></li><li><span aria-hidden="true">—</span><p>Measure and recover: protected metrics record model latency, trip stages, and errors. Partial results stay visible when a later stage fails.</p></li></ul><h3>Checks</h3><p>533 unit and integration tests and 73 browser tests passed for the September 9 release. The 25.0 s figure is one observed run, not a response-time guarantee.</p><p><a class="more" href="https://github.com/prasadnitish/SproutRoute/pull/22" target="_blank" rel="noopener"><span>Release and checks</span> <span aria-hidden="true">↗</span></a></p><p><a class="more" href="https://github.com/prasadnitish/SproutRoute/blob/f6b41b45b1825b2e5cdc61ba624f9f62c09ff052/docs/ai-change-log/2026-09-09-trip-performance-and-routes.md" target="_blank" rel="noopener"><span>Benchmark method and limits</span> <span aria-hidden="true">↗</span></a></p></div></details>
+      <ul class="case-foot"><li><a class="more" href="index.html#work"><span>Back to work</span> <span aria-hidden="true">→</span></a></li><li><a class="more" href="privacy-policy.html"><span>SproutRoute privacy and data handling</span> <span aria-hidden="true">→</span></a></li><li><a class="more" href="terms.html"><span>Terms</span> <span aria-hidden="true">→</span></a></li></ul>
+    </div>
+  </div>
+</section>
+<section class="sec sec-alt" aria-label="Next case study"><div class="wrap">
+    <a class="next" href="project-sproutmath.html" data-tilt="4" data-tilt-target=".next-in" data-r="flip">
+      <div class="next-in"><p class="k">Next case study, 4 of 4</p><p class="t">Sprout Math</p><p class="s">Short, offline math practice for kids, with no accounts or ads.</p></div>
+    </a>
+  </div></section>
+<section class="sec contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="sec-head"><p class="sec-no">3</p><h2 id="contact-title">Contact</h2></div></div>
+    <div class="sec-body">
+      <p class="contact-h" data-r="flip">Hiring for a product area?</p>
+      <p class="contact-p" data-r="rise">I am looking for Principal / Staff IC ownership of a product area.</p>
+      <p class="cta-row" data-r="rise"><a class="cta" href="downloads/Nitish_Prasad_Resume.pdf" download data-done="Résumé downloading"><span data-label aria-live="polite">Download résumé</span></a></p>
+      <p class="more-wrap"><a class="more" href="mailto:hello@nitishprasad.com"><span>hello@nitishprasad.com</span> <span aria-hidden="true">→</span></a></p></div>
+  </div>
+</section>
 </main>
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <p>© 2026 Nitish Prasad</p>
-    <nav aria-label="Footer"><a href="mailto:hello@nitishprasad.com">Email</a><a href="https://www.linkedin.com/in/nitishprasad/" target="_blank" rel="noopener">LinkedIn</a><a href="archive.html">Labs</a><a href="portfolio-privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© 2026 Nitish Prasad, Bellevue, WA</p>
+    <ul><li><a href="mailto:hello@nitishprasad.com">Email</a></li><li><a href="https://www.linkedin.com/in/nitishprasad/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/prasadnitish" target="_blank" rel="noopener">GitHub</a></li><li><a href="archive.html">Labs</a></li><li><a href="portfolio-privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul>
   </div>
 </footer>
+<script src="site.js?v=0a5b952d52"></script>
 </body>
 </html>

@@ -1,11 +1,28 @@
 // HTML templates for the pages generated from content/*.json. Plain template literals; every
 // content string goes through esc(). Media renders only when its file exists (ctx.exists).
+// Design: "Swiss Motion" (12-column grid, Archivo, one red). Motion lives in site.js and is optional:
+// every page is complete without JavaScript and under prefers-reduced-motion.
 
 const SITE = "https://www.nitishprasad.com";
 const EMAIL = "hello@nitishprasad.com";
 const LINKEDIN = "https://www.linkedin.com/in/nitishprasad/";
+const GITHUB = "https://github.com/prasadnitish";
+const PDF = "downloads/Nitish_Prasad_Resume.pdf";
+const CONTACT = { heading: "Hiring for a product area?", body: "I am looking for Principal / Staff IC ownership of a product area." };
 
-const certBadge = (c, ctx) => `<li class="cert">${ctx.exists(c.logo) ? `<img src="${esc(c.logo)}" alt="${esc(c.alt)}" width="56" height="56" loading="lazy">` : ""}<span><strong>${esc(c.name)}</strong><br>${esc(c.issuer)}</span></li>`;
+function personJsonLd(resume) {
+  return `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org", "@type": "Person", name: resume.name,
+    jobTitle: "Senior Product Manager", worksFor: { "@type": "Organization", name: "Amazon" },
+    url: SITE, email: `mailto:${EMAIL}`,
+    address: { "@type": "PostalAddress", addressLocality: "Bellevue", addressRegion: "WA" },
+    sameAs: [LINKEDIN, resume.github, SITE],
+    hasCredential: (resume.certifications || []).map((c) => ({
+      "@type": "EducationalOccupationalCredential", name: c.name, credentialCategory: "certification",
+      recognizedBy: { "@type": "Organization", name: c.issuer },
+    })),
+  }).replace(/</g, "\\u003c")}</script>\n`;
+}
 
 export const esc = (value = "") =>
   String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -13,11 +30,27 @@ export const esc = (value = "") =>
 const join = (items, fn) => (items || []).map(fn).join("");
 const paras = (body) => join(body, (p) => `<p>${esc(p)}</p>`);
 
+// Relative links, fragments and http(s)/mailto/tel only; anything else fails the build.
+function safeHref(href) {
+  if (/^[a-z][a-z0-9+.-]*:/i.test(href) && !/^(https?|mailto|tel):/i.test(href)) {
+    throw new Error(`Unsafe link scheme: ${href}`);
+  }
+  return href;
+}
+
 export function link({ label, href, external }, cls = "") {
   const attrs = external ? ' target="_blank" rel="noopener"' : "";
   const arrow = external ? ' <span aria-hidden="true">↗</span>' : "";
-  return `<a${cls ? ` class="${cls}"` : ""} href="${esc(href)}"${attrs}>${esc(label)}${arrow}</a>`;
+  return `<a${cls ? ` class="${cls}"` : ""} href="${esc(safeHref(href))}"${attrs}>${esc(label)}${arrow}</a>`;
 }
+
+// Secondary action: underlined label + static arrow, 44px tall.
+const more = ({ label, href, external }) =>
+  `<a class="more" href="${esc(safeHref(href))}"${external ? ' target="_blank" rel="noopener"' : ""}><span>${esc(label)}</span> <span aria-hidden="true">${external ? "↗" : "→"}</span></a>`;
+
+// The one filled control on a page: 48px pill, verb + object.
+const resumeCta = () =>
+  `<a class="cta" href="${PDF}" download data-done="Résumé downloading"><span data-label aria-live="polite">Download résumé</span></a>`;
 
 function media(item, ctx) {
   if (!item || !ctx.exists(item.src)) return "";
@@ -27,13 +60,52 @@ function media(item, ctx) {
     ? `<video controls preload="none" playsinline${ctx.exists(item.poster) ? ` poster="${esc(item.poster)}"` : ""} aria-label="${esc(item.alt)}"><source src="${esc(item.src)}" type="video/mp4"></video>`
     : `<img src="${esc(item.src)}" alt="${esc(item.alt)}" loading="lazy" decoding="async"${item.position ? ` style="object-position:${esc(item.position)}"` : ""}>`;
   const caption = item.caption ? `<figcaption>${esc(item.caption)}</figcaption>` : "";
-  return `<figure class="media-fig"${portrait}><div class="media" style="--ar:${esc(item.aspect)}">${box}</div>${caption}</figure>`;
+  return `<figure class="media-fig plane-wrap"${portrait}><div class="media plane" data-p="plane" style="--ar:${esc(item.aspect)}">${box}</div>${caption}</figure>`;
 }
 
-function layout(page, ctx, main, { current = "", scripts = "", jsonld = "" } = {}) {
+const secHead = (no, id, title, note = "") =>
+  `<div class="sec-head"><p class="sec-no">${no}</p><h2 id="${id}">${esc(title)}</h2>${note ? `<p class="rail-note">${esc(note)}</p>` : ""}</div>`;
+
+// A numbered section: left rail with number + title, content in columns 4-12.
+const section = (no, id, title, body, { cls = "", sticky = false, note = "", attrs = "" } = {}) =>
+  `<section class="sec${cls ? ` ${cls}` : ""}"${attrs} aria-labelledby="${id}">
+  <div class="wrap sec-grid">
+    <div class="rail">${sticky ? `<div class="sticky">${secHead(no, id, title, note)}</div>` : secHead(no, id, title, note)}</div>
+    <div class="sec-body">${body}</div>
+  </div>
+</section>`;
+
+function contactSection(no, { cta = true } = {}) {
+  return section(no, "contact-title", "Contact", `
+      <p class="contact-h" data-r="flip">${esc(CONTACT.heading)}</p>
+      <p class="contact-p" data-r="rise">${esc(CONTACT.body)}</p>
+      ${cta ? `<p class="cta-row" data-r="rise">${resumeCta()}</p>` : ""}
+      <p class="more-wrap">${more({ label: EMAIL, href: `mailto:${EMAIL}` })}</p>`, { cls: "contact", attrs: ' id="contact"' });
+}
+
+// Hero stage shared by every page. `title` is the H1 inner HTML; its first word group carries data-split.
+function stage({ crumb = "", title, after = "", home = false }) {
+  return `<section class="stage${home ? " stage-home" : " stage-sub"}" data-p="hero" data-tilt="${home ? 7 : 5}" data-tilt-target=".slab" aria-labelledby="hero-title">
+  <div class="wrap stage-inner${home ? " stage-home-inner" : ""}">
+    ${crumb}
+    <div class="slab-wrap"><div class="slab"><h1 id="hero-title">${title}</h1></div></div>
+    ${after}
+  </div>
+</section>`;
+}
+
+// "Amplify — AI seller-insights tool": the name is the 3D slab, the rest sits under it at a smaller size.
+function titleParts(heading, name) {
+  const tail = heading.startsWith(`${name} — `) ? heading.slice(name.length + 3) : "";
+  return `<span class="h1-name" data-split>${esc(name)}</span>${tail ? ` <span class="h1-tail">— ${esc(tail)}</span>` : ""}`;
+}
+
+const metaList = (meta) => `<dl class="meta fade" style="--d:800ms">${join(meta, (m) => `<div><dt>${esc(m.label)}</dt><dd>${m.html || esc(m.value)}</dd></div>`)}</dl>`;
+
+function layout(page, ctx, main, { current = "", jsonld = "" } = {}) {
   const url = `${SITE}${page.path === "/" ? "/" : page.path}`;
   const og = `${SITE}/${page.ogImage || "og-default.png"}`;
-  const nav = [["index.html#work", "Work", "work"], ["about.html", "About", "about"], ["resume.html", "Resume", "resume"]];
+  const nav = [["index.html#work", "Work", "work"], ["index.html#builder", "Builder", "builder"], ["about.html", "About", "about"], ["resume.html", "Résumé", "resume"], ["#contact", "Contact", "contact"]];
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -41,277 +113,273 @@ function layout(page, ctx, main, { current = "", scripts = "", jsonld = "" } = {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
-${page.noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<link rel="canonical" href="${url}">
-<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
+${page.noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<link rel="canonical" href="${esc(url)}">
+<meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nitish Prasad">
-<meta property="og:url" content="${url}">
+<meta property="og:url" content="${esc(url)}">
 <meta property="og:title" content="${esc(page.title)}">
 <meta property="og:description" content="${esc(page.description)}">
-<meta property="og:image" content="${og}">
+<meta property="og:image" content="${esc(og)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="site.css?v=${ctx.cssVersion}">
 ${jsonld}</head>
 <body class="founder-site site">
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site-header">
-  <div class="wrap header-inner">
+<header class="top">
+  <div class="wrap bar">
     <a class="brand" href="index.html">Nitish Prasad</a>
-    <nav class="primary-nav" aria-label="Primary">${join(nav, ([href, label, key]) =>
-      `<a${key === "resume" ? ' class="nav-cta"' : ""} href="${href}"${current === key ? ' aria-current="page"' : ""}>${label}</a>`)}</nav>
+    <nav aria-label="Primary"><ul class="nav">${join(nav, ([href, label, key]) =>
+      `<li><a href="${href}"${current === key ? ' aria-current="page"' : ""}>${label}</a></li>`)}</ul></nav>
   </div>
+  <div class="progress" aria-hidden="true"></div>
 </header>
 ${main}
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <p>© 2026 Nitish Prasad</p>
-    <nav aria-label="Footer"><a href="mailto:${EMAIL}">Email</a><a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a href="archive.html">Labs</a><a href="portfolio-privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© 2026 Nitish Prasad, Bellevue, WA</p>
+    <ul><li><a href="mailto:${EMAIL}">Email</a></li><li><a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="${GITHUB}" target="_blank" rel="noopener">GitHub</a></li><li><a href="archive.html">Labs</a></li><li><a href="portfolio-privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul>
   </div>
 </footer>
-${scripts}</body>
+<script src="site.js?v=${ctx.jsVersion}"></script>
+</body>
 </html>
 `;
 }
 
-function specRow(row) {
-  const bar = row.bar
-    ? `<dd class="bar" role="img" aria-label="Before: ${row.bar.before} ${row.bar.unit}. After: ${row.bar.after} ${row.bar.unit}.">
-        <span class="bar-row"><span>Before</span><span class="bar-track"><span class="bar-fill" style="--w:100%"></span></span><span>${row.bar.before}</span></span>
-        <span class="bar-row bar-after"><span>After</span><span class="bar-track"><span class="bar-fill" style="--w:${((row.bar.after / row.bar.before) * 100).toFixed(1)}%"></span></span><span>${row.bar.after}</span></span>
-      </dd>`
-    : "";
-  return `<div class="spec-row"><dt>${esc(row.label)}</dt><dd class="spec-value">${esc(row.value)}</dd><dd class="spec-caption">${esc(row.caption)}</dd>${bar}</div>`;
-}
-
-function appTile(study, ctx) {
-  const links = [...study.tile.links.map((l) => link(l, "text-link")), `<a class="text-link" href="${study.slug}.html">Case study <span aria-hidden="true">→</span></a>`];
-  return `<article class="tile tile-app">
-        ${media(study.tile.image, ctx)}
-        <p class="meta-line">${esc(study.tile.meta)}</p>
-        <h3><a href="${study.slug}.html">${esc(study.name)}</a></h3>
-        <p>${esc(study.tile.line)}</p>
-        <p class="links">${links.join("")}</p>
-      </article>`;
-}
+/* ---------------- home ---------------- */
 
 export function home(c, ctx) {
-  const { home: h, resume: r, amplify: a, sproutroute, sproutmath } = c;
-  const jsonld = `<script type="application/ld+json">${JSON.stringify({
-    "@context": "https://schema.org", "@type": "Person", name: r.name, jobTitle: "Senior Product Manager",
-    worksFor: { "@type": "Organization", name: "Amazon" }, url: SITE, email: `mailto:${EMAIL}`,
-    address: { "@type": "PostalAddress", addressLocality: "Bellevue", addressRegion: "WA" }, sameAs: [LINKEDIN, r.github],
-  })}</script>\n`;
-  const main = `<main id="main">
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-head">
-      <p class="meta-line">${esc(h.meta)}</p>
-      <h1 id="hero-title">${esc(h.headline)}</h1>
-    </div>
-    <dl class="spec">${join(h.spec, specRow)}</dl>
-    <div class="hero-foot">
-      <p class="lede">${esc(h.sub)}</p>
-      <p class="actions"><a class="button" href="#work">See the work <span aria-hidden="true">↓</span></a><a class="text-link" href="resume.html">Resume</a><a class="text-link" href="mailto:${EMAIL}">${EMAIL}</a></p>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="experience-title">
-    <div class="wrap">
-      <div class="section-head"><h2 id="experience-title">Experience</h2><p class="links"><a class="text-link" href="resume.html">Full resume <span aria-hidden="true">→</span></a><a class="text-link" href="${esc(r.pdf)}">Download PDF</a></p></div>
-      <div class="ledger-head" aria-hidden="true"><span>Years</span><span>Role</span><span>Result</span></div>
-      <ol class="ledger">${join(r.roles, (role) => `
-        <li><span class="ledger-years">${esc(role.years)}</span><span class="ledger-role"><strong>${esc(role.ledgerRole)}</strong> <span class="ledger-org">${esc(role.org)}</span></span><span class="ledger-result">${esc(role.ledgerResult)}</span></li>`)}
-      </ol>
-    </div>
-  </section>
-
-  <section class="section" id="work" aria-labelledby="work-title">
-    <div class="wrap">
-      <div class="section-head"><h2 id="work-title">Work</h2></div>
-      <div class="work-grid">
-      <article class="tile tile-feature">
-        <div>
-          <p class="meta-line">${esc(a.tile.meta)}</p>
-          <h3><a href="${a.slug}.html">${esc(a.name)}</a></h3>
-          <p>${esc(a.tile.line)}</p>
-          <p class="links"><a class="text-link" href="${a.slug}.html">Read the case study <span aria-hidden="true">→</span></a></p>
+  const { home: h, resume: r } = c;
+  const cert = (r.certifications || [])[0];
+  const stats = join(h.stats.items, (s, i) =>
+    `<li class="stat" data-r="flip" style="--i:${i}"><p class="stat-v" data-odo>${esc(s.value)}</p><div class="stat-d"><p class="stat-l">${esc(s.label)}</p><p class="stat-b">${esc(s.basis)}</p></div></li>`);
+  const sheets = join(h.work, (w, i) => `<article class="sheet" id="${esc(w.id)}" data-p="sheet" style="--k:${i}" aria-labelledby="case-${esc(w.id)}">
+        <div class="sheet-top"><span>2.${i + 1}</span><span>${esc(w.context)}</span></div>
+        <div class="sheet-cols">
+          <div>
+            <h3 id="case-${esc(w.id)}"><a href="${esc(safeHref(w.href))}">${esc(w.title)}</a></h3>
+            <p class="tension">${esc(w.tension)}</p>
+            <p class="more-wrap">${more({ label: w.link, href: w.href })}</p>
+          </div>
+          <div>
+            <ul class="metrics">${join(w.metrics, (m) => `<li><span class="m-v" data-odo>${esc(m.value)}</span><span class="m-l">${esc(m.label)}</span></li>`)}</ul>
+            ${w.note ? `<p class="note">${esc(w.note)}</p>` : ""}
+          </div>
         </div>
-        <ul class="metric-list">${join(a.tile.metrics, (m) => `<li>${esc(m)}</li>`)}</ul>
-      </article>
-      <article class="tile" id="seller-programs">
-        <p class="meta-line">Amazon · 2025– · Seller fees &amp; incentives</p>
-        <h3>Seller incentive programs</h3>
-        <p>${esc(h.programs.intro)}</p>
-        <ul class="program-list">${join(h.programs.items, (p) => `<li><strong>${esc(p.name)}</strong><span>${esc(p.line)}</span></li>`)}</ul>
-      </article>
-      <div class="tile-pair">
-      ${appTile(sproutroute, ctx)}
-      ${appTile(sproutmath, ctx)}
-      </div>
-      </div>
-    </div>
-  </section>
+      </article>`);
+  const builds = [...h.builder.items, ...(cert ? [{ name: cert.name, line: `Issued by ${cert.issuer}.`, badge: cert }] : [])];
+  const builder = join(builds, (b, i) => `<article class="bld" data-r="flip" style="--i:${i}">
+        <div>
+          <p class="idx">3.${i + 1}</p>
+          <h3>${esc(b.name)}</h3>
+          ${b.badge && ctx.exists(b.badge.logo) ? `<img src="${esc(b.badge.logo)}" alt="${esc(b.badge.alt)}" width="120" height="120" data-r="coin">` : ""}
+        </div>
+        <div class="bld-r">
+          <p>${esc(b.line)}</p>
+          ${b.status ? `<p class="ctx">${esc(b.status)}</p>` : ""}
+          ${b.link ? `<p class="more-wrap">${more(b.link)}</p>` : ""}
+        </div>
+      </article>`);
+  const xp = join(r.roles, (role, i) =>
+    `<li class="tl-row" data-r="flip" style="--i:${i % 3}"><p class="tl-dt">${esc(role.dates)}</p><div><p class="tl-role">${esc(role.ledgerRole)}</p><p class="tl-org">${esc(role.org)}</p></div><p>${esc(role.ledgerResult)}</p></li>`);
 
-  <section class="section" aria-labelledby="focus-title">
-    <div class="wrap focus">
-      <h2 id="focus-title">Focus</h2>
-      <div>
-        <p class="domains">${h.domains.map(esc).join('<span class="sep" aria-hidden="true"> · </span>')}</p>
-        <p class="muted">${esc(h.buildsWith)}</p>
-        ${c.resume.certifications?.length ? `<ul class="certs">${join(c.resume.certifications, (x) => certBadge(x, ctx))}</ul>` : ""}
-      </div>
-    </div>
-  </section>
+  const hero = stage({
+    home: true,
+    title: `<span data-split>${esc(h.headline)}</span>`,
+    crumb: `<ul class="poster grid">${join(h.poster, (p, i) => `<li class="fade" style="--d:${300 + i * 100}ms"><span>${esc(p.label)}</span>${esc(p.value)}</li>`)}</ul>`,
+    after: `<div class="hero-row grid">
+      <div class="proof fade" style="--d:800ms"><p class="proof-v" data-odo>${esc(h.proof.value)}</p><p class="proof-l">${esc(h.proof.label)}</p></div>
+      <div class="hero-sub fade" style="--d:1000ms"><p>${esc(h.sub)}</p><p class="cta-row"><a class="cta" href="#work"><span data-label>See the work</span></a></p></div>
+    </div>`,
+  });
 
-  <section class="section contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <h2 id="contact-title">${esc(h.contact)}</h2>
-      <p class="contact-email"><a href="mailto:${EMAIL}">${EMAIL}</a></p>
-      <p class="links"><a class="text-link" href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a><a class="text-link" href="${esc(r.pdf)}">Resume PDF</a></p>
-    </div>
-  </section>
+  const main = `<main id="main">
+${hero}
+${section(1, "stats-title", h.stats.heading, `<ul>${stats}</ul>`)}
+${section(2, "work-title", "Case studies", `<div class="sheets">${sheets}</div>`, { cls: "sec-alt", sticky: true, attrs: ' id="work"' })}
+${section(3, "builder-title", "Builder", builder, { sticky: true, note: h.builder.intro, attrs: ' id="builder"' })}
+${section(4, "experience-title", "Experience", `<ol class="tl" data-p="tl">${xp}</ol>
+      <p class="more-wrap">${more({ label: "Read the full résumé", href: "resume.html" })}</p>`, { cls: "sec-dark", attrs: ' id="experience"' })}
+${contactSection(5)}
 </main>`;
-  return layout(h, ctx, main, { current: "", jsonld });
+  return layout(h, ctx, main, { jsonld: personJsonLd(r) });
 }
 
-function caseSection(section, id) {
-  const list = section.list ? `<ul>${join(section.list, (li) => `<li>${esc(li)}</li>`)}</ul>` : "";
-  const details = section.details
-    ? `<details class="disclosure"><summary>${esc(section.details.summary)}</summary>${paras(section.details.body)}</details>`
-    : "";
-  return caseBlock(section.heading, id, `${list}${paras(section.body)}${details}`);
+/* ---------------- case studies ---------------- */
+
+function chapter(s, id, no, first) {
+  let body = s.body || [];
+  let pull = "";
+  if (s.pull && body.some((p) => p.includes(s.pull))) {
+    body = body.map((p) => p.replace(s.pull, "").trim()).filter(Boolean);
+    pull = `<p class="pull" data-r="flip">${esc(s.pull)}</p>`;
+  }
+  const list = s.list ? `<ul class="steps">${join(s.list, (li, j) => `<li data-r="flip" style="--i:${j}"><span aria-hidden="true">—</span><p>${esc(li)}</p></li>`)}</ul>` : "";
+  const prose = body.length ? `<div class="prose">${join(body, (p, j) => `<p${first && !s.list && j === 0 ? ' class="big"' : ""}>${esc(p)}</p>`)}</div>` : "";
+  const details = s.details ? `<details class="disclosure"><summary>${esc(s.details.summary)}</summary><div class="prose">${paras(s.details.body)}</div></details>` : "";
+  return `<section class="chapter" id="${id}" aria-labelledby="${id}-h">
+        <div class="sec-head"><p class="sec-no">${no}</p><h2 id="${id}-h">${esc(s.heading)}</h2></div>
+        ${list}${prose}${pull}${details}
+      </section>`;
 }
 
-const caseBlock = (heading, id, body, cls = "") =>
-  `<section class="case-section${cls}" aria-labelledby="${id}"><div class="wrap case-grid"><h2 id="${id}">${esc(heading)}</h2><div class="case-body">${body}</div></div></section>`;
-
-function proofBlock(proof, ctx) {
-  const metrics = proof.metrics.length
-    ? `<dl class="proof-grid">${join(proof.metrics, (m) => `<div><dt>${esc(m.label)}</dt><dd class="proof-value">${esc(m.value)}</dd><dd class="proof-basis">${esc(m.basis)}</dd></div>`)}</dl>`
-    : "";
-  const figures = join(proof.media, (m) => media(m, ctx));
-  if (!metrics && !figures) return "";
-  return caseBlock("Proof", "proof", `${metrics}${figures ? `<div class="media-list">${figures}</div>` : ""}`);
-}
-
-function storyboardBlock(sb, ctx) {
-  if (!sb) return "";
-  const beats = sb.beats
-    .map((beat) => ({ ...beat, figures: join(beat.media, (m) => media(m, ctx)) }))
-    .filter((beat) => beat.body || beat.figures);
-  const video = media(sb.video, ctx);
-  return caseBlock(sb.heading, "tour", `${video}<ol class="beats">${join(beats, (b) =>
-    `<li><h3>${esc(b.title)}</h3>${b.body ? `<p>${esc(b.body)}</p>` : ""}${b.figures ? `<div class="media-grid">${b.figures}</div>` : ""}</li>`)}</ol>`);
-}
-
-function buildNotesBlock(notes) {
+function buildNotes(notes) {
   if (!notes) return "";
-  const blocks = join(notes.blocks, (b) => `<div class="notes-block"><h3>${esc(b.heading)}</h3>${
-    b.list ? `<ul>${join(b.list, (li) => `<li>${esc(li)}</li>`)}</ul>` : ""}${paras(b.body)}${
-    b.links ? `<p class="links">${b.links.map((l) => link(l, "text-link")).join("")}</p>` : ""}</div>`);
-  return `<section class="case-section" aria-label="Build notes"><div class="wrap case-grid"><div class="case-body case-body-full"><details class="disclosure build-notes"><summary>${esc(notes.summary)}</summary>${blocks}</details></div></div></section>`;
+  return `<details class="disclosure build-notes"><summary>${esc(notes.summary)}</summary><div class="prose">${join(notes.blocks, (b) =>
+    `<h3>${esc(b.heading)}</h3>${paras(b.body)}${b.list ? `<ul class="steps">${join(b.list, (li) => `<li><span aria-hidden="true">—</span><p>${esc(li)}</p></li>`)}</ul>` : ""}${join(b.links, (l) => `<p>${more(l)}</p>`)}`)}</div></details>`;
 }
 
 export function caseStudy(s, ctx) {
   const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-  const sections = join(s.sections, (section) => caseSection(section, slugify(section.heading)));
-  const proof = proofBlock(s.proof, ctx);
-  const story = storyboardBlock(s.storyboard, ctx);
-  const innovation = s.innovation ? caseBlock(s.innovation.heading, "innovation", paras(s.innovation.body), " case-highlight") : "";
+  const order = ctx.caseOrder || [];
+  const idx = order.findIndex((o) => o.slug === s.slug);
+  const next = order.length ? order[(idx + 1) % order.length] : null;
+
+  const proofMetrics = s.proof.metrics.length
+    ? `<ul>${join(s.proof.metrics, (m, j) => `<li class="stat" data-r="flip" style="--i:${j}"><p class="stat-v" data-odo>${esc(m.value)}</p><div class="stat-d"><p class="stat-l">${esc(m.label)}</p><p class="stat-b">${esc(m.basis)}</p></div></li>`)}</ul>`
+    : "";
+  const figures = join(s.proof.media, (m) => media(m, ctx));
+  let no = 1;
+  const proof = proofMetrics || figures ? section(no++, "proof", "Proof", `${proofMetrics}${figures ? `<div class="media-list">${figures}</div>` : ""}`) : "";
+
+  let tour = "";
+  if (s.storyboard) {
+    const beats = s.storyboard.beats
+      .map((beat) => ({ ...beat, figures: join(beat.media, (m) => media(m, ctx)) }))
+      .filter((beat) => beat.body || beat.figures);
+    tour = section(no++, "tour", s.storyboard.heading, `${media(s.storyboard.video, ctx)}<ol class="beats">${join(beats, (b) =>
+      `<li data-r="flip"><h3>${esc(b.title)}</h3>${b.body ? `<p>${esc(b.body)}</p>` : ""}${b.figures ? `<div class="media-grid">${b.figures}</div>` : ""}</li>`)}</ol>`, { cls: "sec-alt" });
+  }
+
+  const chapters = [...s.sections, ...(s.innovation ? [s.innovation] : [])];
+  const storyNo = no++;
+  const toc = join(chapters, (c, j) => `<li><a href="#${slugify(c.heading)}"><span>${j + 1}</span>${esc(c.heading)}</a></li>`);
+  const story = `<section class="sec" aria-labelledby="story-title">
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="sticky">
+      ${secHead(storyNo, "story-title", "The work")}
+      <p class="toc-count" data-toc-count aria-live="polite">${chapters.length} chapters</p>
+      <ol class="toc" data-toc>${toc}</ol>
+    </div></div>
+    <div class="sec-body">${join(chapters, (c, j) => chapter(c, slugify(c.heading), `${storyNo}.${j + 1}`, j === 0))}${buildNotes(s.buildNotes)}
+      <ul class="case-foot">${join([{ label: "Back to work", href: "index.html#work" }, ...(s.footerLinks || [])], (l) => `<li>${more(l)}</li>`)}</ul>
+    </div>
+  </div>
+</section>`;
+
+  const nextPanel = next && next.slug !== s.slug
+    ? `<section class="sec sec-alt" aria-label="Next case study"><div class="wrap">
+    <a class="next" href="${esc(next.slug)}.html" data-tilt="4" data-tilt-target=".next-in" data-r="flip">
+      <div class="next-in"><p class="k">Next case study, ${order.indexOf(next) + 1} of ${order.length}</p><p class="t">${esc(next.name)}</p><p class="s">${esc(next.line)}</p></div>
+    </a>
+  </div></section>`
+    : "";
+
+  const hero = stage({
+    crumb: `<nav class="crumb fade" style="--d:100ms" aria-label="Breadcrumb"><a href="index.html#work">Work</a>${idx >= 0 ? `<span>Case study ${idx + 1} of ${order.length}</span>` : ""}<span>${esc(s.context)}</span></nav>`,
+    title: titleParts(s.heading, s.name),
+    after: `<p class="case-lede lede fade" style="--d:600ms">${esc(s.headline)}</p>
+    ${metaList(s.meta)}
+    ${s.links.length ? `<ul class="crumb stage-links fade" style="--d:900ms">${join(s.links, (l) => `<li>${more(l)}</li>`)}</ul>` : ""}`,
+  });
+
   const main = `<main id="main" class="case">
-  <header class="case-head wrap">
-    <p class="meta-line"><a href="index.html#work">Work</a> <span aria-hidden="true">/</span> ${esc(s.context)}</p>
-    <h1>${esc(s.name)}</h1>
-    <p class="case-lede">${esc(s.headline)}</p>
-    <dl class="meta-row">${join(s.meta, (m) => `<div><dt>${esc(m.label)}</dt><dd>${esc(m.value)}</dd></div>`)}</dl>
-    ${s.links.length ? `<p class="links">${s.links.map((l, i) => link(l, i === 0 ? "button" : "text-link")).join("")}</p>` : ""}
-  </header>
-  ${s.proofFirst ? story + proof : ""}${sections}${s.proofFirst ? "" : story + proof}${innovation}${buildNotesBlock(s.buildNotes)}
-  <nav class="wrap case-foot" aria-label="Case study">${[`<a class="text-link" href="index.html#work"><span aria-hidden="true">←</span> Back to work</a>`, ...(s.footerLinks || []).map((l) => link(l, "text-link"))].join("")}</nav>
+${hero}
+${proof}
+${tour}
+${story}
+${nextPanel}
+${contactSection(no)}
 </main>`;
   return layout(s, ctx, main, { current: "work" });
 }
 
+/* ---------------- résumé ---------------- */
+
 export function resume(r, ctx) {
-  const main = `<main id="main" class="resume">
-  <header class="resume-head wrap">
-    <div>
-      <h1>${esc(r.name)}</h1>
-      <p class="meta-line">${esc(r.role)} · ${esc(r.location)}</p>
-    </div>
-    <p class="links no-print"><a class="button" href="${esc(r.pdf)}" download>Download PDF</a><a class="text-link" href="#contact">Contact form</a></p>
-  </header>
-  <div class="resume-grid wrap">
-    <aside class="resume-side" aria-label="Summary details">
-      <section><h2>Contact</h2><ul>
-        <li><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></li>
-        <li><a href="${esc(r.linkedin)}">linkedin.com/in/nitishprasad</a></li>
-        <li><a href="${esc(r.github)}">github.com/prasadnitish</a></li>
-        <li>${esc(r.location)}</li>
-      </ul></section>
-      <section><h2>Focus</h2><ul>${join(r.focus, (f) => `<li>${esc(f)}</li>`)}</ul></section>
-      <section><h2>Builds with</h2><p>${esc(r.buildsWith)}</p></section>
-      ${r.certifications?.length ? `<section><h2>Certification</h2><ul class="certs">${join(r.certifications, (c) => certBadge(c, ctx))}</ul></section>` : ""}
-      <section><h2>Independent products</h2><ul>${join(r.independent, (p) => `<li><a href="${esc(p.href)}"><strong>${esc(p.name)}</strong></a><br>${esc(p.line)}</li>`)}</ul></section>
-    </aside>
-    <div class="resume-main">
-      <p class="resume-summary">${esc(r.summary)}</p>
-      <section aria-labelledby="experience-title">
-        <h2 id="experience-title">Experience</h2>
-        ${join(r.roles, (role) => `<article class="role">
-          <h3>${esc(role.title)}</h3>
-          <p class="role-meta">${esc(role.org)} · ${esc(role.dates)}</p>
-          <p>${esc(role.intro)}</p>
-          ${role.bullets.length ? `<ul>${join(role.bullets, (b) => `<li>${esc(b)}</li>`)}</ul>` : ""}
-        </article>`)}
-      </section>
-    </div>
-  </div>
-  <section class="section no-print" id="contact" aria-labelledby="contact-title">
-    <div class="wrap contact-grid">
-      <div>
-        <h2 id="contact-title">Get in touch</h2>
-        <p class="muted">Or email <a href="mailto:${esc(r.email)}">${esc(r.email)}</a>.</p>
-      </div>
-      <form class="contact-form" data-contact-form hidden>
+  // One timeline row per role; Amazon roles and independent work share the markup.
+  const xpRow = (role, i, links = []) => `<li class="tl-row xp-row" data-r="flip" style="--i:${i % 2}">
+        <div><p class="tl-dt">${esc(role.dates)}</p><p class="tl-org">${esc(role.org)}</p>${role.location ? `<p class="tl-org">${esc(role.location)}</p>` : ""}</div>
+        <article>
+          <h3 class="xp-t">${esc(role.title)}</h3>
+          ${role.intro ? `<p class="xp-i">${esc(role.intro)}</p>` : ""}
+          ${role.bullets?.length ? `<ul class="dash">${join(role.bullets, (b) => `<li>${esc(b)}</li>`)}</ul>` : ""}
+          ${links.length ? `<ul class="case-foot no-print">${join(links, (l) => `<li>${more(l)}</li>`)}</ul>` : ""}
+        </article>
+      </li>`;
+  const roles = join(r.roles, (role, i) => xpRow(role, i, role.caseStudies || []));
+  const indep = join(r.independent, (p, i) => xpRow({ ...p, org: "Independent · AI family trip planner" }, i, [
+    { label: p.href.replace(/^https?:\/\//, ""), href: p.href, external: true },
+    ...(p.caseStudy ? [{ label: `${p.name} case study`, href: p.caseStudy }] : []),
+  ]));
+  const certs = join(r.certifications, (c) => `<article class="bld" data-r="flip"><div><h3>${esc(c.name)}</h3>${ctx.exists(c.logo) ? `<img src="${esc(c.logo)}" alt="${esc(c.alt)}" width="120" height="120" data-r="coin">` : ""}</div><div class="bld-r"><p>Issued by ${esc(c.issuer)}.</p></div></article>`);
+  const awards = r.awards?.length ? `<article class="bld" data-r="flip"><div><h3>Awards</h3></div><div class="bld-r">${paras(r.awards)}</div></article>` : "";
+  const education = join(r.education, (e) => `<article class="bld" data-r="flip"><div><h3>${esc(e.school)}</h3></div><div class="bld-r"><p>${esc(e.degree)}</p></div></article>`);
+  const additional = r.additional ? `<article class="bld" data-r="flip"><div><h3>Additional experience</h3></div><div class="bld-r"><p>${esc(r.additional)}</p></div></article>` : "";
+
+  const hero = stage({
+    crumb: `<p class="crumb fade" style="--d:100ms"><span>Résumé</span><span>${esc(r.location)}</span></p>`,
+    title: `<span class="h1-name" data-split>${esc(r.name)}</span>`,
+    after: `<p class="resume-summary lede fade" style="--d:600ms">${esc(r.summary)}</p>
+    ${metaList([
+      { label: "Role", value: r.role },
+      { label: "Location", value: r.location },
+      { label: "Contact", html: `<a href="mailto:${esc(r.email)}">${esc(r.email)}</a><br><a href="${esc(r.linkedin)}">LinkedIn</a> · <a href="${esc(r.github)}">GitHub</a>` },
+      { label: "Builds with", value: r.buildsWith },
+    ])}
+    <p class="cta-row fade no-print" style="--d:1000ms">${resumeCta()}</p>`,
+  });
+
+  const form = `<form class="contact-form" data-contact-form hidden>
         <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
         <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
         <label>Company<input name="company" autocomplete="organization" required maxlength="140"></label>
         <label>Message<textarea name="message" required maxlength="3000" rows="5"></textarea></label>
         <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <label class="check"><input type="checkbox" name="consent" required> <span>OK to store this message so I can reply. <a href="portfolio-privacy.html">Privacy</a></span></label>
-        <p><button class="button" type="submit">Send</button></p>
+        <p><button class="cta" type="submit"><span data-label>Send message</span></button></p>
         <p class="form-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
+      </form>`;
+
+  const main = `<main id="main" class="resume">
+${hero}
+${section(1, "experience-title", "Experience", `<ol class="tl" data-p="tl">${roles}</ol>`, { sticky: true, note: r.tenure })}
+${section(2, "independent-title", "Independent product development", `<ol class="tl" data-p="tl">${indep}</ol>`, { sticky: true })}
+${section(3, "credentials-title", "Certification, awards, and education", `${certs}${awards}${education}${additional}`, { cls: "sec-alt" })}
+${section(4, "skills-title", "Core skills", `<ul class="chips" data-r="rise">${join(r.skills, (f) => `<li>${esc(f)}</li>`)}</ul>`)}
+${section(5, "contact-title", "Get in touch", `<p class="contact-p">Email <a href="mailto:${esc(r.email)}">${esc(r.email)}</a>, or send a message here.</p>
+      ${form}`, { cls: "contact no-print", attrs: ' id="contact"' })}
 </main>`;
-  return layout(r, ctx, main, { current: "resume", scripts: `<script src="site.js?v=${ctx.jsVersion}" defer></script>\n` });
+  return layout(r, ctx, main, { current: "resume" });
 }
 
-export function about(p, ctx) {
-  const sections = join(p.sections.filter((s) => s.body.length), (s) => `<section><h2>${esc(s.heading)}</h2>${paras(s.body)}</section>`);
+/* ---------------- about + stub ---------------- */
+
+export function about(p, resume, ctx) {
+  const sections = p.sections.filter((s) => s.body.length);
+  const photo = ctx.exists(p.photo.src) ? `<figure class="about-photo" data-r="rise"><img src="${esc(p.photo.src)}" alt="${esc(p.photo.alt)}" width="400" height="500"></figure>` : "";
+  const hero = stage({
+    title: `<span class="h1-name" data-split>${esc(p.headline)}</span>`,
+    after: `<p class="case-lede lede fade" style="--d:600ms">${esc(p.intro)}</p>`,
+  });
   const main = `<main id="main" class="about">
-  <div class="wrap about-grid">
-    ${ctx.exists(p.photo.src) ? `<figure class="about-photo"><img src="${esc(p.photo.src)}" alt="${esc(p.photo.alt)}" width="400" height="500"></figure>` : ""}
-    <div class="about-body">
-      <h1>${esc(p.headline)}</h1>
-      <p class="case-lede">${esc(p.intro)}</p>
-      ${sections}
-      <p class="links"><a class="text-link" href="mailto:${EMAIL}">${EMAIL}</a><a class="text-link" href="resume.html">Resume <span aria-hidden="true">→</span></a></p>
-    </div>
-  </div>
+${hero}
+${section(1, "about-title", "About", `${photo}${join(sections, (s) => `<div class="chapter" data-r="rise"><h3 class="xp-t">${esc(s.heading)}</h3><div class="prose">${paras(s.body)}</div></div>`)}
+      <p class="more-wrap">${more({ label: "Read the résumé", href: "resume.html" })}</p>`)}
+${contactSection(2)}
 </main>`;
-  return layout(p, ctx, main, { current: "about" });
+  return layout(p, ctx, main, { current: "about", jsonld: personJsonLd(resume) });
 }
 
 export function stub(p, ctx) {
-  const main = `<main id="main" class="stub wrap">
-  <h1>${esc(p.headline)}</h1>
-  <p class="case-lede">${esc(p.body)}</p>
-  <p class="links"><a class="text-link" href="index.html"><span aria-hidden="true">←</span> Home</a></p>
+  const main = `<main id="main" class="stub">
+${stage({ title: `<span class="h1-name">${esc(p.headline)}</span>`, after: `<p class="case-lede lede">${esc(p.body)}</p><p class="more-wrap">${more({ label: "Home", href: "index.html" })}</p>` })}
+${contactSection(1)}
 </main>`;
   return layout(p, ctx, main);
 }

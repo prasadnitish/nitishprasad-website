@@ -14,9 +14,11 @@ const chrome = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Conte
 const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".woff2": "font/woff2", ".png": "image/png", ".jpg": "image/jpeg" };
 
 const server = createServer((req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^([/\\])+/, "");
   try {
-    const body = readFileSync(join(root, path || "index.html"));
+    const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^([/\\])+/, "");
+    const file = join(root, path || "index.html");
+    if (!file.startsWith(root)) throw new Error("outside repo root");
+    const body = readFileSync(file);
     res.writeHead(200, { "content-type": types[extname(path)] || "application/octet-stream" }).end(body);
   } catch {
     res.writeHead(404).end();

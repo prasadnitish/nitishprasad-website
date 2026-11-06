@@ -1,14 +1,33 @@
 {
-  "title": "About | Nitish Prasad",
-  "description": "Nitish Prasad is a Senior Product Manager at Amazon, based in Bellevue, Washington.",
+  "title": "About Nitish Prasad — Senior Product Manager, Amazon",
+  "description": "Nitish Prasad is a Senior Product Manager at Amazon with 12+ years across applied AI, marketplaces, and payments. He built Amplify, leads seller-incentive programs, and builds AI agent infrastructure.",
   "path": "/about",
-  "headline": "Hi, I'm Nitish.",
-  "photo": { "src": "assets/nitish-headshot.jpg", "alt": "Nitish Prasad" },
-  "intro": "I'm a Senior Product Manager at Amazon, based in Bellevue, Washington. I've spent 10+ years working across marketplaces, payments, and seller systems. I like owning the product decision and getting close enough to the implementation to make it work.",
+  "headline": "About Nitish Prasad",
+  "photo": {
+    "src": "assets/nitish-headshot.jpg",
+    "alt": "Nitish Prasad"
+  },
+  "intro": "Nitish Prasad is a Senior Product Manager at Amazon with 12+ years across applied AI, marketplaces, and payments. He built Amplify, an AI seller-insights product for about 1,600 account managers, and leads seller-incentive programs. Independently, he built SproutRoute and AI agent infrastructure, including LLM gateways, model benchmarks, and agent tooling.",
   "sections": [
-    { "heading": "Where I'm from", "body": [] },
-    { "heading": "Home", "body": ["I live on the Eastside with my family. Most weekends we're at one playground or another; my kids have a real gift for finding the ones I haven't discovered yet."] },
-    { "heading": "Why I build on the side", "body": ["SproutRoute and Sprout Math started as things I wanted for my own family. Building them keeps me close to implementation."] },
-    { "heading": "Outside work", "body": [] }
+    {
+      "heading": "Where I'm from",
+      "body": []
+    },
+    {
+      "heading": "Home",
+      "body": [
+        "I live on the Eastside with my family. Most weekends we're at one playground or another; my kids have a real gift for finding the ones I haven't discovered yet."
+      ]
+    },
+    {
+      "heading": "Why I build on the side",
+      "body": [
+        "SproutRoute and Sprout Math started as things I wanted for my own family. Building them keeps me close to implementation."
+      ]
+    },
+    {
+      "heading": "Outside work",
+      "body": []
+    }
   ]
 }

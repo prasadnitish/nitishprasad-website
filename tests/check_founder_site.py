@@ -73,7 +73,7 @@ class FounderSite(unittest.TestCase):
         tree = ET.fromstring((ROOT / 'sitemap.xml').read_text())
         urls = [e.text for e in tree.findall('.//{*}loc')]
         self.assertIn('https://www.nitishprasad.com/project-amplify', urls)
-        self.assertNotIn('https://www.nitishprasad.com/project-seller-incentives', urls)
+        self.assertIn('https://www.nitishprasad.com/project-seller-incentives', urls)
         self.assertEqual(len(urls), len(set(urls)))
 
 

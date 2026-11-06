@@ -21,3 +21,6 @@ temp/
 
 # Wrangler dev state
 .wrangler/
+
+# Agent skill folders
+.agents/

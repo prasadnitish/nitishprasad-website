@@ -1,32 +1,51 @@
 {
   "slug": "project-amplify",
   "title": "Amplify: seller-call prep for Amazon account managers | Nitish Prasad",
-  "description": "Amplify is the primary seller-insights tool for ~1,600 Amazon account managers. Average seller-call prep fell from 45 to 5 minutes.",
+  "description": "Amplify is the primary AI seller-insights tool for ~1,600 Amazon account managers. Average seller-call prep fell from 45 to 5 minutes, and monthly inference cost fell 92%.",
   "path": "/project-amplify",
   "name": "Amplify",
+  "heading": "Amplify — AI seller-insights tool",
   "context": "Amazon · Internal tool",
-  "headline": "Seller-call prep for ~1,600 Amazon account managers. Average prep time fell from 45 to 5 minutes.",
+  "headline": "Amplify is a seller-insights tool that reduced average seller-call prep from 45 to 5 minutes in a 10-account-manager study. It serves approximately 1,600 account managers across North America and Europe.",
   "meta": [
-    { "label": "Role", "value": "Senior PM. Found the problem, wrote the PR-FAQ, built it" },
-    { "label": "Timeframe", "value": "2025–" },
-    { "label": "Context", "value": "Amazon internal tool. Launched in North America; European engineering adapted it" },
-    { "label": "Access", "value": "Internal. No public link or screenshots" }
+    {
+      "label": "Role",
+      "value": "Senior PM. Found the problem, wrote the PR-FAQ, built it"
+    },
+    {
+      "label": "Timeframe",
+      "value": "2025–"
+    },
+    {
+      "label": "Context",
+      "value": "Amazon internal tool. Launched in North America; European engineering adapted it"
+    },
+    {
+      "label": "Access",
+      "value": "Internal. No public link or screenshots"
+    }
   ],
   "links": [],
   "tile": {
     "meta": "Amazon · 2025– · Internal tool",
     "line": "A seller-call prep workflow for Amazon account managers. The request was a dashboard; I built a tool that shows the next action and the evidence behind it.",
-    "metrics": ["~1,600 account managers", "45 → 5 min prep", "$3,000 → $250/month inference"]
+    "metrics": [
+      "~1,600 account managers",
+      "45 → 5 min prep",
+      "$3,000 → $250/month inference"
+    ]
   },
   "sections": [
     {
       "heading": "The problem",
-      "body": ["Marketplace account managers had seller data, dashboards, and playbooks. Before each seller call they still had to piece together what mattered and decide what to do."]
+      "body": [
+        "Marketplace account managers had seller data, dashboards, and playbooks. Before each seller call they still had to piece together what mattered and decide what to do."
+      ]
     },
     {
       "heading": "Why it mattered",
       "body": [
-        "Account managers felt it on every call: preparation averaged 45 minutes in a 10-person time study.",
+        "Account managers felt it on every call. Across 15 customer-shadowing sessions, I watched them assemble context by hand; preparation averaged 45 minutes in a 10-person time study.",
         "The original request was a dashboard aggregating seller signals. They already had dashboards. Another reporting surface would have left them doing the same synthesis."
       ]
     },
@@ -37,11 +56,22 @@
         "Rules decide, models explain. Deterministic rules handle eligibility, permissions, freshness, and routing; models synthesize and explain the evidence.",
         "Precompute instead of generating live. Pre-computation, task-specific models, and batch processing keep it fast and cheap."
       ],
-      "body": ["I wrote the PR-FAQ, made the case to leadership, and built it with AI-assisted coding. North American data engineering built the pipelines for the NA launch; European engineering adapted it for Europe."],
+      "body": [
+        "I wrote the PR-FAQ, made the case to leadership, and built it with AI-assisted coding. North American data engineering built the pipelines for the NA launch; European engineering adapted it for Europe."
+      ],
       "details": {
         "summary": "How a recommendation is produced",
-        "body": ["The workflow combines structured seller signals with policy and playbook context. The service checks permissions, seller state, eligibility, and freshness before retrieval and selective generation. The interface shows the recommended action, its evidence, and a feedback path."]
+        "body": [
+          "The workflow combines structured seller signals with policy and playbook context. The service checks permissions, seller state, eligibility, and freshness before retrieval and selective generation. The interface shows the recommended action, its evidence, and a feedback path."
+        ]
       }
+    },
+    {
+      "heading": "Release controls",
+      "body": [
+        "I set evaluation and release controls before scaling. Two features were held back over quality and privacy failures. Incorrect recommendations fell from 40% to 3%, and off-guideline emails fell from 30% to 3%.",
+        "Amplify grew from a 40-person pilot to about 1,600 account managers serving about 20,000 sellers in North America and Europe. As of October 2026, about 75% use it weekly and over 90% monthly."
+      ]
     },
     {
       "heading": "What went wrong",
@@ -49,19 +79,43 @@
         "Our anchor customer changed leaders shortly before the PR-FAQ review. I didn't confirm the new leader's decision criteria and support, and the customer withdrew during the review.",
         "I formed a cross-functional working group, sent weekly updates on decisions and risks, and expanded the pilot to two other account-management teams. Those pilots exposed gaps in the campaign workflow, which became a campaign-performance module. The original customer came back and asked us to launch.",
         "Adoption slipped three months. I now brief key stakeholders before any formal review, especially after a leadership change."
-      ]
+      ],
+      "pull": "I now brief key stakeholders before any formal review, especially after a leadership change."
     },
     {
       "heading": "Stack",
-      "body": ["Rules engine with task-specific models, precomputed and batch generation, built with AI-assisted coding."]
+      "body": [
+        "Rules engine with task-specific models, precomputed and batch generation, built with AI-assisted coding."
+      ]
     }
   ],
   "proof": {
     "metrics": [
-      { "value": "~1,600", "label": "NA/EU account managers", "basis": "Primary seller-insights tool" },
-      { "value": "45 → 5 min", "label": "Average seller-call prep (−89%)", "basis": "Before-and-after time study, 10 account managers" },
-      { "value": "< 500 ms", "label": "P95 latency", "basis": "Production" },
-      { "value": "$3,000 → $250", "label": "Monthly inference spend (−92%)", "basis": "Same workload; recommendation and email quality stayed above release thresholds" }
+      {
+        "value": "~1,600",
+        "label": "NA/EU account managers",
+        "basis": "From a 40-person pilot; ~75% weekly and 90%+ monthly usage, October 2026"
+      },
+      {
+        "value": "45 → 5 min",
+        "label": "Average seller-call prep (−89%)",
+        "basis": "Before-and-after time study, 10 account managers"
+      },
+      {
+        "value": "40% → 3%",
+        "label": "Incorrect recommendations",
+        "basis": "After evaluation and release controls"
+      },
+      {
+        "value": "< 500 ms",
+        "label": "P95 page load",
+        "basis": "Production"
+      },
+      {
+        "value": "$3,000 → $250",
+        "label": "Monthly inference cost (−92%)",
+        "basis": "Weekly batching, deterministic rules, and smaller models; quality stayed above release thresholds"
+      }
     ],
     "media": []
   },

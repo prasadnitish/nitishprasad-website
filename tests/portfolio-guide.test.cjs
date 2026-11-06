@@ -21,8 +21,9 @@ test('Amplify retains study size, measured result, and rollout population', () =
 
 test('commercial scope uses the confirmed program wording', () => {
   const result = answer('fees');
-  assert.match(result.body, /171% more products.*41% higher sales/);
-  assert.match(result.body, /three seller incentive programs that drive \$16B\+ in annual sales/);
+  assert.match(result.body, /171% higher product-level sales.*41% higher merchandise sales/);
+  assert.match(result.body, /allocates \$250M/);
+  assert.doesNotMatch(result.body, /\$16B|more products|free cash flow|May 2025/);
   assert.doesNotMatch(result.body, /fee-incentive portfolio|associated with|targeted ASINs/);
   assert.match(result.body, /Senior Product Manager at Amazon/);
 });

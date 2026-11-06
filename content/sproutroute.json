@@ -5,8 +5,9 @@
   "path": "/project-sproutroute",
   "ogImage": "og-sproutroute.png",
   "name": "SproutRoute",
+  "heading": "SproutRoute — family trip planner",
   "context": "Independent product · Live on the web",
-  "headline": "A family trip planner with a day-by-day itinerary, route maps, packing, and safety guidance in one place.",
+  "headline": "SproutRoute is a family trip planner that brings day-by-day itineraries, route maps, packing, and safety guidance into one plan.",
   "meta": [
     {
       "label": "Role",

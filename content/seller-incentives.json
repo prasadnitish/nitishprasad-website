@@ -1,0 +1,63 @@
+{
+  "slug": "project-seller-incentives",
+  "title": "Seller Incentives: Amazon seller fee programs | Nitish Prasad",
+  "description": "Nitish Prasad allocates $250M in Amazon seller incentives across seven programs and five experiments. A high-ASP incentive drove $40M in incremental sales, and a controlled test measured 171% higher product-level sales.",
+  "path": "/project-seller-incentives",
+  "name": "Seller Incentives",
+  "heading": "Seller Incentives — Amazon seller fee programs",
+  "context": "Amazon · Seller fees and incentives",
+  "headline": "Seller Incentives is a set of Amazon seller fee programs that helps sellers add products and test regional launches. I allocate $250M of the portfolio to targeted incentives and redesigned how their results are measured.",
+  "tile": {
+    "line": "$250M in targeted seller incentives, $40M in incremental sales from one launch, and a controlled measurement redesign."
+  },
+  "meta": [
+    { "label": "Role", "value": "Senior Product Manager; strategy, allocation, and measurement" },
+    { "label": "Timeframe", "value": "June 2025–present" },
+    { "label": "Scope", "value": "$250M across seven launched programs and five experiments" }
+  ],
+  "links": [
+    { "label": "See role and dates", "href": "resume.html#experience-title" }
+  ],
+  "sections": [
+    {
+      "heading": "The seller decision",
+      "body": ["Third-party sellers decide which products to add and whether to expand beyond a regional launch. The fee and incentive programs address different barriers in those decisions."]
+    },
+    {
+      "heading": "Ownership",
+      "body": ["Seller incentives sat across two VP-level organizations. I aligned both to move ownership of the $1.4B seller-incentive portfolio to the U.S. seller business. I now allocate $250M of it to targeted incentives across seven launched programs and five experiments."]
+    },
+    {
+      "heading": "Three of the programs",
+      "list": [
+        "Value-Based Incentives rewards sellers for launching in-demand products.",
+        "FBA Jumpstart lets sellers test new products in one region before a national launch.",
+        "High-ASP Incentives removes structural barriers for sellers bringing products priced over $50 into FBA."
+      ],
+      "body": ["I launched FBA Jumpstart and the High-ASP Incentive Program. High-ASP was the first high-average-selling-price incentive the seller business owned end to end. It reached an 80% pitch rate and drove $40M in incremental sales in Q2 2026."]
+    },
+    {
+      "heading": "What the experiment measured",
+      "body": [
+        "I redesigned how we measure incentives with a senior economist, using statistically valid control groups. Over six months, the Value-Based Incentive Program delivered 171% higher product-level sales and 41% higher merchandise sales versus control.",
+        "The $40M, 171%, and 41% figures each come from a single program. I don't count the merchandise sales the wider portfolio supports as incremental sales."
+      ]
+    },
+    {
+      "heading": "Related seller workflow",
+      "body": ["In the same role, I built Amplify, a separate AI seller-insights product for account managers. Its customer workflow and measured preparation-time result are documented in the Amplify case study."]
+    }
+  ],
+  "proof": {
+    "metrics": [
+      { "value": "$40M", "label": "Incremental sales, Q2 2026", "basis": "High-ASP Incentive Program, the first owned end to end by the seller business" },
+      { "value": "171% higher", "label": "Product-level sales", "basis": "Value-Based Incentive Program versus control, six months" },
+      { "value": "41% higher", "label": "Merchandise sales", "basis": "Same Value-Based Incentive measurement" },
+      { "value": "$250M", "label": "Allocated to targeted incentives", "basis": "Seven launched programs and five experiments" }
+    ],
+    "media": []
+  },
+  "footerLinks": [
+    { "label": "Read the Amplify case study", "href": "project-amplify.html" }
+  ]
+}

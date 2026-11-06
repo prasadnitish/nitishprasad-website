@@ -347,6 +347,12 @@
   }
 
   async function initRag() {
+    document.querySelectorAll("#rag-form [data-fill]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (button.dataset.domain) document.querySelector("#rag-domain").value = button.dataset.domain;
+        document.querySelector("#rag-question").value = button.dataset.fill;
+      });
+    });
     const manifest = await renderManifest("artifacts/manifest.json");
     const [travel, seller, evaluation] = await Promise.all([
       fetchJson("artifacts/travel-docs.json"),
@@ -459,7 +465,7 @@
       `).join("");
       setResult(result, `
         <div class="result-label">COMMITTED CAMPAIGN / ${escapeHtml(artifact.generated_at)}</div>
-        <div class="gate ${artifact.verdict.toLowerCase()}">${escapeHtml(artifact.verdict)}</div>
+        <div class="gate ${escapeHtml(artifact.verdict.toLowerCase())}">${escapeHtml(artifact.verdict)}</div>
         <p>${escapeHtml(artifact.reasons.join(" "))}</p>
         <div class="metric-rail">
           <div class="metric"><span>Rendered</span><strong>${rows.length} / ${artifact.results.length}</strong></div>

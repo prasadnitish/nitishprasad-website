@@ -353,6 +353,11 @@ h1,
   text-wrap: balance;
 }
 
+.case-hero .case-title {
+  max-width: 20ch;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+}
+
 h2 {
   max-width: 12ch;
   color: var(--ink);

@@ -12,12 +12,16 @@ const load = (name) => JSON.parse(readFileSync(join(root, "content", `${name}.js
 const version = (file) => createHash("sha256").update(readFileSync(join(root, file))).digest("hex").slice(0, 10);
 
 const content = Object.fromEntries(
-  ["home", "resume", "amplify", "sproutroute", "sproutmath", "about", "ai-os"].map((name) => [name, load(name)]),
+  ["home", "resume", "amplify", "sproutroute", "sproutmath", "seller-incentives", "about", "ai-os"].map((name) => [name, load(name)]),
 );
 const ctx = {
   exists: (src) => Boolean(src) && existsSync(join(root, src)),
   cssVersion: version("site.css"),
   jsVersion: version("site.js"),
+  // Case-study order for "Case study 2 of 4" and the next-case panel.
+  caseOrder: ["amplify", "seller-incentives", "sproutroute", "sproutmath"].map((key) => ({
+    slug: content[key].slug, name: content[key].name, line: content[key].tile?.line || content[key].headline,
+  })),
 };
 
 const pages = {
@@ -25,8 +29,9 @@ const pages = {
   "project-amplify.html": caseStudy(content.amplify, ctx),
   "project-sproutroute.html": caseStudy(content.sproutroute, ctx),
   "project-sproutmath.html": caseStudy(content.sproutmath, ctx),
+  "project-seller-incentives.html": caseStudy(content["seller-incentives"], ctx),
   "resume.html": resume(content.resume, ctx),
-  "about.html": about(content.about, ctx),
+  "about.html": about(content.about, content.resume, ctx),
   "enterprise-ai-platform.html": stub(content["ai-os"], ctx),
 };
 
