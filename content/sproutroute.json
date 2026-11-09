@@ -1,7 +1,7 @@
 {
   "slug": "project-sproutroute",
   "title": "SproutRoute: family trip planner | Nitish Prasad",
-  "description": "SproutRoute is a family trip planner with day-by-day itineraries, route maps, packing, and safety guidance. Designed, built, and operated by Nitish Prasad.",
+  "description": "SproutRoute is a family trip planner with day-by-day itineraries, route maps, packing, and safety guidance, planned from a curated database of family attractions. Designed, built, and operated by Nitish Prasad.",
   "path": "/project-sproutroute",
   "ogImage": "og-sproutroute.png",
   "name": "SproutRoute",
@@ -19,7 +19,7 @@
     },
     {
       "label": "Status",
-      "value": "Live on the web · iOS beta on TestFlight"
+      "value": "Live on the web · iOS app on TestFlight"
     }
   ],
   "links": [
@@ -35,7 +35,7 @@
     }
   ],
   "tile": {
-    "meta": "Independent · Live on web · iOS beta on TestFlight",
+    "meta": "Independent · Live on web · iOS app on TestFlight",
     "line": "Plans family trips: day-by-day itinerary, route maps, packing, and safety guidance.",
     "image": {
       "src": "assets/screenshots/sproutroute-web-route-20260909.jpg",
@@ -67,9 +67,11 @@
       "heading": "What I did",
       "list": [
         "AI for suggestions, rules and APIs for facts. AI proposes the itinerary; rules produce packing lists; dedicated services supply weather, place details, and map directions.",
+        "Plans come from a curated database: 547 destinations and about 10,400 family attractions, 7,500 of them matched to Wikidata for coordinates that are free to show on any map.",
         "Moved packing from AI to rules after the AI output proved inconsistent.",
         "Put safety highlights on the main plan instead of a separate tab. The full guidance stays one click away.",
-        "Plan cities in parallel. Two city plans run at once, and packing and safety start without waiting for the itinerary."
+        "Plan cities in parallel. Two city plans run at once, and packing and safety start without waiting for the itinerary.",
+        "Moved the family-fit judgment for each attraction to a decision model (TypeSafe's Jev). It answers in about 70 ms, and Claude Haiku takes the places Jev is unsure about."
       ],
       "body": [
         "I took SproutRoute from the first idea through design, implementation, and launch, and I operate it."
@@ -79,27 +81,28 @@
       "heading": "What went wrong",
       "body": [
         "A Japan demo exposed missing attractions, slow generation, and maps that showed a city instead of the day's route. I traced the browser requests and production timings, repaired the failure paths, and rechecked the full trip on desktop and a narrow screen.",
-        "AI still proposes venues and safety tips. A map route doesn't prove every suggestion is open, suitable, or safe; broader venue and safety evaluation is the next piece of work."
+        "Evals found what the demo did not. The attractions database had been ignored since July: the query that loaded candidates returned no rows for any city, so the model planned from memory. That query is fixed. A live plan also put the Museum of Flight fifteen minutes before closing, which led to a program check on opening hours.",
+        "Venue and safety claims are still not checked by a person. Scoring ten full plans by hand is the next step."
       ]
     },
     {
       "heading": "Stack",
       "body": [
-        "React and Express on Railway, Google Maps, weather and place-detail APIs, and a model chosen per task (Gemini Flash for itineraries)."
+        "React and Express on Railway, Supabase, Google Maps and Places, Wikidata, and weather APIs. Gemini 3.8 Flash writes itineraries, with GPT-6 Luna and Claude as fallbacks; TypeSafe's Jev judges family fit."
       ]
     }
   ],
   "proof": {
     "metrics": [
       {
-        "value": "12.2 s",
-        "label": "First city ready",
-        "basis": "One production run: Tokyo → Kyoto → Hakone, 8 days, Sep 9, 2026"
+        "value": "21–30 s",
+        "label": "First day of the plan on screen",
+        "basis": "Nine production runs of three trips (Orlando + Miami, Lisbon, Rome), Nov 8, 2026. Model generation is most of it."
       },
       {
-        "value": "25.0 s",
-        "label": "Full three-city route ready",
-        "basis": "Same run; timing starts after route confirmation"
+        "value": "69 ms",
+        "label": "Family-fit judgment with a decision model",
+        "basis": "Jev, median of 303 labeled places; Claude Haiku took 1,140 ms at the same accuracy. Nov 8, 2026"
       }
     ],
     "media": [
