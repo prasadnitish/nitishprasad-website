@@ -9,8 +9,8 @@
     "rustIgnoredLiveWeb": 2,
     "uiPassed": 66,
     "simulatedWritingWorkflow": "passed: approval, five steps, memory editing, reopen, Markdown export",
-    "nativeDistribution": "universal 2.0.3 app and DMG signed, notarized, stapled; signature and Gatekeeper accepted; earlier quarantined 2.0.2 copy opened under App Translocation",
-    "bundledExports": "native Markdown/PDF report exported from translocated copy; packaged Pandoc produced Word and PowerPoint with developer tools removed from PATH",
+    "nativeDistribution": "universal 2.0.3 app and DMG signed, notarized, stapled; Gatekeeper accepted; owner-opened quarantined copy observed under App Translocation with exact build identity; native preflight and exports passed",
+    "bundledExports": "signed 2.0.3 app exported Markdown/PDF report and a 24-file package with Word/PDF; all package hashes/sizes verified; earlier packaged Pandoc PowerPoint smoke check passed with developer tools removed from PATH",
     "liveApi": "five explicitly approved synthetic writing requests completed on openai/gpt-4.1-mini through OpenAI; $0.009346 reported; two earlier free-router Google AI Studio 429 failures preserved",
     "notifications": "inbox count, preference persistence and test request observed; OS banner/click delivery unverified while sharing restrictions were active",
     "documentFormatting": "native 2.0.3 regenerated readable Word/PDF from the completed synthetic result; 24-file package checksums verified; original artifact retained"
@@ -21,8 +21,7 @@
     "Performance, adoption, or comparison with competing products",
     "Completed corresponding-source distribution for bundled programs",
     "Visible OS notification delivery and click handling",
-    "Intel hardware behavior",
-    "Final 2.0.3 quarantined-installer GUI opening"
+    "Intel hardware behavior"
   ],
   "basis": "Local release-review records and implementation inspection. Counts describe the dated check run, not current production usage.",
   "implementationReferences": [
@@ -35,5 +34,6 @@
     "crates/bff-core/src/attention.rs",
     "crates/bff-app/src/attention.rs",
     "crates/bff-core/src/run_report.rs"
-  ]
+  ],
+  "liveWorkflowMechanicsVerified": true
 }
