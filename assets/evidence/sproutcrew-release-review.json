@@ -2,7 +2,7 @@
   "project": "SproutCrew",
   "releaseCandidate": "2.0.5",
   "reviewedAt": "2026-11-09",
-  "publicLaunch": false,
+  "publicLaunch": true,
   "liveModelQualityVerified": false,
   "checks": {
     "rustPassed": 1052,
@@ -18,15 +18,15 @@
     "restartCopy": "native 2.0.4 restart confirmation correctly disclosed provider allowance use; cancellation preserved the original project and created nothing",
     "officeReplacement": "2.0.5 signed candidate: docx-rs 0.4.22, PptxGenJS 4.0.1 and bounded QuickJS; Typst retained. Actual DOCX/PPTX opened in Word/PowerPoint without repair prompts; both reported Accessibility: Good to go for the corrected synthetic fixture.",
     "exportPipeline": "synthetic app-core fixture generated client/final Word/PDF/PPTX, decision log, Markdown/PDF report and full package; all 39 package hashes/sizes matched, no missing/incomplete parts; zero provider requests",
-    "distributionMaterials": "64,821,744-byte universal DMG; five exact unmodified MPL crate sources and three signed-app notice files archived and byte-verified; all three uploaded to versioned public test URLs and downloaded hashes matched. Main website release remains unavailable pending fresh-install check."
+    "distributionMaterials": "64,821,744-byte universal DMG; five exact unmodified MPL crate sources and three signed-app notice files archived and byte-verified; all three uploaded to versioned public test URLs and downloaded hashes matched. Product website now serves enabled release metadata matching those exact public hashes.",
+    "freshAppData": "owner-relayed friend test: Apple Silicon, Chrome, normal Internet first-open confirmation, Settings 2.0.5, empty projects/no saved connections, non-API preflight pass, completed project survived reopening. First-drag Finder Replace prompt remains unexplained; DMG Applications symlink verified normal. No pristine Applications-directory or exact macOS-version claim."
   },
   "notEstablished": [
     "Live API workflow quality or factual accuracy",
-    "Fresh-user GUI installation and workflow completion",
+    "Fresh-user live AI workflow completion",
     "Performance, adoption, or comparison with competing products",
     "Intel hardware behavior",
-    "Desktop notification banner presentation",
-    "Public website and portfolio deployment"
+    "Desktop notification banner presentation"
   ],
   "basis": "Local release-review records and implementation inspection, November 8–9, 2026. Counts describe the dated check run, not current production usage.",
   "implementationReferences": [
@@ -43,5 +43,8 @@
     "crates/bff-core/src/clientfiles.rs",
     "crates/bff-core/tests/export_pipeline.rs"
   ],
-  "liveWorkflowMechanicsVerified": true
+  "liveWorkflowMechanicsVerified": true,
+  "freshAppDataProfileVerified": true,
+  "publicProductUrl": "https://www.sproutcrew.app/",
+  "publicVersion": "2.0.5"
 }

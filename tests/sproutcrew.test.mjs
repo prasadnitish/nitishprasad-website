@@ -34,7 +34,7 @@ test('diagram content is escaped and unknown diagram kinds fail the build', () =
 
 test('evidence distinguishes implementation checks from live AI quality and launch status', () => {
   const html = page();
-  assert.match(html, /release candidate/i);
+  assert.match(html, /free macOS public beta/i);
   assert.match(html, /not a live-model quality benchmark/i);
   assert.match(html, /no automatic cross-project memory/i);
   assert.match(html, /not a tamper-proof audit log/i);
@@ -44,7 +44,8 @@ test('evidence distinguishes implementation checks from live AI quality and laun
   assert.match(html, /PptxGenJS/);
   assert.match(html, /QuickJS/);
   assert.doesNotMatch(html, /Bundled Pandoc and Typst/);
-  assert.equal(evidence.publicLaunch, false);
+  assert.equal(evidence.publicLaunch, true);
+  assert.equal(evidence.freshAppDataProfileVerified, true);
   assert.equal(evidence.liveModelQualityVerified, false);
   assert.equal(evidence.checks.rustPassed, 1052);
   assert.doesNotMatch(JSON.stringify(evidence), /\/Users\/|sk-proj-|sk-ant-|YNCCXQ/);
