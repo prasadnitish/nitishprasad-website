@@ -1,19 +1,20 @@
 {
   "project": "SproutCrew",
-  "releaseCandidate": "2.0.3",
+  "releaseCandidate": "2.0.4",
   "reviewedAt": "2026-11-08",
   "publicLaunch": false,
   "liveModelQualityVerified": false,
   "checks": {
-    "rustPassed": 1048,
+    "rustPassed": 1049,
     "rustIgnoredLiveWeb": 2,
     "uiPassed": 66,
     "simulatedWritingWorkflow": "passed: approval, five steps, memory editing, reopen, Markdown export",
-    "nativeDistribution": "universal 2.0.3 app and DMG signed, notarized, stapled; Gatekeeper accepted; owner-opened quarantined copy observed under App Translocation with exact build identity; native preflight and exports passed",
+    "nativeDistribution": "universal 2.0.4 app and DMG signed, notarized, stapled; Gatekeeper accepted; final 2.0.4 GUI pending an unlocked Mac. Preceding signed 2.0.3 owner-opened quarantined copy passed native preflight and exports under App Translocation",
     "bundledExports": "signed 2.0.3 app exported Markdown/PDF report and a 24-file package with Word/PDF; all package hashes/sizes verified; earlier packaged Pandoc PowerPoint smoke check passed with developer tools removed from PATH",
     "liveApi": "five explicitly approved synthetic writing requests completed on openai/gpt-4.1-mini through OpenAI; $0.009346 reported; two earlier free-router Google AI Studio 429 failures preserved",
     "notifications": "inbox count, preference persistence and test request observed; OS banner/click delivery unverified while sharing restrictions were active",
-    "documentFormatting": "native 2.0.3 regenerated readable Word/PDF from the completed synthetic result; 24-file package checksums verified; original artifact retained"
+    "documentFormatting": "native 2.0.3 regenerated readable Word/PDF from the completed synthetic result; 24-file package checksums verified; original artifact retained",
+    "tokenCostAccounting": "fixture verified: retain provider-reported dollars separately from token charges; missing token counts consume the full token reservation; absent dollar reports remain unknown"
   },
   "notEstablished": [
     "Live API workflow quality or factual accuracy",

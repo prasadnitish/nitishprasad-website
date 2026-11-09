@@ -26,7 +26,7 @@
     },
     {
       "label": "Status",
-      "value": "Signed macOS 2.0.3 release candidate; public beta in preparation"
+      "value": "Signed macOS 2.0.4 release candidate; public beta in preparation"
     }
   ],
   "links": [
@@ -206,7 +206,7 @@
       "heading": "Provider routing and cost controls",
       "body": [
         "The public candidate constructs API engines only; subscription CLI routes are disabled. Read-only provider endpoints validate keys before Keychain storage. The Rust HTTP client uses fixed provider hosts. The interface explains that API billing is separate from a consumer chat login.",
-        "Every request reserves an estimated worst case before dispatch. A shared spend book coordinates concurrent work across routes and projects. UTF-8 byte estimates conservatively bound input usage. New key connections count tokens unless explicit pricing is configured; a token allowance is not a dollar spending guarantee.",
+        "Every request reserves an estimated worst case before dispatch. A shared spend book coordinates concurrent work across routes and projects. UTF-8 byte estimates conservatively bound input usage. New key connections count tokens unless explicit pricing is configured. Provider-reported dollars are retained as a separate reading, without settling token reservations or implying a dollar cap; missing dollar reports remain unknown. A token allowance is not a dollar spending guarantee.",
         "For OpenRouter's free route and explicit free variants, requests set zero prompt, completion, and request price ceilings, disable provider fallback, and deny provider data collection. If no eligible endpoint is available, the request fails. A person must deliberately select a paid model to use that route."
       ],
       "diagram": {
@@ -260,8 +260,8 @@
     {
       "heading": "What the release checks establish",
       "body": [
-        "The 8 November 2026 check run recorded 1,048 passing Rust tests and 66 passing UI tests, with two live-web tests intentionally ignored. Fixture checks include action-policy enforcement, failed-attempt report history, attention grouping and duplicate suppression. An earlier simulated-HTTP integration completed the five-step writing flow, edited memory, reopened the project, and exported the final Markdown. This is not a live-model quality benchmark.",
-        "The universal macOS 2.0.3 app and DMG were signed, notarized and stapled, and passed signature and Gatekeeper checks. After the owner opened the extracted quarantined copy through Finder, the exact app was observed under macOS App Translocation with its 5:43 PM build identity. Native preflight, retained connection, report export and a 24-file package passed; package hashes and sizes were verified. The 2.0.3 follow-up also corrects API output instructions, Markdown-envelope document formatting and cost display. These checks used the existing Mac profile, not a fresh user or Intel hardware.",
+        "The 8 November 2026 check run recorded 1,049 passing Rust tests and 66 passing UI tests, with two live-web tests intentionally ignored. Fixture checks include action-policy enforcement, failed-attempt report history, attention grouping and duplicate suppression. An earlier simulated-HTTP integration completed the five-step writing flow, edited memory, reopened the project, and exported the final Markdown. This is not a live-model quality benchmark.",
+        "The universal macOS 2.0.4 app and DMG were signed, notarized and stapled, and passed signature and Gatekeeper checks. The preceding signed 2.0.3 copy opened through Finder and was observed under App Translocation with its exact build identity; native preflight, retained connection, report export and a 24-file package passed. Package hashes and sizes were verified. Version 2.0.3 corrected API output instructions and Markdown-envelope formatting; 2.0.4 separately preserves reported dollars alongside token limits. Final 2.0.4 GUI verification is pending an unlocked Mac. These checks do not establish fresh-user or Intel hardware behavior.",
         "The saved OpenRouter key worked. Dashboard upstream logs identified Google AI Studio 429s on both free-router attempts. A separately approved check then completed all five synthetic writing stages on GPT-4.1 Mini through OpenRouter/OpenAI, with $0.009346 reported. Successful generation records matched the app, and the run exported Word, PDF and an audit package. The earlier failures remain visible. Five same-model steps are a mechanics check, not independent review or a writing-quality benchmark: the final text was about 441 words against a 500-word brief, and used generic phrasing. Fresh-install checks, visible notification delivery/click handling and complete corresponding-source distribution remain release gates."
       ],
       "details": {
