@@ -38,6 +38,11 @@
       "label": "Product website",
       "href": "https://www.sproutcrew.app/",
       "external": true
+    },
+    {
+      "label": "Download the App",
+      "href": "https://www.sproutcrew.app/download",
+      "external": true
     }
   ],
   "proof": {
