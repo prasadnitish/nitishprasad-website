@@ -3,6 +3,8 @@
 // Design: "Swiss Motion" (12-column grid, Archivo, one red). Motion lives in site.js and is optional:
 // every page is complete without JavaScript and under prefers-reduced-motion.
 
+import { technicalFigure } from "./technical-figures.mjs";
+
 const SITE = "https://www.nitishprasad.com";
 const EMAIL = "hello@nitishprasad.com";
 const LINKEDIN = "https://www.linkedin.com/in/nitishprasad/";
@@ -127,7 +129,7 @@ ${page.noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<link
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="site.css?v=${ctx.cssVersion}">
-${jsonld}</head>
+${join(page.styles, (src) => `<link rel="stylesheet" href="${esc(safeHref(src))}">\n`)}${jsonld}</head>
 <body class="founder-site site">
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
@@ -176,8 +178,7 @@ export function home(c, ctx) {
   const builder = join(builds, (b, i) => `<article class="bld" data-r="flip" style="--i:${i}">
         <div>
           <p class="idx">3.${i + 1}</p>
-          <h3>${esc(b.name)}</h3>
-          ${b.badge && ctx.exists(b.badge.logo) ? `<img src="${esc(b.badge.logo)}" alt="${esc(b.badge.alt)}" width="120" height="120" data-r="coin">` : ""}
+          <h3>${esc(b.name)}</h3>${b.badge && ctx.exists(b.badge.logo) ? `\n          <img src="${esc(b.badge.logo)}" alt="${esc(b.badge.alt)}" width="120" height="120" data-r="coin">` : ""}
         </div>
         <div class="bld-r">
           <p>${esc(b.line)}</p>
@@ -224,7 +225,7 @@ function chapter(s, id, no, first) {
   const details = s.details ? `<details class="disclosure"><summary>${esc(s.details.summary)}</summary><div class="prose">${paras(s.details.body)}</div></details>` : "";
   return `<section class="chapter" id="${id}" aria-labelledby="${id}-h">
         <div class="sec-head"><p class="sec-no">${no}</p><h2 id="${id}-h">${esc(s.heading)}</h2></div>
-        ${list}${prose}${pull}${details}
+        ${s.proseFirst ? prose + list : list + prose}${technicalFigure(s.diagram, esc)}${pull}${details}
       </section>`;
 }
 
@@ -267,7 +268,7 @@ export function caseStudy(s, ctx) {
       <ol class="toc" data-toc>${toc}</ol>
     </div></div>
     <div class="sec-body">${join(chapters, (c, j) => chapter(c, slugify(c.heading), `${storyNo}.${j + 1}`, j === 0))}${buildNotes(s.buildNotes)}
-      <ul class="case-foot">${join([{ label: "Back to work", href: "index.html#work" }, ...(s.footerLinks || [])], (l) => `<li>${more(l)}</li>`)}</ul>
+      <ul class="case-foot">${join([{ label: s.technical ? "Back to Builder" : "Back to work", href: s.technical ? "index.html#builder" : "index.html#work" }, ...(s.footerLinks || [])], (l) => `<li>${more(l)}</li>`)}</ul>
     </div>
   </div>
 </section>`;
@@ -281,14 +282,14 @@ export function caseStudy(s, ctx) {
     : "";
 
   const hero = stage({
-    crumb: `<nav class="crumb fade" style="--d:100ms" aria-label="Breadcrumb"><a href="index.html#work">Work</a>${idx >= 0 ? `<span>Case study ${idx + 1} of ${order.length}</span>` : ""}<span>${esc(s.context)}</span></nav>`,
+    crumb: `<nav class="crumb fade" style="--d:100ms" aria-label="Breadcrumb"><a href="index.html#${s.technical ? "builder" : "work"}">${s.technical ? "Builder" : "Work"}</a>${idx >= 0 ? `<span>Case study ${idx + 1} of ${order.length}</span>` : ""}<span>${esc(s.context)}</span></nav>`,
     title: titleParts(s.heading, s.name),
     after: `<p class="case-lede lede fade" style="--d:600ms">${esc(s.headline)}</p>
     ${metaList(s.meta)}
     ${s.links.length ? `<ul class="crumb stage-links fade" style="--d:900ms">${join(s.links, (l) => `<li>${more(l)}</li>`)}</ul>` : ""}`,
   });
 
-  const main = `<main id="main" class="case">
+  const main = `<main id="main" class="case${s.technical ? " technical-case" : ""}">
 ${hero}
 ${proof}
 ${tour}
@@ -296,7 +297,7 @@ ${story}
 ${nextPanel}
 ${contactSection(no)}
 </main>`;
-  return layout(s, ctx, main, { current: "work" });
+  return layout(s, ctx, main, { current: s.technical ? "builder" : "work" });
 }
 
 /* ---------------- résumé ---------------- */

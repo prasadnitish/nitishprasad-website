@@ -1,0 +1,287 @@
+{
+  "slug": "project-sproutcrew",
+  "path": "/project-sproutcrew",
+  "title": "SproutCrew: an AI review board built with Rust and Tauri | Nitish Prasad",
+  "description": "How SproutCrew was built: a Rust backend inside a Tauri Mac app, React UI, SQLite event journal, version-bound approvals, provider routing, and persistent project memory.",
+  "name": "SproutCrew",
+  "heading": "SproutCrew — the review board for your AI agents",
+  "headline": "SproutCrew is a Mac workspace for people who write, research, and develop ideas. Bring a brief and your sources, give the crew your audience and voice, approve its plan, and review the work before exporting it.",
+  "context": "Independent product · Technical case study",
+  "technical": true,
+  "styles": [
+    "sproutcrew-case.css"
+  ],
+  "meta": [
+    {
+      "label": "My role",
+      "value": "Product design, architecture, AI-assisted engineering"
+    },
+    {
+      "label": "Built for",
+      "value": "People who already run AI agents"
+    },
+    {
+      "label": "The workflow",
+      "value": "Brief → plan → draft → check → revise"
+    },
+    {
+      "label": "Status",
+      "value": "Signed macOS 2.0.3 release candidate; public beta in preparation"
+    }
+  ],
+  "links": [
+    {
+      "label": "Walk through the use case",
+      "href": "#from-interview-notes-to-a-newsletter"
+    },
+    {
+      "label": "Product website",
+      "href": "https://www.sproutcrew.app/",
+      "external": true
+    }
+  ],
+  "proof": {
+    "metrics": [],
+    "media": []
+  },
+  "sections": [
+    {
+      "heading": "From interview notes to a newsletter",
+      "body": [
+        "Consider a product manager who has customer interview notes and wants a 500-word newsletter for the team. The piece needs a clear point of view, the right voice, and claims that can be traced to the supplied notes.",
+        "SproutCrew keeps the brief, sources, plan, drafts, and checking passes together in one project. The crew is a set of writing and checking roles that the person can inspect and configure. The same workspace also supports proposals, research briefs from supplied sources, and brainstorming.",
+        "The aim is a finished piece the person can edit and review. Here is the user journey for this illustrative example; the engineering sections below explain the controls behind each step."
+      ],
+      "list": [
+        "Bring the context: add the interview notes, describe the audience and length, and save voice preferences in shared project memory.",
+        "Review the plan: see the outline, draft, edit, check, and final-revision steps, choose the models, then approve the work.",
+        "Shape the result: read the draft and checking pass, ask questions, and rerun a step with feedback when it needs another pass.",
+        "Take the work with you: export the finished text in a supported format, such as Word or PDF, and make the final decision about sharing it."
+      ],
+      "details": {
+        "summary": "Example brief",
+        "body": [
+          "“Turn these customer interview notes into a 500-word newsletter for product managers. Keep a direct, warm voice. Cite the notes, label assumptions, and flag anything that needs more evidence.” This is an illustrative brief. Live-model evaluations are addressed separately in the release checks."
+        ]
+      },
+      "proseFirst": true
+    },
+    {
+      "heading": "A backend on the Mac",
+      "body": [
+        "Supporting this user journey means coordinating context, ownership, cost, and review across multiple steps. I designed the product and built it with AI-assisted engineering, keeping that coordination in a local Rust backend.",
+        "The backend runs inside the desktop app. React and TypeScript render the interface; Tauri commands cross the native IPC boundary; a Rust application layer owns planning, dispatch, sources, artifacts, and approvals. The UI does not persist provider credentials or call inference APIs directly.",
+        "Cloudflare is the distribution layer: the product website runs on Pages and release files use R2. It is not a hosted inference backend. Requests leave the Mac over HTTPS to the selected provider. OpenRouter forwards inference to an upstream model provider."
+      ],
+      "diagram": {
+        "kind": "architecture",
+        "layers": [
+          {
+            "title": "React + TypeScript",
+            "body": "Brief, plan, sources, memory, review, and usage screens. Vite builds the interface."
+          },
+          {
+            "title": "Tauri command boundary",
+            "body": "Typed command arguments enter native handlers. Progress returns through an IPC channel."
+          },
+          {
+            "title": "Rust application + core",
+            "body": "App → Studio → RoutedEngine → ApiEngine. Local policy checks precede provider requests."
+          }
+        ],
+        "stores": [
+          {
+            "title": "SQLite",
+            "body": "Logical events and rebuilt state"
+          },
+          {
+            "title": "Project files",
+            "body": "Sources, artifacts, checkpoints, traces"
+          },
+          {
+            "title": "JSON",
+            "body": "Editable notes and route settings"
+          },
+          {
+            "title": "macOS Keychain",
+            "body": "Provider API credentials"
+          }
+        ],
+        "services": [
+          {
+            "title": "Inference APIs",
+            "body": "OpenRouter first; direct OpenAI and Anthropic alternatives. Selected context leaves the device."
+          },
+          {
+            "title": "Cloudflare Pages + R2",
+            "body": "Website and versioned release delivery. Separate from project execution."
+          }
+        ],
+        "boundary": "Project storage is local. Inference is remote. There is no SproutCrew account or built-in cloud project sync.",
+        "caption": "Architecture and trust boundaries. UI actions enter Rust through Tauri IPC. The native backend manages local state and sends bounded requests to fixed provider endpoints; Cloudflare serves distribution assets separately."
+      }
+    },
+    {
+      "heading": "A workflow with explicit gates",
+      "body": [
+        "Agents are roles in a plan, not separate cloud services. Each role has a route, model, effort setting, and step guide. The writing workflow is outline → draft → edit → check → final revision. A single connected provider can perform both writing and checking, but that is a second pass rather than independent verification.",
+        "Approval binds a canonical SHA-256 hash of the plan and execution scope: role/tool policy, source snapshots, selected capabilities, budgets, routing and request bounds. Material changes require fresh approval. The Rust core checks Allow / Ask / Deny for app-owned actions; reviewer roles remain read-only and shell stays denied. Provider output cannot grant authority. This is application-level enforcement, not an operating-system sandbox.",
+        "A cross-project Decision inbox collects plans, action requests, findings, escalations, code diffs and failed steps. A native watcher updates its count and can request grouped, generic Mac alerts while the app is in the background. Clicking an alert opens the inbox; it cannot approve work. Permissions, Focus and screen-sharing settings still control actual OS delivery."
+      ],
+      "diagram": {
+        "kind": "execution",
+        "steps": [
+          {
+            "title": "Describe and plan",
+            "body": "Choose a workflow or request a plan through a connected API.",
+            "detail": "Validate roles, stage IDs, dependencies, routes, and models. An API-generated plan cannot silently switch to an unrequested route or model."
+          },
+          {
+            "title": "Approve the exact scope",
+            "body": "Bind approval to the canonical SHA-256 scope hash.",
+            "detail": "The plan, role/tool policy, sources, capability choices, budget and provider settings are part of the approved scope. A material change closes the dispatch gate until fresh approval."
+          },
+          {
+            "title": "Dispatch a ready step",
+            "body": "Check dependencies, stop state, and allowance before sending context.",
+            "detail": "Build bounded context, reserve usage, and create the task's trace. In-flight workers share spending books and a stop latch."
+          },
+          {
+            "title": "Collect and check",
+            "body": "Register the artifact version; attach review findings to its content hash.",
+            "detail": "A review for an old or unknown artifact version is refused. A material revision invalidates earlier reviews; a checking report cannot edit the artifact through its report path."
+          },
+          {
+            "title": "Revise and export",
+            "body": "Apply findings, retain open questions, and export the finished work.",
+            "detail": "Bundled Pandoc and Typst produce supported Word, slide, and PDF exports. The person still checks claims and decides whether to share the result."
+          }
+        ],
+        "caption": "Execution lifecycle. Open “Inspect the control” on any step for the actual gate behind the interaction. The diagram describes implemented behavior, not a live AI run."
+      }
+    },
+    {
+      "heading": "Memory that survives the next agent",
+      "body": [
+        "Shared memory is an explicit instruction layer. Project-wide notes live in notes.json; a note can also target one step. Every subsequent run rebuilds context from the current notes, so a writer and a checker can receive the same audience, voice, and decisions after the app reopens.",
+        "This is not a vector database or autonomous learning system. There is no automatic cross-project memory. Editing validates the replacement before saving it through a temporary file and rename, while preserving note identity and scope. A damaged notes file is an error rather than an empty list that can be overwritten.",
+        "Instructions and source material have different roles. User notes sit with the step's instructions; files and earlier results are bounded data blocks with source IDs and truncation markers. That makes the trust distinction explicit; it does not guarantee immunity from prompt injection."
+      ],
+      "diagram": {
+        "kind": "memory",
+        "inputs": [
+          {
+            "title": "Project memory",
+            "body": "Audience, voice, and decisions. Editable notes scoped to the project or step."
+          },
+          {
+            "title": "Step instructions",
+            "body": "The brief, role guide, project rules, and selected skills."
+          },
+          {
+            "title": "Source evidence",
+            "body": "Supplied files, public pages, and relevant earlier results. Kept distinct from instructions."
+          }
+        ],
+        "join": "Rebuild context before each run",
+        "context": {
+          "title": "Context builder + trace",
+          "body": "Bound source size, mark omissions, record input IDs and hashes, and capture the notes supplied to this task."
+        },
+        "transfer": "Selected context is sent with the API request",
+        "outputs": [
+          {
+            "title": "Writer / editor / checker",
+            "body": "Each receives the current relevant instructions. The next agent need not rediscover the user's preferences."
+          },
+          {
+            "title": "Local run record",
+            "body": "Route, model, effort, source hashes, notes, and resulting artifact hash make the run inspectable."
+          }
+        ],
+        "caption": "Persistent context, not hidden global memory. Notes are stored on the Mac and transmitted when included in model requests. Removing a note does not erase historical traces or earlier results."
+      }
+    },
+    {
+      "heading": "Provider routing and cost controls",
+      "body": [
+        "The public candidate constructs API engines only; subscription CLI routes are disabled. Read-only provider endpoints validate keys before Keychain storage. The Rust HTTP client uses fixed provider hosts. The interface explains that API billing is separate from a consumer chat login.",
+        "Every request reserves an estimated worst case before dispatch. A shared spend book coordinates concurrent work across routes and projects. UTF-8 byte estimates conservatively bound input usage. New key connections count tokens unless explicit pricing is configured; a token allowance is not a dollar spending guarantee.",
+        "For OpenRouter's free route and explicit free variants, requests set zero prompt, completion, and request price ceilings, disable provider fallback, and deny provider data collection. If no eligible endpoint is available, the request fails. A person must deliberately select a paid model to use that route."
+      ],
+      "diagram": {
+        "kind": "budget",
+        "steps": [
+          {
+            "title": "Estimate",
+            "body": "Bound input, output, and configured tool costs before a call."
+          },
+          {
+            "title": "Reserve",
+            "body": "Hold the request's worst case against the shared allowance. Refuse it if it does not fit."
+          },
+          {
+            "title": "Send and settle",
+            "body": "Use the fixed endpoint, then reconcile known usage or preserve uncertainty."
+          }
+        ],
+        "outcomes": [
+          {
+            "title": "Known usage",
+            "body": "Settle the reservation from reported usage; release unused headroom."
+          },
+          {
+            "title": "Refused / unsent",
+            "body": "Release the reservation when the request was not sent or was explicitly refused."
+          },
+          {
+            "title": "Uncertain billing",
+            "body": "Count the full reservation and stop automatic fallback. Do not turn missing usage into zero cost."
+          }
+        ],
+        "caption": "Request allowance lifecycle. App-side accounting limits exposure, while provider billing controls still matter. An already-sent request may complete or be billed after a stop request."
+      }
+    },
+    {
+      "heading": "Recovery and artifact integrity",
+      "body": [
+        "SQLite stores append-only logical events. The journal uses write-ahead logging and full synchronization settings; application state and usage projections are rebuilt when a project reopens. This is inspectable local history, not a tamper-proof audit log.",
+        "Project directories separate task work, promoted artifacts, and checkpoint manifests. SHA-256 hashes identify source inputs and artifact versions. Ownership and stale-base checks prevent an old revision from silently replacing the current artifact, and material changes invalidate reviews of earlier content.",
+        "Tauri is a thin native command layer over the Rust application core. Provider transports are injected behind a small interface, allowing workflow and failure tests to exercise complete workflows without paid API calls. Keeping those boundaries explicit makes the backend testable without driving the desktop UI."
+      ],
+      "details": {
+        "summary": "Implementation map",
+        "body": [
+          "Desktop boundary: crates/bff-app/src/main.rs. React-to-native calls: ui/src/api.ts. Workflow coordination: bff-core/src/app.rs and flow.rs. Provider execution: engine.rs, api_engine.rs, and apiroute.rs.",
+          "State and evidence: journal.rs, workspace.rs, artifact.rs, review.rs, context.rs, notes.rs, and trace.rs. Shared usage accounting: reserve.rs and spend.rs. Packaging: scripts/release-mac.sh, notices.py, and fetch-helpers.sh."
+        ]
+      }
+    },
+    {
+      "heading": "What the release checks establish",
+      "body": [
+        "The 8 November 2026 check run recorded 1,048 passing Rust tests and 66 passing UI tests, with two live-web tests intentionally ignored. Fixture checks include action-policy enforcement, failed-attempt report history, attention grouping and duplicate suppression. An earlier simulated-HTTP integration completed the five-step writing flow, edited memory, reopened the project, and exported the final Markdown. This is not a live-model quality benchmark.",
+        "The universal macOS 2.0.3 app and DMG were signed, notarized and stapled, and passed signature and Gatekeeper checks. Earlier, a quarantined 2.0.2 copy opened under macOS App Translocation and exported a run report, and packaged helpers produced Word and PowerPoint without developer tools on PATH. The 2.0.3 follow-up corrects API output instructions, Markdown-envelope document formatting and cost display. These checks used the existing Mac profile, not a fresh user or Intel hardware.",
+        "The saved OpenRouter key worked. Dashboard upstream logs identified Google AI Studio 429s on both free-router attempts. A separately approved check then completed all five synthetic writing stages on GPT-4.1 Mini through OpenRouter/OpenAI, with $0.009346 reported. Successful generation records matched the app, and the run exported Word, PDF and an audit package. The earlier failures remain visible. Five same-model steps are a mechanics check, not independent review or a writing-quality benchmark: the final text was about 441 words against a 500-word brief, and used generic phrasing. Final-installer GUI and fresh-install checks, visible notification delivery/click handling and complete corresponding-source distribution remain release gates."
+      ],
+      "details": {
+        "summary": "Engineering tradeoffs and next checks",
+        "body": [
+          "A local backend avoids operating a central project-data service, but makes macOS packaging, native credential storage, and cross-architecture verification part of the product. API-first routing simplifies the public access model, while adding key setup and provider billing friction for users.",
+          "Explicit project notes are easier to inspect and correct than automatic global memory, but require the person to decide what persists. A second model pass adds scrutiny; using the same provider does not establish independence. Automatic web search and computer control are unavailable. Advanced code roles can stage worktree drafts for exact-diff review; dependency installs, generated shell commands and tests remain blocked without proven isolation."
+        ]
+      }
+    }
+  ],
+  "footerLinks": [
+    {
+      "label": "Release review evidence · 8 Nov 2026",
+      "href": "assets/evidence/sproutcrew-release-review.json"
+    },
+    {
+      "label": "Explore the product",
+      "href": "https://www.sproutcrew.app/",
+      "external": true
+    }
+  ]
+}

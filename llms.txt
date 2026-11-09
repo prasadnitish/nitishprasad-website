@@ -11,6 +11,7 @@ Nitish Prasad is a Senior Product Manager at Amazon (June 2025–present) with 1
 - https://www.nitishprasad.com/project-amplify — Amplify seller-insights tool and measured account-manager preparation time.
 - https://www.nitishprasad.com/project-seller-incentives — Amazon seller incentive ownership, the $250M allocation, the $40M High-ASP result, and the Value-Based Incentive controlled measurement.
 - https://www.nitishprasad.com/project-sproutroute — SproutRoute family trip planner, implementation decisions, and observed run evidence.
+- https://www.nitishprasad.com/project-sproutcrew — SproutCrew technical architecture: local Rust backend, Tauri, SQLite events, persistent project memory, provider routing, and dated release checks.
 - https://www.nitishprasad.com/project-sproutmath — Sprout Math offline iOS math practice and privacy choices.
 - https://www.nitishprasad.com/project-llm-gateway — LLM Gateway prototype: routing, privacy controls, quotas, fallbacks, and synthetic benchmark evidence (not production).
 - https://www.nitishprasad.com/project-graphrag — GraphRAG ontology workbench, approved graph structures, and query evidence.

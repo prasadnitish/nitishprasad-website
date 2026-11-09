@@ -12,7 +12,7 @@ const load = (name) => JSON.parse(readFileSync(join(root, "content", `${name}.js
 const version = (file) => createHash("sha256").update(readFileSync(join(root, file))).digest("hex").slice(0, 10);
 
 const content = Object.fromEntries(
-  ["home", "resume", "amplify", "sproutroute", "sproutmath", "seller-incentives", "about", "ai-os"].map((name) => [name, load(name)]),
+  ["home", "resume", "amplify", "sproutroute", "sproutmath", "sproutcrew", "seller-incentives", "about", "ai-os"].map((name) => [name, load(name)]),
 );
 const ctx = {
   exists: (src) => Boolean(src) && existsSync(join(root, src)),
@@ -29,6 +29,7 @@ const pages = {
   "project-amplify.html": caseStudy(content.amplify, ctx),
   "project-sproutroute.html": caseStudy(content.sproutroute, ctx),
   "project-sproutmath.html": caseStudy(content.sproutmath, ctx),
+  "project-sproutcrew.html": caseStudy(content.sproutcrew, ctx),
   "project-seller-incentives.html": caseStudy(content["seller-incentives"], ctx),
   "resume.html": resume(content.resume, ctx),
   "about.html": about(content.about, content.resume, ctx),

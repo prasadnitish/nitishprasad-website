@@ -117,6 +117,15 @@
     "intro": "I build with Python, TypeScript, React, Node, and Swift.",
     "items": [
       {
+        "name": "SproutCrew",
+        "line": "A Mac workspace for AI writing and research. A Rust backend, version-bound approvals, shared project memory, and a React interface inside Tauri.",
+        "status": "Free public beta in preparation · Bring your own API key",
+        "link": {
+          "label": "Read the SproutCrew technical case study",
+          "href": "project-sproutcrew.html"
+        }
+      },
+      {
         "name": "Sprout Math",
         "line": "Offline math practice for kids. No accounts, ads, or analytics; progress stays on the device.",
         "status": "iOS beta on TestFlight",
