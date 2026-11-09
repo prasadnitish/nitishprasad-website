@@ -1,31 +1,34 @@
 {
   "project": "SproutCrew",
-  "releaseCandidate": "2.0.4",
-  "reviewedAt": "2026-11-08",
+  "releaseCandidate": "2.0.5",
+  "reviewedAt": "2026-11-09",
   "publicLaunch": false,
   "liveModelQualityVerified": false,
   "checks": {
-    "rustPassed": 1049,
+    "rustPassed": 1052,
     "rustIgnoredLiveWeb": 2,
     "uiPassed": 66,
     "simulatedWritingWorkflow": "passed: approval, five steps, memory editing, reopen, Markdown export",
-    "nativeDistribution": "universal 2.0.4 app and DMG signed, notarized, stapled; Gatekeeper accepted. Owner handled first-open confirmation and duplicate launch notices; exact translocated 2.0.4 built 7:00 PM observed, key Ready and all native preflight checks passed",
-    "bundledExports": "signed 2.0.4 app exported Markdown/PDF run report and a 24-file package containing the corrected Word/PDF; all package hashes/sizes verified, no missing or incomplete parts; earlier packaged Pandoc PowerPoint smoke check passed with developer tools removed from PATH",
+    "nativeDistribution": "universal 2.0.5 app and DMG signed, notarized, stapled; strict signatures and Gatekeeper accepted. Exact quarantined App Translocation copy built Nov 8 at 11:48 PM observed; key Ready and all native preflight checks passed",
+    "bundledExports": "signed 2.0.5 app generated Word/PDF/PowerPoint client files, Markdown/PDF run report, decision log and a 24-file package; every package hash/size verified, no missing/incomplete parts, zero new provider requests; Pandoc absent from bundle",
     "liveApi": "five explicitly approved synthetic writing requests completed on openai/gpt-4.1-mini through OpenAI; $0.009346 reported; two earlier free-router Google AI Studio 429 failures preserved",
     "notifications": "inbox count, preference persistence and test request observed; OS banner/click delivery unverified while sharing restrictions were active",
-    "documentFormatting": "native 2.0.3 regenerated readable Word/PDF from the completed synthetic result; 24-file package checksums verified; original artifact retained",
+    "documentFormatting": "2.0.5 parsed client-document PDF tables/links/list numbering rendered and visually checked; run reports keep their conservative renderer",
     "tokenCostAccounting": "fixture verified: retain provider-reported dollars separately from token charges; missing token counts consume the full token reservation; absent dollar reports remain unknown",
-    "restartCopy": "native 2.0.4 restart confirmation correctly disclosed provider allowance use; cancellation preserved the original project and created nothing"
+    "restartCopy": "native 2.0.4 restart confirmation correctly disclosed provider allowance use; cancellation preserved the original project and created nothing",
+    "officeReplacement": "2.0.5 signed candidate: docx-rs 0.4.22, PptxGenJS 4.0.1 and bounded QuickJS; Typst retained. Actual DOCX/PPTX opened in Word/PowerPoint without repair prompts; both reported Accessibility: Good to go for the corrected synthetic fixture.",
+    "exportPipeline": "synthetic app-core fixture generated client/final Word/PDF/PPTX, decision log, Markdown/PDF report and full package; all 39 package hashes/sizes matched, no missing/incomplete parts; zero provider requests",
+    "distributionMaterials": "64,821,744-byte universal DMG; five exact unmodified MPL crate sources and three signed-app notice files archived and byte-verified locally; public upload not performed"
   },
   "notEstablished": [
     "Live API workflow quality or factual accuracy",
     "Fresh-user GUI installation and workflow completion",
     "Performance, adoption, or comparison with competing products",
-    "Completed corresponding-source distribution for bundled programs",
     "Visible OS notification delivery and click handling",
-    "Intel hardware behavior"
+    "Intel hardware behavior",
+    "Public publication of the new installer and its local source/notices material"
   ],
-  "basis": "Local release-review records and implementation inspection. Counts describe the dated check run, not current production usage.",
+  "basis": "Local release-review records and implementation inspection, November 8–9, 2026. Counts describe the dated check run, not current production usage.",
   "implementationReferences": [
     "crates/bff-app/src/main.rs",
     "crates/bff-core/src/flow.rs",
@@ -35,7 +38,10 @@
     "crates/bff-core/src/policy.rs",
     "crates/bff-core/src/attention.rs",
     "crates/bff-app/src/attention.rs",
-    "crates/bff-core/src/run_report.rs"
+    "crates/bff-core/src/run_report.rs",
+    "crates/bff-core/src/office_export.rs",
+    "crates/bff-core/src/clientfiles.rs",
+    "crates/bff-core/tests/export_pipeline.rs"
   ],
   "liveWorkflowMechanicsVerified": true
 }

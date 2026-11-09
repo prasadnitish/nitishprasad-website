@@ -26,7 +26,7 @@
     },
     {
       "label": "Status",
-      "value": "Signed macOS 2.0.4 release candidate; public beta in preparation"
+      "value": "macOS 2.0.5 release candidate verified locally; public beta not released"
     }
   ],
   "links": [
@@ -154,7 +154,7 @@
           {
             "title": "Revise and export",
             "body": "Apply findings, retain open questions, and export the finished work.",
-            "detail": "Bundled Pandoc and Typst produce supported Word, slide, and PDF exports. The person still checks claims and decides whether to share the result."
+            "detail": "Rust parses the scanned text into typed blocks. docx-rs makes Word files, PptxGenJS makes PowerPoint files in a bounded local runtime, and Typst makes PDFs. The person still checks claims and decides whether to share the result."
           }
         ],
         "caption": "Execution lifecycle. Open “Inspect the control” on any step for the actual gate behind the interaction. The diagram describes implemented behavior, not a live AI run."
@@ -258,11 +258,26 @@
       }
     },
     {
+      "heading": "Local files without a conversion service",
+      "body": [
+        "The writing workflow ends with files the person can keep and edit. Word generation uses docx-rs in Rust. PowerPoint generation uses PptxGenJS inside a fresh embedded QuickJS runtime; the same Rust application core owns direct exports, final-file caching and portable packages. Users do not need Node, Pandoc or a cloud document-conversion account.",
+        "Markdown becomes typed blocks and spans before rendering. The app passes JSON data to fixed JavaScript layout code; model output is never evaluated as code. The embedded runtime has no filesystem, process or network bindings, with explicit heap, stack, time and slide-count limits. Word and PowerPoint preserve editable text and tables. Typst remains the PDF engine, with client documents using the same parsed structure for tables, links and list numbering.",
+        "The export path scans complete inputs before writing, refuses existing destinations and records file hashes and sizes in the package. Images remain labelled references rather than being fetched from a model-supplied URL or local path. Run reports retain a separate conservative Markdown/PDF renderer. These choices trade broad converter compatibility for a smaller, explicitly scoped local export surface."
+      ],
+      "details": {
+        "summary": "Export boundary and fixtures",
+        "body": [
+          "Implementation: office_export.rs and clientfiles.rs; pinned Office JavaScript and notices under export-js; Typst helper calls in typst.rs. PowerPoint uses 128 MiB of JavaScript heap, a 2 MiB stack, a 30-second deadline and a 250-slide limit. The renderer exposes no host I/O API. This does not give generated shell commands an execution sandbox.",
+          "A synthetic app-core fixture exercises client exports, cached final files, decision log, Markdown/PDF run report and the full portable package with zero provider requests. All 39 packaged file hashes and sizes were checked. Word and PowerPoint opened the corrected fixture files without repair prompts, and both applications reported Accessibility: Good to go. XML checks and that fixture result do not establish perfect formatting for every possible document."
+        ]
+      }
+    },
+    {
       "heading": "What the release checks establish",
       "body": [
-        "The 8 November 2026 check run recorded 1,049 passing Rust tests and 66 passing UI tests, with two live-web tests intentionally ignored. Fixture checks include action-policy enforcement, failed-attempt report history, attention grouping and duplicate suppression. An earlier simulated-HTTP integration completed the five-step writing flow, edited memory, reopened the project, and exported the final Markdown. This is not a live-model quality benchmark.",
-        "The universal macOS 2.0.4 app and DMG were signed, notarized and stapled, and passed signature and Gatekeeper checks. The preceding signed 2.0.3 copy opened through Finder and was observed under App Translocation with its exact build identity; native preflight, retained connection, report export and a 24-file package passed. Package hashes and sizes were verified. Version 2.0.3 corrected API output instructions and Markdown-envelope formatting; 2.0.4 separately preserves reported dollars alongside token limits. The owner-opened signed 2.0.4 app was observed under App Translocation with its 7:00 PM build identity. Native preflight, retained results and unapproved scope, restart cancellation, report export and a 24-file package passed; all package hashes and sizes matched. These checks do not establish fresh-user or Intel hardware behavior.",
-        "The saved OpenRouter key worked. Dashboard upstream logs identified Google AI Studio 429s on both free-router attempts. A separately approved check then completed all five synthetic writing stages on GPT-4.1 Mini through OpenRouter/OpenAI, with $0.009346 reported. Successful generation records matched the app, and the run exported Word, PDF and an audit package. The earlier failures remain visible. Five same-model steps are a mechanics check, not independent review or a writing-quality benchmark: the final text was about 441 words against a 500-word brief, and used generic phrasing. Fresh-install checks, visible notification delivery/click handling and complete corresponding-source distribution remain release gates."
+        "The 8–9 November 2026 check run recorded 1,052 passing Rust tests and 66 passing UI tests, with two live-web tests intentionally ignored. Fixture checks include action-policy enforcement, failed-attempt report history, attention grouping and duplicate suppression. An earlier simulated-HTTP integration completed the five-step writing flow, edited memory, reopened the project, and exported the final Markdown. This is not a live-model quality benchmark.",
+        "The universal macOS 2.0.5 app and DMG were signed, notarized and stapled, and passed signature and Gatekeeper checks. The exact quarantined installer copy was observed under App Translocation with its 8 November 11:48 PM build identity. Native preflight and retained connections/results passed. It generated Word, PDF and PowerPoint client files, a Markdown/PDF run report, a decision log and a 24-file package; all package hashes and sizes matched, with no missing or incomplete parts. This local QA used existing results and made no new model requests. The installer is 64,821,744 bytes, down from the preceding 131,192,807-byte candidate, and contains no Pandoc. Exact MPL dependency sources and signed-app notices are prepared locally. These checks do not establish fresh-user or Intel hardware behavior.",
+        "The saved OpenRouter key worked. Dashboard upstream logs identified Google AI Studio 429s on both free-router attempts. A separately approved check then completed all five synthetic writing stages on GPT-4.1 Mini through OpenRouter/OpenAI, with $0.009346 reported. Successful generation records matched the app. The earlier failures remain visible, and the original configuration was restored without resetting history or retaining approval. Five same-model steps are a mechanics check, not independent review or a writing-quality benchmark: the final text was about 441 words against a 500-word brief, and used generic phrasing. Fresh-install checks and visible notification delivery/click handling remain release gates. Public downloads remain off."
       ],
       "details": {
         "summary": "Engineering tradeoffs and next checks",
@@ -275,7 +290,7 @@
   ],
   "footerLinks": [
     {
-      "label": "Release review evidence · 8 Nov 2026",
+      "label": "Release review evidence · 8–9 Nov 2026",
       "href": "assets/evidence/sproutcrew-release-review.json"
     },
     {

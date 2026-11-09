@@ -40,8 +40,12 @@ test('evidence distinguishes implementation checks from live AI quality and laun
   assert.match(html, /not a tamper-proof audit log/i);
   assert.match(html, /not a dollar spending guarantee/i);
   const evidence = JSON.parse(readFileSync(new URL('../assets/evidence/sproutcrew-release-review.json', import.meta.url), 'utf8'));
+  assert.match(html, /docx-rs/);
+  assert.match(html, /PptxGenJS/);
+  assert.match(html, /QuickJS/);
+  assert.doesNotMatch(html, /Bundled Pandoc and Typst/);
   assert.equal(evidence.publicLaunch, false);
   assert.equal(evidence.liveModelQualityVerified, false);
-  assert.equal(evidence.checks.rustPassed, 1049);
+  assert.equal(evidence.checks.rustPassed, 1052);
   assert.doesNotMatch(JSON.stringify(evidence), /\/Users\/|sk-proj-|sk-ant-|YNCCXQ/);
 });
