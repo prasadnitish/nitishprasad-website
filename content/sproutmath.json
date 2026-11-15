@@ -1,13 +1,13 @@
 {
   "slug": "project-sproutmath",
   "title": "Sprout Math: offline math practice for kids | Nitish Prasad",
-  "description": "Sprout Math is an offline iOS math practice app for kids. No accounts, ads, or analytics; progress stays on the device. Designed and built by Nitish Prasad.",
+  "description": "Sprout Math is an offline iPhone and iPad math practice app for children ages 6–8, with a K–5 range. No accounts, ads, or analytics; progress stays on the device. Designed and built by Nitish Prasad.",
   "path": "/project-sproutmath",
   "ogImage": "og-sproutmath.png",
   "name": "Sprout Math",
   "heading": "Sprout Math — offline math practice for kids",
   "context": "Independent product · Native iOS",
-  "headline": "Sprout Math is an offline iOS practice app that gives kids short math sessions without accounts, ads, or analytics. Progress stays on the device.",
+  "headline": "Sprout Math is an offline iPhone and iPad app that gives children ages 6–8 short math quests, with K–5 skills ready as they grow. It has no accounts, ads, or analytics, and it never connects to the internet.",
   "meta": [
     {
       "label": "Role",
@@ -15,11 +15,11 @@
     },
     {
       "label": "Context",
-      "value": "Independent product for children and parents"
+      "value": "Independent product for children ages 6–8 and their parents"
     },
     {
       "label": "Status",
-      "value": "iOS beta on TestFlight"
+      "value": "Preparing for App Store review"
     },
     {
       "label": "Privacy",
@@ -39,13 +39,13 @@
     }
   ],
   "tile": {
-    "meta": "Independent · iOS beta on TestFlight",
-    "line": "Short, offline math practice for kids, with no accounts or ads.",
+    "meta": "Independent · Preparing for App Store review",
+    "line": "Short, offline math practice for children ages 6–8, with no accounts or ads.",
     "image": {
-      "src": "assets/mathquest/candyland-background.webp",
-      "aspect": "16/10",
-      "alt": "Candyland, one of Sprout Math's six visual worlds",
-      "position": "center 30%"
+      "src": "assets/screenshots/sproutmath-ios-home-candyland-20261115.jpg",
+      "aspect": "1320/2868",
+      "alt": "Sprout Math Home screen in the Candyland world with today's quest",
+      "position": "center top"
     },
     "links": [
       {
@@ -58,75 +58,102 @@
   "proofFirst": true,
   "storyboard": {
     "heading": "A tour of the app",
-    "video": {
-      "type": "video",
-      "src": "assets/video/sproutmath-storyboard.mp4",
-      "poster": "assets/video/sproutmath-storyboard.jpg",
-      "aspect": "9/16",
-      "alt": "Sprout Math walkthrough: themes, quest maps, question types, narration, parent controls, and privacy"
-    },
     "beats": [
       {
-        "title": "A magical adventure",
-        "body": "",
-        "media": []
-      },
-      {
-        "title": "Themes",
-        "body": "Six visual worlds to practice in.",
+        "title": "Six worlds, one Home screen",
+        "body": "Home shows one quest for today and the trail behind it. A parent picks one of six worlds, and each world changes the art, the companion character, and the wording. Screens are from the November 2026 build, running on demo data.",
         "media": [
           {
-            "src": "assets/mathquest/candyland-background.webp",
-            "aspect": "3/4",
-            "alt": "Candyland visual world",
+            "src": "assets/screenshots/sproutmath-ios-home-candyland-20261115.jpg",
+            "aspect": "1320/2868",
+            "alt": "Home screen in the Candyland world with a Start Quest button for Addition Within 20 and a pink bear companion",
             "caption": "Candyland"
           },
           {
-            "src": "assets/mathquest/axolotl-background.png",
-            "aspect": "3/4",
-            "alt": "Axolotl Lagoon visual world",
-            "caption": "Axolotl Lagoon"
-          },
-          {
-            "src": "assets/mathquest/rainbow-unicorn-background.png",
-            "aspect": "3/4",
-            "alt": "Rainbow Unicorn visual world",
-            "caption": "Rainbow Unicorn"
-          },
-          {
-            "src": "assets/mathquest/stars-space-background.png",
-            "aspect": "3/4",
-            "alt": "Stars and Space visual world",
+            "src": "assets/screenshots/sproutmath-ios-home-stars-space-20261115.jpg",
+            "aspect": "1320/2868",
+            "alt": "The same Home screen in the Stars and Space world with planets, a robot companion and a Star Map trail",
             "caption": "Stars and Space"
           },
           {
-            "src": "assets/mathquest/superhero-background.png",
-            "aspect": "3/4",
-            "alt": "Superhero City visual world",
-            "caption": "Superhero City"
-          },
-          {
-            "src": "assets/mathquest/turbo-cars-background.png",
-            "aspect": "3/4",
-            "alt": "Turbo Cars visual world",
-            "caption": "Turbo Cars"
+            "src": "assets/screenshots/sproutmath-ios-home-axolotl-20261115.jpg",
+            "aspect": "1320/2868",
+            "alt": "The same Home screen in the Axolotl Lagoon world with an underwater scene and an axolotl companion",
+            "caption": "Axolotl Lagoon"
           }
         ]
       },
       {
-        "title": "Question types and stickers",
-        "body": "Question variety comes from a maintained template bank, not remote generation. Stickers and progress are saved on the device.",
-        "media": []
+        "title": "Question types",
+        "body": "The first release has 2,652 practice questions across 28 question types, from counting dots to clocks, coins, charts and fractions. Each question can be read aloud, has a hint button, and offers \"I don't know yet\" so a child is never stuck.",
+        "media": [
+          {
+            "src": "assets/screenshots/sproutmath-ios-question-count-20261115.jpg",
+            "aspect": "1320/2868",
+            "alt": "Counting question showing three dots with number choices and an I don't know yet option",
+            "caption": "Counting, with the picture above the answers."
+          },
+          {
+            "src": "assets/screenshots/sproutmath-ios-question-clock-20261115.jpg",
+            "aspect": "1320/2868",
+            "alt": "Question asking what time an analog clock shows, with four time choices",
+            "caption": "Telling time."
+          },
+          {
+            "src": "assets/screenshots/sproutmath-ios-question-fractions-20261115.jpg",
+            "aspect": "1320/2868",
+            "alt": "Fraction question, five sixths plus one sixth, drawn as two shaded bars above four answer choices",
+            "caption": "Adding fractions, drawn as bars."
+          }
+        ]
       },
       {
-        "title": "Narration",
-        "body": "Narration is built in and bundled with the app.",
-        "media": []
+        "title": "Rewards and progress",
+        "body": "The quest map unlocks one step at a time. The first finished quest in a unit earns a sticker: 40 per world, 240 across the six worlds. Stickers and progress are saved on the device.",
+        "media": [
+          {
+            "src": "assets/screenshots/sproutmath-ios-quest-map-20261115.jpg",
+            "aspect": "1320/2868",
+            "alt": "Quest Map with trail tabs and a Picked for You card for Count and Match to 10",
+            "caption": "Quest map."
+          },
+          {
+            "src": "assets/screenshots/sproutmath-ios-stickers-stars-space-20261115.jpg",
+            "aspect": "1320/2868",
+            "alt": "Sticker book in the Stars and Space world showing 9 earned and 31 waiting, with rocket and planet stickers",
+            "caption": "Sticker book, Stars and Space."
+          },
+          {
+            "src": "assets/screenshots/sproutmath-ios-stickers-turbo-cars-20261115.jpg",
+            "aspect": "1320/2868",
+            "alt": "Sticker book in the Turbo Cars world showing 9 earned and 31 waiting, with car, helmet and trophy stickers",
+            "caption": "Sticker book, Turbo Cars."
+          }
+        ]
       },
       {
-        "title": "Parent curriculum and gates",
-        "body": "A bundled K–5 practice curriculum, with settings behind a parent gate.",
-        "media": []
+        "title": "Parent tools and privacy",
+        "body": "A grown-up sets the app up: a check written in words, a nickname, and a 4-digit PIN. A 12-question starting check then places the child on the right trail, or the parent skips it. Parent Settings and the progress report sit behind the PIN.",
+        "media": [
+          {
+            "src": "assets/screenshots/sproutmath-ios-setup-20261115.jpg",
+            "aspect": "1320/2868",
+            "alt": "Set-up screen asking for a first name or nickname, with a note that the name stays in the app on the device and a link to the privacy policy",
+            "caption": "Set-up, with the privacy note in plain words."
+          },
+          {
+            "src": "assets/screenshots/sproutmath-ios-parent-settings-20261115.jpg",
+            "aspect": "1320/2868",
+            "alt": "Parent Settings showing the current trail, the starting check result, a progress report button and the theme picker",
+            "caption": "Parent Settings."
+          },
+          {
+            "src": "assets/screenshots/sproutmath-ios-progress-report-20261115.jpg",
+            "aspect": "1320/2868",
+            "alt": "Parent progress report for the demo profile with skills by topic, accuracy, sessions, streak and recent quests",
+            "caption": "Progress report by topic."
+          }
+        ]
       }
     ]
   },
@@ -144,35 +171,102 @@
       ]
     },
     {
-      "heading": "Privacy",
+      "heading": "What I did",
       "body": [
-        "Profiles, attempts, mastery, lesson state, stickers, and history stay on the device. There are no accounts, ads, analytics, or subscriptions, and no surprise network dependency. Settings sit behind a parent gate, and diagnostics export locally instead of going to a remote service."
+        "I designed and built the app alone: 40 learning units, 2,652 practice questions, a 12-question starting check, and 240 collectible stickers across six worlds."
+      ],
+      "list": [
+        "Made offline the constraint. The app has no networking code and no third-party SDKs, so the App Store privacy answer is \"Data Not Collected\".",
+        "Bundled every question, hint and narration clip. Nothing is generated at run time or fetched from a server.",
+        "Kept quests short, about five to ten minutes, with a clear beginning and end. Review comes back after 1, 3, 7, 14 and 30 days.",
+        "Wrote a content validator that checks about 2,700 questions and answers before every build: each stored answer, the wording rules, and unique IDs.",
+        "Added a UI test that opens one question of each of the 28 types and saves a screenshot, after the validator missed a class of bug.",
+        "Put set-up, the progress report and the destructive controls behind a parent gate.",
+        "Supported portrait on iPhone, and portrait and landscape on iPad."
       ]
     },
     {
-      "heading": "What I did",
-      "list": [
-        "Short sessions over endless play, so practice stays repeatable and parent-friendly.",
-        "Deterministic hints over generated tutoring. Kids need predictable help before cleverness.",
-        "Universal iOS with portrait lock. Fewer layout modes protect quality in a first version.",
-        "Local diagnostics export instead of remote analytics."
+      "heading": "What went wrong",
+      "body": [
+        "The validator passed while some questions were wrong on screen. It checks that the stored answer is correct. It cannot see whether the picture matches the words. An audit of the question screens found multiplication and division items drawn as addition dots, fraction subtractions displayed with a plus sign, and five spatial question types that showed answer buttons with no picture to answer from.",
+        "I fixed the drawings that could be fixed and wrote the UI test that opens every question type, so a missing or mismatched picture now shows up in a screenshot before a child sees it.",
+        "Six units stay out of the first release until their pictures are ready: position words, rotate to match, mirror pictures, grid paths, cube nets, and place value to 1,000. That took the first release from 46 units to 40."
+      ]
+    },
+    {
+      "heading": "Privacy",
+      "body": [
+        "The name a parent types, attempts, mastery, stickers and history are stored in the app on the device. The app does not send them anywhere, because it has no code that could.",
+        "I rewrote the privacy wording where it claimed more than the facts support. An earlier draft said data never leaves the device. If a family backs up the device to iCloud or a computer, Apple includes the app's data in their own backup, so the policy now says that. It also says that Apple may give developers aggregated crash and usage reports when a user has chosen to share analytics in iOS Settings.",
+        "The parent PIN and its retry limits are kept in the device-only Keychain. A parent can reset progress or delete the profile from Parent Settings at any time."
       ]
     },
     {
       "heading": "Stack",
       "body": [
-        "Native iOS (universal, portrait). Core Data for profiles, attempts, mastery, history, and progress. Bundled content, templates, and narration; no network dependency."
+        "Native SwiftUI app for iPhone and iPad, iOS and iPadOS 17 or later. Portrait on iPhone; portrait and landscape on iPad. Core Data for the profile, attempts, mastery, history and progress, with file protection on the store. Keychain for the parent PIN. Bundled content, templates and narration; no network dependency and no third-party code."
       ]
     }
   ],
   "proof": {
-    "metrics": [],
+    "metrics": [
+      {
+        "value": "40",
+        "label": "Learning units in the first release",
+        "basis": "K–5 range, placed for ages 6–8. Six more units are built and held back until their pictures are ready."
+      },
+      {
+        "value": "2,652",
+        "label": "Practice questions, all bundled",
+        "basis": "None generated at run time or fetched from a server. The validator checks about 2,700 questions and answers before every build."
+      },
+      {
+        "value": "28",
+        "label": "Question types, each opened by an automated UI test",
+        "basis": "The test opens one question of every type and saves a screenshot. 97 automated tests in total, November 2026."
+      }
+    ],
     "media": []
   },
   "innovation": {
-    "heading": "Three-tier deterministic hints",
+    "heading": "Help that is the same every time",
     "body": [
-      "After repeated misses, the app steps through three fixed hint levels and then shows a predictable correction. Nothing is generated on the fly."
+      "A child can ask for a hint on any question. A first miss gives coaching and a second try. A second miss shows the answer in plain words. Every hint and correction is written in advance and bundled with the app, so the same mistake always gets the same help."
+    ]
+  },
+  "buildNotes": {
+    "summary": "Build notes: parent gate, age-range signal, screenshots, checks",
+    "blocks": [
+      {
+        "heading": "Parent gate",
+        "list": [
+          "A grown-up check comes before the PIN is created or reset. It is a multiplication question written in words, such as \"What is seventeen times eight?\", which a child who is still learning to read and multiply is unlikely to pass.",
+          "The 4-digit PIN is created during set-up, while the adult is present. Three wrong tries start a cooldown, and the cooldown survives closing the app.",
+          "Parent Settings closes after five minutes and whenever the app leaves the foreground. Reset and delete ask for the PIN again.",
+          "\"Forgot PIN?\" asks another grown-up question, waits 30 seconds, then lets the adult choose a new PIN. Progress is kept. Before this, the only recovery was deleting the app."
+        ]
+      },
+      {
+        "heading": "Age-range signal",
+        "body": [
+          "Some regions now require apps to ask the operating system for the user's age range. On iOS 26.4 and later, Sprout Math asks only where the system reports that a regulation requires it. The range is held in memory for the session, is never stored or sent, and does not change what the app does. Families elsewhere never see a prompt."
+        ]
+      },
+      {
+        "heading": "Screenshots from demo data",
+        "body": [
+          "Every screenshot on this page comes from a UI test that seeds a demo profile named Sam, walks the app, and saves each screen. One command regenerates the set, and no real child's data is ever shown."
+        ]
+      },
+      {
+        "heading": "Checks before every build",
+        "list": [
+          "Content validator: every stored answer, wording rules and unique IDs across about 2,700 questions and answers.",
+          "Sticker validator: 240 collectibles, no duplicate images.",
+          "97 automated tests covering session flow, mastery, the review schedule, the parent gate, persistence and the main screens, including larger text sizes and iPad landscape.",
+          "Question gallery: one question of each of the 28 types, opened and captured."
+        ]
+      }
     ]
   },
   "footerLinks": [

@@ -12,7 +12,7 @@
     <circle cx="49" cy="49" r="5" fill="#b76a3c" />
   </g>
   <text x="80" y="340" fill="#ede5d8" font-family="'Iowan Old Style', Palatino, Georgia, serif" font-size="52" font-weight="600">Sprout Math</text>
-  <text x="80" y="390" fill="#b3ab9f" font-family="'Avenir Next', -apple-system, 'Segoe UI', sans-serif" font-size="26">Offline-First iOS Math App for K&#x2013;5</text>
-  <text x="80" y="450" fill="#9fd6c2" font-family="'Avenir Next', -apple-system, 'Segoe UI', sans-serif" font-size="20" opacity="0.85">SwiftUI  &#xB7;  2,400+ questions  &#xB7;  Zero data collection</text>
+  <text x="80" y="390" fill="#b3ab9f" font-family="'Avenir Next', -apple-system, 'Segoe UI', sans-serif" font-size="26">Offline iOS math app for ages 6&#x2013;8</text>
+  <text x="80" y="450" fill="#9fd6c2" font-family="'Avenir Next', -apple-system, 'Segoe UI', sans-serif" font-size="20" opacity="0.85">SwiftUI  &#xB7;  2,652 questions  &#xB7;  Zero data collection</text>
   <text x="80" y="560" fill="#b3ab9f" font-family="'Avenir Next', -apple-system, 'Segoe UI', sans-serif" font-size="18" opacity="0.5">Nitish Prasad  &#xB7;  nitishprasad.com</text>
 </svg>
