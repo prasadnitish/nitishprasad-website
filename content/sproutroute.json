@@ -127,6 +127,59 @@
       }
     ]
   },
+  "storyboard": {
+    "heading": "The iOS app",
+    "beats": [
+      {
+        "title": "Describe the trip, get the plan",
+        "body": "A parent types the trip the way they would text it. The app returns a summary, the forecast and a day-by-day itinerary. Screens from the November 2026 TestFlight build.",
+        "media": [
+          {
+            "src": "assets/screenshots/sproutroute-ios-prompt-20261114.jpg",
+            "aspect": "1320/2868",
+            "alt": "SproutRoute planner on iPhone with a typed request for five days in San Diego with two children and a dog",
+            "caption": "The request, in plain words."
+          },
+          {
+            "src": "assets/screenshots/sproutroute-ios-weather-20261114.jpg",
+            "aspect": "1320/2868",
+            "alt": "Generated San Diego trip summary with share and calendar buttons above the weather forecast",
+            "caption": "Trip summary and forecast."
+          },
+          {
+            "src": "assets/screenshots/sproutroute-ios-itinerary-20261114.jpg",
+            "aspect": "1320/2868",
+            "alt": "Day 1 itinerary with timed stops at Coronado Beach, Petco Park and a model railroad museum",
+            "caption": "Day 1, with a nap break built in."
+          }
+        ]
+      },
+      {
+        "title": "Change it, pack for it, check the rules",
+        "body": "Each stop can be moved, swapped or rejected. The packing list and the car seat and pet cards come from the same trip details. The car seat card shows the app's own summary and points to the official source.",
+        "media": [
+          {
+            "src": "assets/screenshots/sproutroute-ios-edit-20261114.jpg",
+            "aspect": "1320/2868",
+            "alt": "Edit menu on an itinerary stop with options to keep, move later, swap, move to another day, add a block or reject",
+            "caption": "Editing a stop."
+          },
+          {
+            "src": "assets/screenshots/sproutroute-ios-packing-20261114.jpg",
+            "aspect": "1320/2868",
+            "alt": "Packing checklist grouped into clothing and toiletries with some items checked off",
+            "caption": "Packing checklist."
+          },
+          {
+            "src": "assets/screenshots/sproutroute-ios-safety-20261114.jpg",
+            "aspect": "1320/2868",
+            "alt": "Car seat summary for California by child age with a link to the official source, above a pet travel safety card",
+            "caption": "Car seat and pet cards, as the app shows them."
+          }
+        ]
+      }
+    ]
+  },
   "innovation": {
     "heading": "A route for each day",
     "body": [
