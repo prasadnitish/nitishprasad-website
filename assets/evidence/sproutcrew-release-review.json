@@ -25,7 +25,7 @@
     "Live API workflow quality or factual accuracy",
     "Fresh-user live AI workflow completion",
     "Performance, adoption, or comparison with competing products",
-    "Intel hardware behavior",
+    "Intel hardware behavior (2.0.5 only; later versions are built for Apple Silicon only)",
     "Desktop notification banner presentation"
   ],
   "basis": "Local release-review records and implementation inspection, November 8–9, 2026. Counts describe the dated check run, not current production usage.",
@@ -46,5 +46,6 @@
   "liveWorkflowMechanicsVerified": true,
   "freshAppDataProfileVerified": true,
   "publicProductUrl": "https://www.sproutcrew.app/",
-  "publicVersion": "2.0.5"
+  "publicVersion": "2.1.0",
+  "publicVersionNote": "This record reviews 2.0.5. Since 2026-11-17 the public download is 2.1.0, built for Apple Silicon only."
 }

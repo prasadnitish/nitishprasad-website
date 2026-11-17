@@ -28,7 +28,8 @@ security_best_practices_report.md
 .agents/
 kiara/
 skills-lock.json
-evidence/
+# Only the top-level working folder; assets/evidence/ holds the public records the case studies link to.
+/evidence/
 scripts/
 package.json
 package-lock.json
