@@ -7,7 +7,7 @@ import { home, link } from "../scripts/templates.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (path) => readFileSync(join(root, path), "utf8");
-const names = ["home", "resume", "amplify", "sproutroute", "sproutmath", "seller-incentives", "about", "ai-os"];
+const names = ["collections", "home", "resume", "amplify", "sproutroute", "sproutmath", "seller-incentives", "about", "ai-os"];
 const loadContent = () => Object.fromEntries(names.map((name) => [name, JSON.parse(read(`content/${name}.json`))]));
 const ctx = { exists: () => false, cssVersion: "t", jsVersion: "t" };
 
@@ -32,7 +32,7 @@ test("JSON-LD cannot be closed early by '<' in content", () => {
 test("links and metric values are escaped in generated HTML", () => {
   const content = loadContent();
   content.home.work[0].href = 'x"><b>.html';
-  content.home.stats.items[0].value = "<i>u</i>";
+  content.home.work[0].metrics[0].value = "<i>u</i>";
   const html = home(content, ctx);
   assert.ok(!html.includes('x"><b>'));
   assert.ok(html.includes("x&quot;&gt;&lt;b&gt;.html"));

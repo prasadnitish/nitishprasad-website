@@ -52,3 +52,8 @@ DESIGN.md
 
 # Local mock index, never published
 local-mocks.html
+
+# Source-only design and review artifacts
+AGENTS.md
+DESIGN_SPEC.md
+output/

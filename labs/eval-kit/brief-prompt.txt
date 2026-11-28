@@ -1,0 +1,22 @@
+Help me create a runnable AI Eval Kit brief for my product. Ask for my product name, the task it performs, a failure I want to catch, and one redacted, recorded output as a JSON object. Ask for an accepted numeric range or an independent list of approved IDs if that would help check the failure.
+
+Use my actual values and preserve the recorded output, including mistakes. If I explicitly ask for a demo instead, use synthetic data and prefix each case ID with "synthetic-".
+
+Return a downloadable UTF-8 file named brief.json. If attachments are unavailable, return one JSON code block I can paste into the kit. Follow this example structure:
+{
+  "product": "Example support assistant",
+  "task": "Suggest a refund within the approved limit",
+  "rules": [
+    {"id": "refund-limit", "risk": "Refund exceeds the approved limit", "type": "range", "field": "refund", "min": 0, "max": 50}
+  ],
+  "cases": [
+    {"id": "synthetic-refund-01", "output": {"refund": 65}}
+  ]
+}
+
+Use at least one rule and one case, with unique string IDs within each list. Each rule needs id, risk, type, and field. The field is a top-level output key. Choose the rule that fits my evidence:
+- range: Use numeric min and max that I supply, inclusive. The output field must be a number.
+- allowed: The output field is a nonempty array of string IDs. Add a rule property "reference" naming a key such as "approvedIds". On each case, put the independent list under "reference": {"approvedIds": ["id-1", "id-2"]}. Use IDs from my source of truth.
+- review: Add a specific "question" for a human reviewer when the decision needs judgment or I have no verified limit or independent reference list.
+
+Each rule runs on every case. Check the JSON syntax, field names, and value types. Leave human verdicts open and keep explanatory prose outside the file.

@@ -1,0 +1,43 @@
+/* Lab flow diagrams in Signal tokens (site.css). */
+.lab-flow{width:100%;display:grid;align-content:space-between;gap:24px}
+.lab-flow h3{margin:0;font-size:var(--fs-sub);font-weight:800;font-stretch:112%;letter-spacing:-.02em;max-width:36ch}
+.lab-flow .label{font-family:var(--mono);font-size:var(--fs-fine);color:var(--muted);display:block}
+.eval-record,.mapping-step{border-left:2px solid var(--accent);padding-left:16px}
+.eval-record p,.approval-state{margin-top:4px}
+.eval-record code{font:400 14px var(--mono)}
+.eval-record strong{font:800 clamp(24px,3.2vw,40px)/1.1 var(--sans);font-stretch:112%;color:var(--ink)}
+.distance-scale{position:relative;height:96px;margin:0 12px;isolation:isolate}
+.distance-scale::before,.distance-line{content:"";position:absolute;top:56px;left:0;right:0;height:2px;background:var(--rule)}
+.distance-line{right:calc(100% - var(--observed));background:var(--accent);transform-origin:left}
+.limit-mark,.observed-mark{position:absolute;display:grid;font:400 12px/1.4 var(--mono);color:var(--ink)}
+.limit-mark{top:64px;left:var(--limit)}.limit-mark::before{content:"";position:absolute;bottom:100%;height:16px;border-left:2px solid var(--ink)}
+.observed-mark{right:calc(100% - var(--observed));top:8px;text-align:right}
+.observed-mark::after{content:"";position:absolute;right:-4px;top:45px;width:8px;height:8px;background:var(--accent);transform:rotate(45deg)}
+.approval-state{display:grid;color:var(--ink);font-weight:700}.approval-state>*{grid-area:1/1}.approval-state [data-flow-proposed]{opacity:0}
+.graph-path{display:grid;grid-template-columns:1fr .45fr 1.35fr .45fr 1.35fr;align-items:center;gap:8px}
+.graph-record{min-width:0;border-block:1px solid var(--ink);background:var(--paper);padding:12px}.graph-record strong{display:block;color:var(--ink);font:700 16px/1.25 var(--sans);margin-top:4px}
+.graph-edge{position:relative;align-self:center;color:var(--muted);font:400 12px var(--mono);border-bottom:1px dashed var(--muted);padding-bottom:8px;text-align:center}
+.graph-edge i{position:absolute;inset:auto 0 -1px;height:2px;background:var(--ink);transform-origin:left}
+.flow-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--rule);padding-top:12px;min-height:52px}
+.flow-foot button{min-height:40px;padding:0 14px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:12px;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){
+ .lab-flow[data-run] [data-flow-line],.lab-flow[data-run] [data-flow-edge]{animation:lab-connect .85s ease-out .6s both}
+ .lab-flow[data-run] .graph-edge:nth-of-type(4) i{animation-delay:1.1s}
+ .lab-flow[data-run] [data-flow-marker]{animation:lab-record .9s ease-out .2s both}
+ .lab-flow[data-run] [data-flow-approved]{animation:lab-reveal .35s ease-out .6s both}
+ .lab-flow[data-run] [data-flow-proposed]{animation:lab-propose .25s ease-in .5s both}
+ .lab-flow[data-run] [data-flow-result]{animation:lab-reveal .45s ease-out 1.4s both}
+ .lab-flow[data-run][data-paused] *{animation-play-state:paused}
+}
+@keyframes lab-connect{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes lab-record{from{opacity:0;transform:translate(-24px,-12px)}to{opacity:1;transform:none}}
+@keyframes lab-reveal{from{opacity:0}to{opacity:1}}
+@keyframes lab-propose{from{opacity:1}to{opacity:0}}
+@media(max-width:680px){
+ .graph-path{grid-template-columns:minmax(0,1fr);gap:0}.graph-record{padding:10px}
+ .graph-edge{margin-left:12px;border:0;border-left:1px dashed var(--muted);padding:6px 12px;text-align:left}
+ .graph-edge i{inset:0 auto 0 -1px;height:auto;width:2px;transform-origin:top}
+ .lab-flow[data-run] [data-flow-edge]{animation-name:lab-connect-down}
+ .flow-foot{align-items:flex-start;flex-wrap:wrap}.lab-flow{gap:16px}
+}
+@keyframes lab-connect-down{from{transform:scaleY(0)}to{transform:scaleY(1)}}

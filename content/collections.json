@@ -1,0 +1,279 @@
+[
+  {
+    "title": "Work",
+    "label": "Amazon · 2014–Present",
+    "entries": [
+      {
+        "id": "amplify",
+        "name": "Amplify",
+        "context": "AI seller workflows · May 2025–present",
+        "body": "Account managers checked five or more tools before each seller call. After 15 shadowing sessions, I reframed a dashboard request into an AI recommendation workflow, built v1 in six weeks alongside my role, and scaled it to ~1,600 account managers across North America and Europe.",
+        "metric": "45 → 5 min",
+        "basis": "Average call preparation in a before-and-after study of 10 account managers.",
+        "links": [
+          {
+            "label": "Read the Amplify case study",
+            "href": "project-amplify.html"
+          }
+        ],
+        "film": "amplify",
+        "claims": [
+          {
+            "label": "Seller-call preparation",
+            "value": "45 min → 5 min",
+            "basis": "Average per call across the same 10 account managers before and after.",
+            "before": 45,
+            "after": 5,
+            "unit": "min"
+          },
+          {
+            "label": "Pitch coverage on pilot team",
+            "value": "14% → 72%",
+            "basis": "Lifted one 25-person team’s pitch coverage on an incentive program within one week."
+          },
+          {
+            "label": "Monthly inference bill",
+            "value": "$3,000 → $250",
+            "basis": "Same workload (−92%) after weekly batching, deterministic rules, and smaller models.",
+            "before": 3000,
+            "after": 250,
+            "unit": "USD"
+          }
+        ]
+      },
+      {
+        "id": "seller-programs",
+        "name": "Seller Incentives",
+        "context": "Marketplace fees & incentives · May 2025–present",
+        "body": "Fee budgets sat in Worldwide Fees while the U.S. seller business owned marketplace revenue targets, with no shared RACI. Within one month I established go-to-market governance; within six months I aligned two VP organizations to transfer the $1.4B seller-incentive portfolio and redesigned causal measurement with a senior economist.",
+        "metric": "$40M",
+        "basis": "Incremental sales in Q2 2026 from the High-ASP Incentive Program.",
+        "links": [
+          {
+            "label": "Read the Seller Incentives case study",
+            "href": "project-seller-incentives.html"
+          }
+        ],
+        "film": "incentives",
+        "claims": [
+          {
+            "label": "Portfolio moved across 2 VP orgs",
+            "value": "$1.4B",
+            "basis": "Aligned Worldwide Fees and the U.S. seller business with a formal RACI and escalation mechanism."
+          },
+          {
+            "label": "Targeted incentives allocated",
+            "value": "$250M",
+            "basis": "Across three programs I designed and five experiments; zero budget cuts in Director/VP reviews."
+          },
+          {
+            "label": "Incremental Q2 2026 sales",
+            "value": "$40M",
+            "basis": "High-ASP Incentive Program delivered through Amplify, reaching 80% account adoption on the pilot team."
+          }
+        ]
+      },
+      {
+        "id": "insights",
+        "name": "Customer & Competitive Insights",
+        "context": "Marketplace product strategy · Jun 2022–May 2025",
+        "body": "Product strategy role leading consumer research and blind seller and vendor studies across North America, Europe, India, and South America. I briefed SVP leadership for six consecutive quarters and advised product roadmaps across six seller and vendor businesses.",
+        "metric": "$200M",
+        "basis": "Reduction in Amazon’s reimbursements to sellers for invalid returns over two years.",
+        "links": [
+          {
+            "label": "Read the résumé entry",
+            "href": "resume.html#experience-title"
+          }
+        ],
+        "film": "insights",
+        "claims": [
+          {
+            "label": "Invalid-return reimbursements",
+            "value": "$200M cut",
+            "basis": "Recommended a stricter return window and return-fraud checks, reducing Amazon’s reimbursements over two years."
+          },
+          {
+            "label": "Strategic influence",
+            "value": "6 businesses",
+            "basis": "Briefed SVPs for six consecutive quarters; four recommendations shipped across portals, analytics, and returns."
+          },
+          {
+            "label": "Support & seller tooling",
+            "value": "~$7M / yr",
+            "basis": "Portal account changes cut support contacts 2%, and a recommended profit tool reached 10% weekly seller usage."
+          }
+        ]
+      },
+      {
+        "id": "amazon-pay",
+        "name": "Amazon Pay",
+        "context": "Payments customer experience · Oct 2017–Apr 2020",
+        "body": "Owned customer-experience improvements across 30+ Amazon Pay products, set rewards fraud and abuse policies, and partnered with ICICI Bank to streamline co-branded credit card KYC onboarding.",
+        "metric": "$4.8M",
+        "basis": "Customer-service cost savings against finance’s 2019 projection.",
+        "links": [
+          {
+            "label": "Read the résumé entry",
+            "href": "resume.html#amazon-pay"
+          }
+        ],
+        "film": "pay",
+        "claims": [
+          {
+            "label": "Customer-service savings",
+            "value": "$4.8M",
+            "basis": "Defect fixes and self-service avoided ~4M projected contacts against the 2019 forecast."
+          },
+          {
+            "label": "Card-status contacts",
+            "value": "30% → under 5%",
+            "basis": "Share of beta cardholders asking about status versus launch after automated KYC reporting and SLA tightening."
+          },
+          {
+            "label": "Weekly review preparation",
+            "value": "24 hr → 2 hr",
+            "basis": "Automated payment-failure and contact-driver reporting with SQL, Python, and Tableau.",
+            "before": 24,
+            "after": 2,
+            "unit": "hr"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Build",
+    "label": "Independent software",
+    "entries": [
+      {
+        "id": "sproutroute",
+        "name": "SproutRoute",
+        "context": "Live on web (~100 weekly organic users) · iOS on TestFlight",
+        "body": "A family trip planner grounded in verified place data: plain-language streaming itineraries, multi-city feasibility checks, daily street routes, weather-based packing lists, and sourced car-seat rules.",
+        "metric": "~100 WAU",
+        "basis": "Organic weekly users within three months of web launch; gated by a 12-criterion eval harness.",
+        "links": [
+          {
+            "label": "Read the case study",
+            "href": "project-sproutroute.html"
+          },
+          {
+            "label": "Open sproutroute.app",
+            "href": "https://sproutroute.app",
+            "external": true
+          }
+        ]
+      },
+      {
+        "id": "sproutcrew",
+        "name": "SproutCrew",
+        "context": "Free macOS public beta · Rust + Tauri + React",
+        "body": "A signed desktop workspace where cross-provider AI crews draft and check each other’s work—with version-bound human approvals, spend caps, prompt-injection hardening, and local Word/PDF/slide export.",
+        "metric": "1,052 tests",
+        "basis": "Rust core & application checks passing in release 2.3.0; runs on Claude Code, Codex, or Keychain API keys.",
+        "links": [
+          {
+            "label": "Read the technical case study",
+            "href": "project-sproutcrew.html"
+          },
+          {
+            "label": "Open sproutcrew.app",
+            "href": "https://www.sproutcrew.app/",
+            "external": true
+          }
+        ]
+      },
+      {
+        "id": "sproutmath",
+        "name": "Sprout Math",
+        "context": "iOS · Available on TestFlight · Zero network code",
+        "body": "Offline iPhone and iPad math quests for children ages 6–8 across a 46-unit K–5 trail, with adaptive placement, spaced review, and 2,652 practice questions. Progress never leaves the device.",
+        "metric": "2,652 items",
+        "basis": "28 visual and spatial question types across six worlds; App Store privacy tier: Data Not Collected.",
+        "links": [
+          {
+            "label": "Read the case study",
+            "href": "project-sproutmath.html"
+          },
+          {
+            "label": "Open sproutmath.app",
+            "href": "https://sproutmath.app",
+            "external": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Labs",
+    "label": "Reusable tools & architectures",
+    "entries": [
+      {
+        "name": "Portfolio Digital Twin — Contextual RAG Lab",
+        "context": "Grounded retrieval & abstention",
+        "body": "Inspect how this site’s assistant prepends Fact Bank context to every public passage, scores lexical and semantic candidates, enforces deterministic abstention on unsupported questions, and verifies citations.",
+        "links": [
+          {
+            "label": "Open the Contextual RAG Lab",
+            "href": "labs/digital-twin/"
+          }
+        ]
+      },
+      {
+        "name": "AI Eval Kit",
+        "context": "Product evaluation",
+        "body": "Turn a recorded failure into a rule and run it against your own product outputs.",
+        "links": [
+          {
+            "label": "Run the Seattle check",
+            "href": "labs/eval-kit/?example=seattle"
+          }
+        ]
+      },
+      {
+        "name": "GraphRAG Ontology Workbench",
+        "context": "Knowledge graphs",
+        "body": "Map relationships across your records, approve the schema, and build a queryable graph locally.",
+        "links": [
+          {
+            "label": "Explore the recorded trace",
+            "href": "demos/graphrag/#recorded"
+          },
+          {
+            "label": "Build with your own files",
+            "href": "demos/graphrag/#csv-workspace"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Writing",
+    "label": "Essays and field notes",
+    "entries": [
+      {
+        "name": "What AI evals are, and why my trip planner needed them",
+        "context": "AI evals · Part 1",
+        "body": "How I turned expectations for a family itinerary into checks I could run on SproutRoute.",
+        "links": [
+          {
+            "label": "Read the essay",
+            "href": "writing/ai-evals/what-ai-evals-are/"
+          }
+        ]
+      },
+      {
+        "name": "An eval score is only as good as where it came from. I had two AI models audit mine.",
+        "context": "AI evals · Part 2",
+        "body": "Two AI models reviewed my eval suite blind from raw traces, confirming counts and exposing bugs the checks missed.",
+        "links": [
+          {
+            "label": "Read the essay",
+            "href": "writing/ai-evals/ai-audit-of-my-evals/"
+          }
+        ]
+      }
+    ]
+  }
+]

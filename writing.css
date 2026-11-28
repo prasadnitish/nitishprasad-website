@@ -1,0 +1,87 @@
+/* /writing/ pages. Built on the tokens in site.css (DESIGN.md, palette "Signal"); loaded only by writing pages.
+   Text runs flush-left in columns 4-12 at about 68ch; figures may use all 12 columns (1120px). */
+
+.writing .stage h1,.writing .slab .layer{font-size:var(--fs-head);line-height:1.02}
+.writing .lede{max-width:760px}
+.writing .meta{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.writing .meta{grid-template-columns:minmax(0,1fr)}}
+.draft-banner{align-self:flex-start;margin-bottom:24px;padding:8px 16px;border:1px dashed var(--stage-ink);font-family:var(--mono);font-size:var(--fs-fine);color:var(--stage-ink)}
+
+/* ---------- article body ---------- */
+.article-body{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.article-body > *{grid-column:4 / -1;max-width:68ch;min-width:0}
+.article-body > .fig{grid-column:1 / -1;max-width:none}
+.article-body > .table-wrap{max-width:none}
+@media (max-width:1023px){.article-body > *{grid-column:1 / -1}}
+
+.article-body p,.article-body li{line-height:1.65;text-wrap:pretty}
+.article-body > * + *{margin-top:24px}
+.article-body > :first-child{max-width:46ch;font-size:var(--fs-sub);font-weight:500;line-height:1.35;letter-spacing:-.01em}
+.article-body h2{margin-top:72px;padding-top:16px;border-top:1px solid var(--ink);font-size:var(--fs-sub);text-wrap:balance}
+.article-body h3{margin-top:48px;font-size:var(--fs-body);font-weight:700}
+.article-body h2 + *,.article-body h3 + *{margin-top:16px}
+.article-body a{text-underline-offset:4px}
+.article-body ul,.article-body ol{padding-left:32px}
+.article-body ul{list-style:"—  "}
+.article-body ol{list-style:decimal}
+.article-body ol ::marker{font-family:var(--mono);font-size:var(--fs-fine)}
+.article-body li + li{margin-top:8px}
+.article-body blockquote{margin-inline:0;padding-left:24px;border-left:2px solid var(--ink)}
+.article-body code{font-family:var(--mono);font-size:.9em}
+
+/* figures: inline SVG, square, framed by a rule, caption in mono */
+.fig{margin-block:48px;padding-top:16px;border-top:1px solid var(--rule)}
+.article-body > .fig{margin-top:48px}
+.fig svg{display:block;width:100%;height:auto;max-width:1120px;background:#fff}
+.fig figcaption{max-width:68ch;margin-top:16px;font-family:var(--sans);font-size:var(--fs-fine);line-height:1.5;color:var(--muted)}
+.fig-no{font-family:var(--mono);color:var(--ink)}
+@media (min-width:1024px){.fig figcaption{margin-left:calc(25% + 6px)}}
+.fig-pending{display:grid;place-items:center;min-height:240px;padding:24px;background:var(--paper-2);font-family:var(--mono);font-size:var(--fs-fine);color:var(--muted)}
+
+/* tables: scroll inside the wrapper on narrow screens, never the page */
+.table-wrap{overflow-x:auto;overscroll-behavior-x:contain;border-top:1px solid var(--ink)}
+.table-wrap:focus-visible{outline-offset:2px}
+.table-wrap table{width:100%;min-width:560px;border-collapse:collapse;line-height:1.5}
+.table-wrap th{font-size:var(--fs-fine);background:var(--paper-2);font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.06em;text-align:left;vertical-align:bottom;padding:10px 16px 10px 0;text-wrap:balance}
+.table-wrap th:first-child,.table-wrap td:first-child{padding-left:8px}
+.table-wrap td{padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.table-wrap .num{font-family:var(--mono);text-align:right;white-space:nowrap}
+
+/* ---------- series list and pager ---------- */
+.parts{border-top:1px solid var(--ink)}
+.parts li{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,200px);column-gap:24px;align-items:baseline;padding:16px 8px;border-bottom:1px solid var(--rule)}
+.parts li[data-current]{background:var(--ink);color:var(--paper);--muted:var(--stage-muted)}
+.pn,.pw{font-family:var(--mono);font-size:var(--fs-fine);color:var(--muted)}
+.pw{text-align:right}
+.pt{font-weight:700;line-height:1.3}
+.pt a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.pt span{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-weight:500}
+.pd{margin-top:4px;color:var(--muted);max-width:60ch}
+.pr{display:block;margin-top:4px}
+@media (max-width:640px){.parts li{grid-template-columns:minmax(0,1fr)}.pw{text-align:left}.pr{display:inline;margin-top:0}.pr::before{content:" · "}}
+.series-d{max-width:68ch;margin-bottom:32px}
+
+/* ---------- /writing/ index: latest article, then contents by series ---------- */
+.latest{display:grid;row-gap:16px;padding:32px;border:1px solid var(--ink);background:var(--paper);max-width:880px}
+.latest .essay-figure{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;background:#fff;border:1px solid var(--rule)}
+.latest-k,.latest-m,.toc-status{font-family:var(--mono);font-size:var(--fs-fine);color:var(--muted)}
+.latest h3{font-size:var(--fs-sub);font-weight:800;font-stretch:112%;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+.latest h3 a{text-underline-offset:6px}
+.latest > p:not([class]){max-width:60ch;line-height:1.55}
+@media (max-width:640px){.latest{padding:24px 16px}}
+.toc-jump ul{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:48px;font-family:var(--mono);font-size:var(--fs-fine)}
+.toc-jump a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.toc-series + .toc-series{margin-top:72px}
+.toc-series header{display:grid;row-gap:8px;margin-bottom:16px}
+.toc-series h3{font-size:var(--fs-sub);font-weight:800;font-stretch:112%;line-height:1.15;letter-spacing:-.01em}
+.toc-series h3 a{text-underline-offset:6px}
+.toc-series [id]{scroll-margin-top:96px}
+
+.pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:16px;margin-top:48px}
+.turn{display:grid;row-gap:8px;padding:24px;border:1px solid var(--ink);background:var(--paper);text-decoration:none;transition:background-color .2s,color .2s}
+.turn:hover{background:var(--ink);color:var(--paper)}
+.turn[rel="next"]{grid-column:2;text-align:right}
+.turn .k{font-family:var(--mono);font-size:var(--fs-fine)}
+.turn .t{font-weight:800;font-stretch:112%;line-height:1.2;letter-spacing:-.01em}
+@media (max-width:640px){.pager{grid-template-columns:minmax(0,1fr)}.turn[rel="next"]{grid-column:1;text-align:left}}
+.fig-zoom{font-family:var(--mono);white-space:nowrap;color:var(--ink)}

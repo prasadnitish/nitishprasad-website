@@ -23,7 +23,7 @@ test('commercial scope uses the confirmed program wording', () => {
   const result = answer('fees');
   assert.match(result.body, /171% higher product-level sales.*41% higher merchandise sales/);
   assert.match(result.body, /allocates \$250M/);
-  assert.doesNotMatch(result.body, /\$16B|more products|free cash flow|May 2025/);
+  assert.doesNotMatch(result.body, /\$16B|more products|free cash flow|June 2025|seven launched programs|80% pitch rate/i);
   assert.doesNotMatch(result.body, /fee-incentive portfolio|associated with|targeted ASINs/);
   assert.match(result.body, /Senior Product Manager at Amazon/);
 });

@@ -19,7 +19,7 @@
     },
     {
       "label": "Status",
-      "value": "Preparing for App Store review"
+      "value": "Available on TestFlight"
     },
     {
       "label": "Privacy",
@@ -39,7 +39,7 @@
     }
   ],
   "tile": {
-    "meta": "Independent · Preparing for App Store review",
+    "meta": "Independent · Available on TestFlight",
     "line": "Short, offline math practice for children ages 6–8, with no accounts or ads.",
     "image": {
       "src": "assets/screenshots/sproutmath-ios-home-candyland-20261115.jpg",

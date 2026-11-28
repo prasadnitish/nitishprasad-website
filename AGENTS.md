@@ -1,0 +1,2 @@
+# Portfolio implementation
+Follow DESIGN_SPEC.md for the approved homepage, About and digital twin. Preserve the held-title/target distinction and cite measured outcomes. Change source content and templates, rebuild generated pages, run the test suite and legacy scan, and verify in Playwright at desktop and mobile widths with script and motion disabled as well as enabled. New visual directions require approval.

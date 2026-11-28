@@ -144,14 +144,14 @@
     es.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  }, { rootMargin: '80px 0px 80px 0px', threshold: 0.02 });
   document.querySelectorAll('[data-r], .sec-head, main .odo').forEach(function (n) {
     if (n.closest('.stage')) return;
     rio.observe(n);
   });
   setTimeout(function () {
     document.querySelectorAll('.stage .odo').forEach(function (n) { n.classList.add('in'); });
-  }, 900);
+  }, 180);
 
   /* ---- scroll-linked depth: hero tips back, sheets recede, screenshots straighten, timeline draws ---- */
   var tracked = Array.prototype.slice.call(document.querySelectorAll('[data-p]'));

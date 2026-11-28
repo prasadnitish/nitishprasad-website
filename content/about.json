@@ -1,33 +1,67 @@
 {
   "title": "About Nitish Prasad — Senior Product Manager, Amazon",
-  "description": "Nitish Prasad is a Senior Product Manager at Amazon with 12+ years across applied AI, marketplaces, and payments. He built Amplify, leads seller-incentive programs, and builds AI agent infrastructure.",
+  "description": "Nitish Prasad is a Senior Product Manager at Amazon with 14.5 years of experience (8 years in product management, 12+ years at Amazon) across applied AI, marketplaces, and payments.",
   "path": "/about",
-  "headline": "About Nitish Prasad",
+  "headline": "I’m Nitish.",
   "photo": {
-    "src": "assets/nitish-headshot.jpg",
+    "src": "assets/nitish-about-portrait.jpg",
     "alt": "Nitish Prasad"
   },
-  "intro": "Nitish Prasad is a Senior Product Manager at Amazon with 12+ years across applied AI, marketplaces, and payments. He built Amplify, an AI seller-insights product for about 1,600 account managers, and leads seller-incentive programs. Independently, he built SproutRoute and AI agent infrastructure, including LLM gateways, model benchmarks, and agent tooling.",
+  "intro": "I’m a Senior Product Manager at Amazon and an independent software builder. Across 14.5 years of experience—including 8 years in product management and 12+ years at Amazon—I’ve worked across applied AI, marketplace economics, customer insights, and payments. I’m looking for Principal PM and Staff IC roles where I can own a product area end to end and stay close to the people using it.",
   "sections": [
     {
-      "heading": "Where I'm from",
-      "body": []
-    },
-    {
-      "heading": "Home",
+      "heading": "What a seller call taught me",
       "body": [
-        "I live on the Eastside with my family. Most weekends we're at one playground or another; my kids have a real gift for finding the ones I haven't discovered yet."
-      ]
+        "Before I built Amplify, I shadowed account managers across 15 sessions preparing for seller conversations. They already had five or more dashboards. Their real bottleneck was synthesizing 20+ signals to decide what to recommend next and why.",
+        "When engineering estimated four to five months, I wrote the PR-FAQ and built v1 myself in six weeks alongside my job, then partnered with North American and European engineering teams to scale it to ~1,600 account managers. Average call prep dropped from 45 minutes to five in a 10-person study, and one 25-person team’s incentive pitch coverage jumped from 14% to 72% within a week."
+      ],
+      "link": {
+        "label": "Read the Amplify case study",
+        "href": "project-amplify.html"
+      }
     },
     {
-      "heading": "Why I build on the side",
+      "heading": "How I align organizations around customer economics",
       "body": [
-        "SproutRoute and Sprout Math started as things I wanted for my own family. Building them keeps me close to implementation."
-      ]
+        "Many of the hardest Principal PM problems look like tooling or incentive requests on the surface, when the real issue is misaligned organizational ownership or noisy measurement. On Seller Incentives, fee budgets sat in Worldwide Fees while our U.S. seller business carried the revenue targets. I wrote the cross-org RACI in my first month and aligned two VP organizations within six months to move the $1.4B portfolio to the U.S. seller business—pairing $250M in targeted allocations with economist-designed holdout controls.",
+        "Earlier, in Customer & Competitive Insights, I briefed SVP leadership for six consecutive quarters and advised product roadmaps across six global seller and vendor businesses—driving a return-policy and fraud-check recommendation that cut Amazon’s invalid-return reimbursements by $200M over two years."
+      ],
+      "link": {
+        "label": "Read the Seller Incentives case study",
+        "href": "project-seller-incentives.html"
+      }
     },
     {
-      "heading": "Outside work",
-      "body": []
+      "heading": "What I build for my family and other builders",
+      "body": [
+        "I live on the Eastside in Bellevue with my family. Most weekends we’re exploring a trail or playground my kids spotted first.",
+        "Outside work, I build and operate software from scratch to stay sharp on modern AI architecture: SproutRoute (a multi-agent family trip planner with ~100 organic weekly users and an iOS app on TestFlight), SproutCrew (a signed macOS Rust + Tauri workspace for cross-provider AI agent review), and Sprout Math (a 100% offline K–5 math app)."
+      ],
+      "link": {
+        "label": "Explore independent products",
+        "href": "build/"
+      }
+    },
+    {
+      "heading": "What I’m learning in public",
+      "body": [
+        "Building SproutRoute gave me a concrete question to write about: how do you know a generated itinerary is genuinely safe and usable? I built a deterministic and human-graded evaluation suite, then ran two frontier models blind on raw traces to audit the checks themselves—uncovering 57 distinct findings that aggregate pass rates had hidden."
+      ],
+      "link": {
+        "label": "Read the AI evals series",
+        "href": "writing/"
+      }
+    },
+    {
+      "heading": "Experience and work authorization",
+      "body": [
+        "My résumé traces 14.5 years from sales operations and payments CX at Amazon India to global marketplace insights, seller fee economics, and applied AI in Seattle.",
+        "I am legally authorized to work in the United States and do not require employer visa sponsorship now or in the future."
+      ],
+      "link": {
+        "label": "View full résumé",
+        "href": "resume.html"
+      }
     }
   ]
 }

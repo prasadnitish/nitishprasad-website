@@ -18,25 +18,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="site.css?v=8468199223">
+<link rel="stylesheet" href="site.css?v=bafecd1162">
 </head>
 <body class="founder-site site">
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="index.html">Nitish Prasad</a>
-    <nav aria-label="Primary"><ul class="nav"><li><a href="index.html#work" aria-current="page">Work</a></li><li><a href="index.html#builder">Builder</a></li><li><a href="about.html">About</a></li><li><a href="resume.html">Résumé</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="work/">Work</a></li><li><a href="build/" aria-current="page">Build</a></li><li><a href="labs/">Labs</a></li><li><a href="writing/">Writing</a></li><li><a href="about.html">About</a></li><li><a href="resume.html">Résumé</a></li><li><a href="#contact">Contact</a></li></ul></nav>
   </div>
   <div class="progress" aria-hidden="true"></div>
 </header>
 <main id="main" class="case">
 <section class="stage stage-sub" data-p="hero" data-tilt="5" data-tilt-target=".slab" aria-labelledby="hero-title">
   <div class="wrap stage-inner">
-    <nav class="crumb fade" style="--d:100ms" aria-label="Breadcrumb"><a href="index.html#work">Work</a><span>Case study 4 of 4</span><span>Independent product · Native iOS</span></nav>
+    <nav class="crumb fade" style="--d:80ms" aria-label="Breadcrumb"><a href="build/">Build</a><span>Case study 2 of 3</span><span>Independent product · Native iOS</span></nav>
     <div class="slab-wrap"><div class="slab"><h1 id="hero-title"><span class="h1-name" data-split>Sprout Math</span> <span class="h1-tail">— offline math practice for kids</span></h1></div></div>
-    <p class="case-lede lede fade" style="--d:600ms">Sprout Math is an offline iPhone and iPad app that gives children ages 6–8 short math quests, with K–5 skills ready as they grow. It has no accounts, ads, or analytics, and it never connects to the internet.</p>
-    <dl class="meta fade" style="--d:800ms"><div><dt>Role</dt><dd>Designed and built it, 0→1</dd></div><div><dt>Context</dt><dd>Independent product for children ages 6–8 and their parents</dd></div><div><dt>Status</dt><dd>Preparing for App Store review</dd></div><div><dt>Privacy</dt><dd>No accounts, ads, analytics, or subscriptions</dd></div></dl>
-    <ul class="crumb stage-links fade" style="--d:900ms"><li><a class="more" href="https://sproutmath.app" target="_blank" rel="noopener"><span>sproutmath.app</span> <span aria-hidden="true">↗</span></a></li><li><a class="more" href="https://github.com/prasadnitish/mathquest-kids" target="_blank" rel="noopener"><span>GitHub</span> <span aria-hidden="true">↗</span></a></li></ul>
+    <p class="case-lede lede fade" style="--d:220ms">Sprout Math is an offline iPhone and iPad app that gives children ages 6–8 short math quests, with K–5 skills ready as they grow. It has no accounts, ads, or analytics, and it never connects to the internet.</p>
+    <dl class="meta fade" style="--d:320ms"><div><dt>Role</dt><dd>Designed and built it, 0→1</dd></div><div><dt>Context</dt><dd>Independent product for children ages 6–8 and their parents</dd></div><div><dt>Status</dt><dd>Available on TestFlight</dd></div><div><dt>Privacy</dt><dd>No accounts, ads, analytics, or subscriptions</dd></div></dl>
+    <ul class="crumb stage-links fade" style="--d:360ms"><li><a class="more" href="https://sproutmath.app" target="_blank" rel="noopener"><span>sproutmath.app</span> <span aria-hidden="true">↗</span></a></li><li><a class="more" href="https://github.com/prasadnitish/mathquest-kids" target="_blank" rel="noopener"><span>GitHub</span> <span aria-hidden="true">↗</span></a></li></ul>
   </div>
 </section>
 <section class="sec" aria-labelledby="proof">
@@ -80,13 +80,13 @@
         <div class="sec-head"><p class="sec-no">3.7</p><h2 id="help-that-is-the-same-every-time-h">Help that is the same every time</h2></div>
         <div class="prose"><p>A child can ask for a hint on any question. A first miss gives coaching and a second try. A second miss shows the answer in plain words. Every hint and correction is written in advance and bundled with the app, so the same mistake always gets the same help.</p></div>
       </section><details class="disclosure build-notes"><summary>Build notes: parent gate, age-range signal, screenshots, checks</summary><div class="prose"><h3>Parent gate</h3><ul class="steps"><li><span aria-hidden="true">—</span><p>A grown-up check comes before the PIN is created or reset. It is a multiplication question written in words, such as &quot;What is seventeen times eight?&quot;, which a child who is still learning to read and multiply is unlikely to pass.</p></li><li><span aria-hidden="true">—</span><p>The 4-digit PIN is created during set-up, while the adult is present. Three wrong tries start a cooldown, and the cooldown survives closing the app.</p></li><li><span aria-hidden="true">—</span><p>Parent Settings closes after five minutes and whenever the app leaves the foreground. Reset and delete ask for the PIN again.</p></li><li><span aria-hidden="true">—</span><p>&quot;Forgot PIN?&quot; asks another grown-up question, waits 30 seconds, then lets the adult choose a new PIN. Progress is kept. Before this, the only recovery was deleting the app.</p></li></ul><h3>Age-range signal</h3><p>Some regions now require apps to ask the operating system for the user&#39;s age range. On iOS 26.4 and later, Sprout Math asks only where the system reports that a regulation requires it. The range is held in memory for the session, is never stored or sent, and does not change what the app does. Families elsewhere never see a prompt.</p><h3>Screenshots from demo data</h3><p>Every screenshot on this page comes from a UI test that seeds a demo profile named Sam, walks the app, and saves each screen. One command regenerates the set, and no real child&#39;s data is ever shown.</p><h3>Checks before every build</h3><ul class="steps"><li><span aria-hidden="true">—</span><p>Content validator: every stored answer, wording rules and unique IDs across about 2,700 questions and answers.</p></li><li><span aria-hidden="true">—</span><p>Sticker validator: 240 collectibles, no duplicate images.</p></li><li><span aria-hidden="true">—</span><p>97 automated tests covering session flow, mastery, the review schedule, the parent gate, persistence and the main screens, including larger text sizes and iPad landscape.</p></li><li><span aria-hidden="true">—</span><p>Question gallery: one question of each of the 28 types, opened and captured.</p></li></ul></div></details>
-      <ul class="case-foot"><li><a class="more" href="index.html#work"><span>Back to work</span> <span aria-hidden="true">→</span></a></li><li><a class="more" href="sproutmath-legal.html"><span>Sprout Math privacy and terms</span> <span aria-hidden="true">→</span></a></li></ul>
+      <ul class="case-foot"><li><a class="more" href="build/"><span>Back to Build</span> <span aria-hidden="true">→</span></a></li><li><a class="more" href="sproutmath-legal.html"><span>Sprout Math privacy and terms</span> <span aria-hidden="true">→</span></a></li></ul>
     </div>
   </div>
 </section>
 <section class="sec sec-alt" aria-label="Next case study"><div class="wrap">
-    <a class="next" href="project-amplify.html" data-tilt="4" data-tilt-target=".next-in" data-r="flip">
-      <div class="next-in"><p class="k">Next case study, 1 of 4</p><p class="t">Amplify</p><p class="s">A seller-call prep workflow for Amazon account managers. The request was a dashboard; I built a tool that shows the next action and the evidence behind it.</p></div>
+    <a class="next" href="project-sproutcrew.html" data-tilt="4" data-tilt-target=".next-in" data-r="flip">
+      <div class="next-in"><p class="k">Next case study, 3 of 3</p><p class="t">SproutCrew</p><p class="s">SproutCrew is a Mac workspace for people who write, research, and develop ideas. Bring a brief and your sources, give the crew your audience and voice, approve its plan, and review the work before exporting it.</p></div>
     </a>
   </div></section>
 <section class="sec contact" id="contact" aria-labelledby="contact-title">
@@ -103,9 +103,15 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <p>© 2026 Nitish Prasad, Bellevue, WA</p>
-    <ul><li><a href="mailto:hello@nitishprasad.com">Email</a></li><li><a href="https://www.linkedin.com/in/nitishprasad/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/prasadnitish" target="_blank" rel="noopener">GitHub</a></li><li><a href="archive.html">Labs</a></li><li><a href="portfolio-privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul>
+    <ul><li><a href="mailto:hello@nitishprasad.com">Email</a></li><li><a href="https://www.linkedin.com/in/nitishprasad/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/prasadnitish" target="_blank" rel="noopener">GitHub</a></li><li><a href="labs/index.html">Labs</a></li><li><a href="portfolio-privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul>
   </div>
 </footer>
-<script src="site.js?v=0a5b952d52"></script>
+<aside class="twin no-print" aria-label="Portfolio digital twin">
+  <button class="launcher" type="button" aria-label="Ask Nitish’s digital twin" aria-controls="twin-panel" aria-expanded="false" hidden><span>Ask twin</span></button>
+  <dialog id="twin-panel" aria-labelledby="twin-heading"><header><h2 id="twin-heading">Nitish’s digital twin</h2><button class="dismiss" type="button" aria-label="Close chat">×</button></header>
+  <p class="twin-intro">Grounded in my verified Fact Bank. Answers quote approved public evidence only and abstain when unsupported. <a href="labs/digital-twin/">How Contextual RAG works</a> · <a href="portfolio-privacy.html">Privacy</a></p>
+  <details class="twin-prompts"><summary>Suggested hiring questions</summary><div class="twin-prompts-list"><button type="button" data-question>What makes Nitish a strong Principal or Staff PM?</button><button type="button" data-question>Tell me about Amplify’s impact and metrics.</button><button type="button" data-question>How did Nitish move the $1.4B seller-incentive portfolio?</button><button type="button" data-question>What did the SproutRoute evals find?</button></div></details>
+  <form><label for="question">Ask a question</label><div class="composer"><input id="question" name="question" maxlength="400" required autocomplete="off" placeholder="e.g. What makes Nitish a fit for Principal PM?"><button type="submit">Ask</button></div></form>
+  <div class="reply" role="status" aria-live="polite"></div><p class="sources"><a href="about.html">About</a> · <a href="resume.html">Résumé</a> · <a href="labs/digital-twin/">Twin Lab</a> · <a href="mailto:hello@nitishprasad.com">Email Nitish</a></p></dialog></aside><script type="module" src="editorial.js?v=a29355a17a"></script><script src="site.js?v=1d4f62686d"></script>
 </body>
 </html>

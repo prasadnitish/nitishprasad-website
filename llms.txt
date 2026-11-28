@@ -1,13 +1,17 @@
 # Nitish Prasad
 
-Nitish Prasad is a Senior Product Manager at Amazon (June 2025–present) with 12+ years at Amazon across applied AI, marketplaces, and payments. He built Amplify, an AI seller-insights product for approximately 1,600 account managers across North America and Europe, and allocates $250M in targeted seller incentives; one high-ASP incentive he launched drove $40M in incremental sales in Q2 2026. His independent work covers family products, model routing, grounded answers, evaluation, safety, and agent tooling. Project pages distinguish production use from synthetic benchmarks and browser demos.
+Nitish Prasad is a Senior Product Manager at Amazon (May 2025–present) with 14.5 years of experience (8 years in product management, 12+ years at Amazon) across applied AI, marketplaces, customer insights, and payments. He built Amplify, an AI seller-insights product for approximately 1,600 account managers across North America and Europe, aligned two VP organizations to move a $1.4B seller-incentive portfolio to the U.S. seller business, and allocates $250M across three programs he designed and five experiments; one high-ASP incentive he launched drove $40M in incremental sales in Q2 2026. His independent work covers family products, multi-agent desktop software, model routing, Contextual RAG, evaluation, and safety. Project pages distinguish production use from synthetic benchmarks and browser demos.
 
 ## Pages
 
+- https://www.nitishprasad.com/work/ — Amazon product decisions and case studies.
+- https://www.nitishprasad.com/build/ — Independent apps, product galleries and technical case studies.
 - https://www.nitishprasad.com/ — Portfolio overview, Amazon product work, seller programs, and independent builds.
 - https://www.nitishprasad.com/about — Biography, current role, and product and AI focus areas.
 - https://www.nitishprasad.com/resume — Experience, role dates, results, and contact details.
-- https://www.nitishprasad.com/archive — Index of technical case studies and labs.
+- https://www.nitishprasad.com/labs/ — Interactive workbenches for Contextual RAG, AI Eval Kit, and GraphRAG.
+- https://www.nitishprasad.com/labs/digital-twin/ — Interactive Contextual RAG & deterministic abstention lab powering the portfolio digital twin.
+- https://www.nitishprasad.com/labs/eval-kit/ — Run evaluation rules against recorded product outputs in the browser or CLI.
 - https://www.nitishprasad.com/project-amplify — Amplify seller-insights tool and measured account-manager preparation time.
 - https://www.nitishprasad.com/project-seller-incentives — Amazon seller incentive ownership, the $250M allocation, the $40M High-ASP result, and the Value-Based Incentive controlled measurement.
 - https://www.nitishprasad.com/project-sproutroute — SproutRoute family trip planner, implementation decisions, and observed run evidence.
@@ -32,3 +36,10 @@ Nitish Prasad is a Senior Product Manager at Amazon (June 2025–present) with 1
 - https://www.nitishprasad.com/portfolio-privacy — Portfolio contact and data-handling notice.
 - https://www.nitishprasad.com/terms — Site terms.
 - https://www.nitishprasad.com/sproutmath-legal — Pointer to the current Sprout Math Privacy Policy and Terms at sproutmath.app.
+
+## Writing
+
+- https://www.nitishprasad.com/writing/ — Long-form articles on building and evaluating AI products.
+- https://www.nitishprasad.com/writing/ai-evals/ — AI evals on a real product: Five parts on evaluating SproutRoute, a family trip planner: what evals are, an AI audit of the evals, the process from rubric to rerun, human graders, and what changed in the product.
+- https://www.nitishprasad.com/writing/ai-evals/what-ai-evals-are/ — Part 1 of 5 · AI evals on a real product. A plain-language introduction to AI evals, using a family trip planner: what an eval is, its five parts, and why code, AI models and people each grade different things.
+- https://www.nitishprasad.com/writing/ai-evals/ai-audit-of-my-evals/ — Part 2 of 5 · AI evals on a real product. Two AI models reviewed my eval suite blind, from the raw traces. They confirmed most of my counts and found the bugs my checks were never looking for. The setup, the results and the recipe.

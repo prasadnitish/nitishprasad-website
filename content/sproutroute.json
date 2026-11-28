@@ -82,7 +82,7 @@
       "body": [
         "A Japan demo exposed missing attractions, slow generation, and maps that showed a city instead of the day's route. I traced the browser requests and production timings, repaired the failure paths, and rechecked the full trip on desktop and a narrow screen.",
         "Evals found what the demo did not. The attractions database had been ignored since July: the query that loaded candidates returned no rows for any city, so the model planned from memory. That query is fixed. A live plan also put the Museum of Flight fifteen minutes before closing, which led to a program check on opening hours.",
-        "Venue and safety claims are still not checked by a person. Scoring ten full plans by hand is the next step."
+        "Deterministic code checks rules like daily mileage and opening hours, while three independent human graders score subjective family-pacing and safety judgment calls—documented in my five-part AI evals series."
       ]
     },
     {
@@ -95,6 +95,16 @@
   "proof": {
     "metrics": [
       {
+        "value": "~100",
+        "label": "Organic weekly users",
+        "basis": "Reached within three months of web launch; native iOS 2.0 app open to external testers on TestFlight."
+      },
+      {
+        "value": "10 / 10",
+        "label": "Injected-failure recovery tests",
+        "basis": "Releases gated by a 12-criterion eval rubric, 8-model comparison across 17 cases, and LLM + human grading."
+      },
+      {
         "value": "21–30 s",
         "label": "First day of the plan on screen",
         "basis": "Nine production runs of three trips (Orlando + Miami, Lisbon, Rome), Nov 8, 2026. Model generation is most of it."
@@ -102,7 +112,7 @@
       {
         "value": "69 ms",
         "label": "Family-fit judgment with a decision model",
-        "basis": "Jev, median of 303 labeled places; Claude Haiku took 1,140 ms at the same accuracy. Nov 8, 2026"
+        "basis": "TypeSafe AI’s Jev, median of 303 labeled places; Claude Haiku took 1,140 ms at the same accuracy. Nov 8, 2026"
       }
     ],
     "media": [

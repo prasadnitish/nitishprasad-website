@@ -1,0 +1,11 @@
+{
+  "product": "SproutRoute",
+  "task": "Plan a local sightseeing day for a family",
+  "source": "https://www.nitishprasad.com/writing/ai-evals/ai-audit-of-my-evals/#three-bugs-that-no-check-was-looking-for",
+  "rules": [
+    {"id": "local-distance", "risk": "Missing coordinates inflate the reported day distance", "type": "range", "field": "dayMiles", "min": 0, "max": 250}
+  ],
+  "cases": [
+    {"id": "seattle-published-observation", "output": {"dayMiles": 7680}}
+  ]
+}

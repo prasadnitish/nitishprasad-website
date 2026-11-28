@@ -1,0 +1,10 @@
+{
+  "slug": "fixture-series",
+  "title": "A fixture series",
+  "description": "Three parts used to test scripts/build-writing.mjs.",
+  "parts": [
+    { "part": 1, "slug": "first-part", "file": "part-1-first-part.md" },
+    { "part": 2, "slug": "second-part", "file": "part-2-second-part.md" },
+    { "part": 3, "slug": "third-part", "file": "part-3-third-part.md" }
+  ]
+}

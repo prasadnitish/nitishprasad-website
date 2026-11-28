@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Evidence-backed GraphRAG ontology conversion walkthrough" />
+  <meta name="description" content="Build an ownership graph from CSV files and inspect the source rows behind each answer." />
   <title>GraphRAG Ontology Workbench | Nitish Prasad</title>
   <link rel="canonical" href="https://www.nitishprasad.com/demos/graphrag/">
   <link rel="stylesheet" href="../demo-system.css" />
@@ -22,12 +22,54 @@
   <main id="main" class="lab-shell">
     <section class="lab-hero">
       <div>
-        <div class="eyebrow">Recorded graph and routing examples</div>
-        <h1>GraphRAG — graph traversal demo</h1>
+        <div class="eyebrow">GraphRAG Ontology Workbench</div>
+        <h1>Who owns what?</h1>
       </div>
-      <p class="hero-note">GraphRAG Ontology Workbench is a recorded-results demo that shows query routes, relationships, and source passages in two sample knowledge graphs.</p>
+      <p class="hero-note">Build an ownership graph from two CSV files and trace each answer to its source. Files stay in this tab. <a class="text-link" href="#recorded">Explore the recorded examples</a>.</p>
     </section>
 
+    <section id="csv-workspace" aria-labelledby="csv-title" class="trace-panel">
+      <h2 id="csv-title">Build with your CSVs</h2>
+      <p>Choose UTF-8, comma-separated files with column headers, up to 2 MiB each. Each item needs one owner ID that matches a record in the owners file.</p>
+      <p>Tidal Atlas sample files: <a class="text-link" href="samples/collections.csv" download>Items CSV (collections.csv)</a> · <a class="text-link" href="samples/groups.csv" download>Owners CSV (groups.csv)</a></p>
+      <p>BranchShelf sample files: <a class="text-link" href="samples/branchshelf/items.csv" download>Pickup stations (items.csv)</a> · <a class="text-link" href="samples/branchshelf/owners.csv" download>Operations teams (owners.csv)</a></p>
+      <details id="ai-csv"><summary>Generate CSVs with ChatGPT, Claude, or an AI agent</summary>
+        <label>Prompt to copy<textarea id="csv-prompt" readonly rows="8">Generate a small synthetic ownership dataset for a GraphRAG workbench. Use a domain I specify, or use public library collections by default.
+
+Create two downloadable UTF-8, comma-separated files:
+1. items.csv with the exact header item_id,name,owner_id and six items.
+2. owners.csv with the exact header owner_id,name and three owners.
+
+Use unique, nonempty item IDs and unique, nonempty owner IDs. Give each item a distinct name and exactly one owner_id copied verbatim from owners.csv. Have at least two items share an owner. Use ordinary text values. Quote CSV fields containing commas and double any embedded quotation marks.
+
+If you can create files, attach both files or write them to the current working folder. Otherwise, provide two separate CSV code blocks with the filename above each block. Keep explanations outside the CSV content.
+
+Check that every item joins to exactly one owner. Then give me one question in the form “Who owns [exact item name]?”, the expected owner, and the line number in each file that supports the answer. Count the header as line 1.</textarea></label>
+        <button class="button" type="button" id="copy-prompt" hidden>Copy prompt</button><span id="copy-status" role="status"></span>
+      </details>
+      <p id="csv-fallback">Enable JavaScript for the browser build or use the <a class="text-link" href="https://github.com/prasadnitish/seller-ontology-graphrag">local workbench</a>.</p>
+      <div id="csv-controls" hidden>
+        <p><button class="button" type="button" id="try-samples">Try with sample CSVs · Tidal Atlas</button> <button class="button" type="button" id="try-branchshelf">Try BranchShelf CSVs</button></p>
+        <div class="form-row"><label>Items CSV<input id="items-file" type="file" accept=".csv,text/csv"></label><label>Owners CSV<input id="owners-file" type="file" accept=".csv,text/csv"></label></div>
+        <details id="csv-editor"><summary>Edit or paste CSV text</summary>
+          <div class="form-row">
+            <div><label>Items CSV text<textarea id="items-text" rows="5" spellcheck="false" placeholder="item_id,name,owner_id"></textarea></label><button id="save-items" class="button" type="button" disabled>Download items CSV</button></div>
+            <div><label>Owners CSV text<textarea id="owners-text" rows="5" spellcheck="false" placeholder="owner_id,name"></textarea></label><button id="save-owners" class="button" type="button" disabled>Download owners CSV</button></div>
+          </div>
+          <button class="button" type="button" id="review-edits">Review edited CSVs</button>
+        </details>
+        <form id="mapping-form" hidden>
+          <h3>Review the mappings</h3>
+          <div id="mapping-fields" class="form-row"></div>
+          <div id="mapping-preview"></div>
+          <button class="button primary" type="submit">Approve mappings and build</button>
+        </form>
+        <p id="csv-status" role="status"></p>
+        <form id="ownership-question" hidden><p>Ask “Who owns” followed by the full item name, or use its ID as shown below.</p><label>Ownership question<input id="own-question" required autocomplete="off"></label><button class="button" type="submit">Find owner</button></form>
+        <div id="ownership-answer" aria-live="polite"></div>
+      </div>
+    </section>
+    <h2 id="recorded">Recorded examples</h2>
     <section class="artifact-banner" aria-label="Evidence status">
       <div><span>MODE</span><strong>RECORDED RESULTS</strong></div>
       <div><span>DATA</span><strong>2 SAMPLE GRAPHS</strong></div>
@@ -94,6 +136,7 @@
       <span>NO TELEMETRY / NO UPLOADS</span>
     </footer>
   </main>
+  <script type="module" src="workspace.mjs"></script>
   <script src="app.js"></script>
 </body>
 </html>

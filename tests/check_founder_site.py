@@ -55,16 +55,16 @@ class FounderSite(unittest.TestCase):
             for image in doc.matching('img'):
                 self.assertIn('alt', image, name)
 
-    def test_homepage_static_content_without_labs(self):
+    def test_homepage_static_content_and_labs(self):
         text = (ROOT / 'index.html').read_text()
         doc = Document(text)
-        demos = [a['href'] for a in doc.matching('a') if a.get('href', '').startswith('demos/')]
-        self.assertEqual(demos, [])
+        links = {a.get('href') for a in doc.matching('a')}
+        self.assertTrue({'work/', 'build/', 'labs/', 'writing/'}.issubset(links))
         self.assertIn('10-account-manager study', text)
         self.assertIn('Principal / Staff IC ownership', text)
         self.assertIn('three months', (ROOT / 'project-amplify.html').read_text())
         self.assertNotIn('platform-system.js', text)
-        self.assertNotIn('GraphRAG', text)
+        self.assertIn('GraphRAG Ontology Workbench', (ROOT / 'labs/index.html').read_text())
         self.assertNotIn('PyRIT', text)
 
     def test_mocks_and_sitemap(self):

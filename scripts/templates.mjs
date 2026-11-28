@@ -1,7 +1,7 @@
-// HTML templates for the pages generated from content/*.json. Plain template literals; every
-// content string goes through esc(). Media renders only when its file exists (ctx.exists).
-// Design: "Swiss Motion" (12-column grid, Archivo, one red). Motion lives in site.js and is optional:
-// every page is complete without JavaScript and under prefers-reduced-motion.
+import { renderTwin } from "./editorial.mjs";
+// HTML templates for all portfolio pages generated from content/*.json.
+// Unified design system: "Swiss Motion" (12-column grid, Archivo + IBM Plex Mono, Signal palette).
+// Every page is complete without JavaScript and under prefers-reduced-motion.
 
 import { technicalFigure } from "./technical-figures.mjs";
 
@@ -47,12 +47,12 @@ export function link({ label, href, external }, cls = "") {
 }
 
 // Secondary action: underlined label + static arrow, 44px tall.
-const more = ({ label, href, external }) =>
+export const more = ({ label, href, external }) =>
   `<a class="more" href="${esc(safeHref(href))}"${external ? ' target="_blank" rel="noopener"' : ""}><span>${esc(label)}</span> <span aria-hidden="true">${external ? "↗" : "→"}</span></a>`;
 
 // The one filled control on a page: 48px pill, verb + object.
-const resumeCta = () =>
-  `<a class="cta" href="${PDF}" download data-done="Résumé downloading"><span data-label aria-live="polite">Download résumé</span></a>`;
+const resumeCta = (root = "") =>
+  `<a class="cta" href="${esc(root + PDF)}" download data-done="Résumé downloading"><span data-label aria-live="polite">Download résumé</span></a>`;
 
 function media(item, ctx) {
   if (!item || !ctx.exists(item.src)) return "";
@@ -69,7 +69,7 @@ const secHead = (no, id, title, note = "") =>
   `<div class="sec-head"><p class="sec-no">${no}</p><h2 id="${id}">${esc(title)}</h2>${note ? `<p class="rail-note">${esc(note)}</p>` : ""}</div>`;
 
 // A numbered section: left rail with number + title, content in columns 4-12.
-const section = (no, id, title, body, { cls = "", sticky = false, note = "", attrs = "" } = {}) =>
+export const section = (no, id, title, body, { cls = "", sticky = false, note = "", attrs = "" } = {}) =>
   `<section class="sec${cls ? ` ${cls}` : ""}"${attrs} aria-labelledby="${id}">
   <div class="wrap sec-grid">
     <div class="rail">${sticky ? `<div class="sticky">${secHead(no, id, title, note)}</div>` : secHead(no, id, title, note)}</div>
@@ -77,37 +77,46 @@ const section = (no, id, title, body, { cls = "", sticky = false, note = "", att
   </div>
 </section>`;
 
-function contactSection(no, { cta = true } = {}) {
+export function contactSection(no, { cta = true, root = "" } = {}) {
   return section(no, "contact-title", "Contact", `
       <p class="contact-h" data-r="flip">${esc(CONTACT.heading)}</p>
       <p class="contact-p" data-r="rise">${esc(CONTACT.body)}</p>
-      ${cta ? `<p class="cta-row" data-r="rise">${resumeCta()}</p>` : ""}
+      ${cta ? `<p class="cta-row" data-r="rise">${resumeCta(root)}</p>` : ""}
       <p class="more-wrap">${more({ label: EMAIL, href: `mailto:${EMAIL}` })}</p>`, { cls: "contact", attrs: ' id="contact"' });
 }
 
 // Hero stage shared by every page. `title` is the H1 inner HTML; its first word group carries data-split.
-function stage({ crumb = "", title, after = "", home = false }) {
+export function stage({ crumb = "", title, after = "", home = false, inner = "" }) {
   return `<section class="stage${home ? " stage-home" : " stage-sub"}" data-p="hero" data-tilt="${home ? 7 : 5}" data-tilt-target=".slab" aria-labelledby="hero-title">
   <div class="wrap stage-inner${home ? " stage-home-inner" : ""}">
-    ${crumb}
+    ${inner || `${crumb}
     <div class="slab-wrap"><div class="slab"><h1 id="hero-title">${title}</h1></div></div>
-    ${after}
+    ${after}`}
   </div>
 </section>`;
 }
 
-// "Amplify — AI seller-insights tool": the name is the 3D slab, the rest sits under it at a smaller size.
 function titleParts(heading, name) {
   const tail = heading.startsWith(`${name} — `) ? heading.slice(name.length + 3) : "";
   return `<span class="h1-name" data-split>${esc(name)}</span>${tail ? ` <span class="h1-tail">— ${esc(tail)}</span>` : ""}`;
 }
 
-const metaList = (meta) => `<dl class="meta fade" style="--d:800ms">${join(meta, (m) => `<div><dt>${esc(m.label)}</dt><dd>${m.html || esc(m.value)}</dd></div>`)}</dl>`;
+const metaList = (meta) => `<dl class="meta fade" style="--d:320ms">${join(meta, (m) => `<div><dt>${esc(m.label)}</dt><dd>${m.html || esc(m.value)}</dd></div>`)}</dl>`;
 
-function layout(page, ctx, main, { current = "", jsonld = "" } = {}) {
+// Unified Swiss Motion page layout across Home, Work, Build, Labs, Writing, About, Case Studies, and Résumé.
+export function layout(page, ctx, main, { current = "", jsonld = "", root = "", head = "", includeTwin = !page.noindex } = {}) {
   const url = `${SITE}${page.path === "/" ? "/" : page.path}`;
   const og = `${SITE}/${page.ogImage || "og-default.png"}`;
-  const nav = [["index.html#work", "Work", "work"], ["index.html#builder", "Builder", "builder"], ["about.html", "About", "about"], ["resume.html", "Résumé", "resume"], ["#contact", "Contact", "contact"]];
+  const hasContactAnchor = /id="contact"/.test(main);
+  const nav = [
+    ["work/", "Work", "work"],
+    ["build/", "Build", "builder"],
+    ["labs/", "Labs", "labs"],
+    ["writing/", "Writing", "writing"],
+    ["about.html", "About", "about"],
+    ["resume.html", "Résumé", "resume"],
+    [hasContactAnchor ? "#contact" : `${root}index.html#contact`, "Contact", "contact"],
+  ];
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -117,37 +126,37 @@ function layout(page, ctx, main, { current = "", jsonld = "" } = {}) {
 <meta name="description" content="${esc(page.description)}">
 ${page.noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ""}<link rel="canonical" href="${esc(url)}">
 <meta name="theme-color" content="#0a0a0a">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${page.ogType || "website"}">
 <meta property="og:site_name" content="Nitish Prasad">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:title" content="${esc(page.title)}">
 <meta property="og:description" content="${esc(page.description)}">
 <meta property="og:image" content="${esc(og)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" href="${root}favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="site.css?v=${ctx.cssVersion}">
-${join(page.styles, (src) => `<link rel="stylesheet" href="${esc(safeHref(src))}">\n`)}${jsonld}</head>
+<link rel="stylesheet" href="${root}site.css?v=${ctx.cssVersion}">
+${join(page.styles, (src) => `<link rel="stylesheet" href="${esc(safeHref(src))}">\n`)}${head}${jsonld}</head>
 <body class="founder-site site">
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="index.html">Nitish Prasad</a>
+    <a class="brand" href="${root}index.html">Nitish Prasad</a>
     <nav aria-label="Primary"><ul class="nav">${join(nav, ([href, label, key]) =>
-      `<li><a href="${href}"${current === key ? ' aria-current="page"' : ""}>${label}</a></li>`)}</ul></nav>
+      `<li><a href="${href.startsWith("#") ? href : root + href}"${current === key ? ' aria-current="page"' : ""}>${label}</a></li>`)}</ul></nav>
   </div>
   <div class="progress" aria-hidden="true"></div>
 </header>
 ${main}
-<footer class="foot">
+<footer class="foot"${hasContactAnchor ? "" : ' id="contact"'}>
   <div class="wrap foot-in">
     <p>© 2026 Nitish Prasad, Bellevue, WA</p>
-    <ul><li><a href="mailto:${EMAIL}">Email</a></li><li><a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="${GITHUB}" target="_blank" rel="noopener">GitHub</a></li><li><a href="archive.html">Labs</a></li><li><a href="portfolio-privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul>
+    <ul><li><a href="mailto:${EMAIL}">Email</a></li><li><a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="${GITHUB}" target="_blank" rel="noopener">GitHub</a></li><li><a href="${root}labs/index.html">Labs</a></li><li><a href="${root}portfolio-privacy.html">Privacy</a></li><li><a href="${root}terms.html">Terms</a></li></ul>
   </div>
 </footer>
-<script src="site.js?v=${ctx.jsVersion}"></script>
+${includeTwin ? `${renderTwin(root)}<script type="module" src="${root}editorial.js?v=${ctx.editorialJsVersion}"></script>` : ""}<script src="${root}site.js?v=${ctx.jsVersion}"></script>
 </body>
 </html>
 `;
@@ -192,23 +201,23 @@ export function home(c, ctx) {
   const hero = stage({
     home: true,
     title: `<span data-split>${esc(h.headline)}</span>`,
-    crumb: `<ul class="poster grid">${join(h.poster, (p, i) => `<li class="fade" style="--d:${300 + i * 100}ms"><span>${esc(p.label)}</span>${esc(p.value)}</li>`)}</ul>`,
+    crumb: `<ul class="poster grid">${join(h.poster, (p, i) => `<li class="fade" style="--d:${120 + i * 60}ms"><span>${esc(p.label)}</span>${esc(p.value)}</li>`)}</ul>`,
     after: `<div class="hero-row grid">
-      <div class="proof fade" style="--d:800ms"><p class="proof-v" data-odo>${esc(h.proof.value)}</p><p class="proof-l">${esc(h.proof.label)}</p></div>
-      <div class="hero-sub fade" style="--d:1000ms"><p>${esc(h.sub)}</p><p class="cta-row"><a class="cta" href="#work"><span data-label>See the work</span></a></p></div>
+      <div class="proof fade" style="--d:260ms"><p class="proof-v" data-odo>${esc(h.proof.value)}</p><p class="proof-l">${esc(h.proof.label)}</p></div>
+      <div class="hero-sub fade" style="--d:340ms"><p>${esc(h.sub)}</p><p class="cta-row"><a class="cta" href="#work"><span data-label>See the work</span></a></p></div>
     </div>`,
   });
 
   const main = `<main id="main">
 ${hero}
 ${section(1, "stats-title", h.stats.heading, `<ul>${stats}</ul>`)}
-${section(2, "work-title", "Case studies", `<div class="sheets">${sheets}</div>`, { cls: "sec-alt", sticky: true, attrs: ' id="work"' })}
+${section(2, "work-title", "Case studies", `<div class="sheets home-sheets">${sheets}</div>`, { cls: "sec-alt", sticky: true, attrs: ' id="work"' })}
 ${section(3, "builder-title", "Builder", builder, { sticky: true, note: h.builder.intro, attrs: ' id="builder"' })}
 ${section(4, "experience-title", "Experience", `<ol class="tl" data-p="tl">${xp}</ol>
       <p class="more-wrap">${more({ label: "Read the full résumé", href: "resume.html" })}</p>`, { cls: "sec-dark", attrs: ' id="experience"' })}
 ${contactSection(5)}
 </main>`;
-  return layout(h, ctx, main, { jsonld: personJsonLd(r) });
+  return layout(h, ctx, main, { jsonld: personJsonLd(r), includeTwin: true });
 }
 
 /* ---------------- case studies ---------------- */
@@ -237,7 +246,8 @@ function buildNotes(notes) {
 
 export function caseStudy(s, ctx) {
   const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-  const order = ctx.caseOrder || [];
+  const builderApp = s.slug.startsWith("project-sprout");
+  const order = (ctx.caseOrder || []).filter(item => item.slug.startsWith("project-sprout") === builderApp);
   const idx = order.findIndex((o) => o.slug === s.slug);
   const next = order.length ? order[(idx + 1) % order.length] : null;
 
@@ -268,7 +278,7 @@ export function caseStudy(s, ctx) {
       <ol class="toc" data-toc>${toc}</ol>
     </div></div>
     <div class="sec-body">${join(chapters, (c, j) => chapter(c, slugify(c.heading), `${storyNo}.${j + 1}`, j === 0))}${buildNotes(s.buildNotes)}
-      <ul class="case-foot">${join([{ label: s.technical ? "Back to Builder" : "Back to work", href: s.technical ? "index.html#builder" : "index.html#work" }, ...(s.footerLinks || [])], (l) => `<li>${more(l)}</li>`)}</ul>
+      <ul class="case-foot">${join([{ label: builderApp ? "Back to Build" : "Back to work", href: builderApp ? "build/" : "work/" }, ...(s.footerLinks || [])], (l) => `<li>${more(l)}</li>`)}</ul>
     </div>
   </div>
 </section>`;
@@ -282,11 +292,11 @@ export function caseStudy(s, ctx) {
     : "";
 
   const hero = stage({
-    crumb: `<nav class="crumb fade" style="--d:100ms" aria-label="Breadcrumb"><a href="index.html#${s.technical ? "builder" : "work"}">${s.technical ? "Builder" : "Work"}</a>${idx >= 0 ? `<span>Case study ${idx + 1} of ${order.length}</span>` : ""}<span>${esc(s.context)}</span></nav>`,
+    crumb: `<nav class="crumb fade" style="--d:80ms" aria-label="Breadcrumb"><a href="${builderApp ? "build/" : "work/"}">${builderApp ? "Build" : "Work"}</a>${idx >= 0 ? `<span>Case study ${idx + 1} of ${order.length}</span>` : ""}<span>${esc(s.context)}</span></nav>`,
     title: titleParts(s.heading, s.name),
-    after: `<p class="case-lede lede fade" style="--d:600ms">${esc(s.headline)}</p>
+    after: `<p class="case-lede lede fade" style="--d:220ms">${esc(s.headline)}</p>
     ${metaList(s.meta)}
-    ${s.links.length ? `<ul class="crumb stage-links fade" style="--d:900ms">${join(s.links, (l) => `<li>${more(l)}</li>`)}</ul>` : ""}`,
+    ${s.links.length ? `<ul class="crumb stage-links fade" style="--d:360ms">${join(s.links, (l) => `<li>${more(l)}</li>`)}</ul>` : ""}`,
   });
 
   const main = `<main id="main" class="case${s.technical ? " technical-case" : ""}">
@@ -297,14 +307,13 @@ ${story}
 ${nextPanel}
 ${contactSection(no)}
 </main>`;
-  return layout(s, ctx, main, { current: s.technical ? "builder" : "work" });
+  return layout(s, ctx, main, { current: builderApp ? "builder" : "work" });
 }
 
 /* ---------------- résumé ---------------- */
 
 export function resume(r, ctx) {
-  // One timeline row per role; Amazon roles and independent work share the markup.
-  const xpRow = (role, i, links = []) => `<li class="tl-row xp-row" data-r="flip" style="--i:${i % 2}">
+  const xpRow = (role, i, links = []) => `<li class="tl-row xp-row"${role.org === "Amazon Pay" ? ' id="amazon-pay"' : ""} data-r="flip" style="--i:${i % 2}">
         <div><p class="tl-dt">${esc(role.dates)}</p><p class="tl-org">${esc(role.org)}</p>${role.location ? `<p class="tl-org">${esc(role.location)}</p>` : ""}</div>
         <article>
           <h3 class="xp-t">${esc(role.title)}</h3>
@@ -324,16 +333,16 @@ export function resume(r, ctx) {
   const additional = r.additional ? `<article class="bld" data-r="flip"><div><h3>Additional experience</h3></div><div class="bld-r"><p>${esc(r.additional)}</p></div></article>` : "";
 
   const hero = stage({
-    crumb: `<p class="crumb fade" style="--d:100ms"><span>Résumé</span><span>${esc(r.location)}</span></p>`,
+    crumb: `<p class="crumb fade" style="--d:80ms"><span>Résumé</span><span>${esc(r.location)}</span></p>`,
     title: `<span class="h1-name" data-split>${esc(r.name)}</span>`,
-    after: `<p class="resume-summary lede fade" style="--d:600ms">${esc(r.summary)}</p>
+    after: `<p class="resume-summary lede fade" style="--d:220ms">${esc(r.summary)}</p>
     ${metaList([
       { label: "Role", value: r.role },
       { label: "Location", value: r.location },
       { label: "Contact", html: `<a href="mailto:${esc(r.email)}">${esc(r.email)}</a><br><a href="${esc(r.linkedin)}">LinkedIn</a> · <a href="${esc(r.github)}">GitHub</a>` },
       { label: "Builds with", value: r.buildsWith },
     ])}
-    <p class="cta-row fade no-print" style="--d:1000ms">${resumeCta()}</p>`,
+    <p class="cta-row fade no-print" style="--d:360ms">${resumeCta()}</p>`,
   });
 
   const form = `<form class="contact-form" data-contact-form hidden>
@@ -362,16 +371,34 @@ ${section(5, "contact-title", "Get in touch", `<p class="contact-p">Email <a hre
 /* ---------------- about + stub ---------------- */
 
 export function about(p, resume, ctx) {
-  const sections = p.sections.filter((s) => s.body.length);
-  const photo = ctx.exists(p.photo.src) ? `<figure class="about-photo" data-r="rise"><img src="${esc(p.photo.src)}" alt="${esc(p.photo.alt)}" width="400" height="500"></figure>` : "";
+  const slugify = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
   const hero = stage({
-    title: `<span class="h1-name" data-split>${esc(p.headline)}</span>`,
-    after: `<p class="case-lede lede fade" style="--d:600ms">${esc(p.intro)}</p>`,
+    inner: `<div class="about-stage-grid">
+      <div>
+        <p class="crumb fade" style="--d:80ms"><span>About</span><span>Bellevue, WA</span></p>
+        <div class="slab-wrap"><div class="slab"><h1 id="hero-title"><span class="h1-name" data-split>${esc(p.headline)}</span></h1></div></div>
+        <p class="lede fade" style="--d:220ms">${esc(p.intro)}</p>
+      </div>
+      <figure class="about-portrait fade" style="--d:300ms"><img width="550" height="550" src="assets/editorial/portrait.webp" alt="Nitish Prasad in a dark blazer"></figure>
+    </div>`,
   });
+  const toc = join(p.sections, (s, i) => `<li><a href="#${slugify(s.heading)}"><span>${i + 1}</span>${esc(s.heading)}</a></li>`);
+  const chapters = join(p.sections, (s, i) => `<section class="chapter" id="${slugify(s.heading)}" aria-labelledby="${slugify(s.heading)}-h">
+        <div class="sec-head"><p class="sec-no">1.${i + 1}</p><h2 id="${slugify(s.heading)}-h">${esc(s.heading)}</h2></div>
+        <div class="prose">${paras(s.body)}</div>
+        ${s.link ? `<p class="more-wrap">${more(s.link)}</p>` : ""}
+      </section>`);
   const main = `<main id="main" class="about">
 ${hero}
-${section(1, "about-title", "About", `${photo}${join(sections, (s) => `<div class="chapter" data-r="rise"><h3 class="xp-t">${esc(s.heading)}</h3><div class="prose">${paras(s.body)}</div></div>`)}
-      <p class="more-wrap">${more({ label: "Read the résumé", href: "resume.html" })}</p>`)}
+<section class="sec" aria-labelledby="profile-story-title">
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="sticky">
+      ${secHead(1, "profile-story-title", "Profile", "14.5 years total · 8 years in PM")}
+      <ol class="toc" data-toc>${toc}</ol>
+    </div></div>
+    <div class="sec-body">${chapters}</div>
+  </div>
+</section>
 ${contactSection(2)}
 </main>`;
   return layout(p, ctx, main, { current: "about", jsonld: personJsonLd(resume) });

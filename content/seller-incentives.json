@@ -1,59 +1,111 @@
 {
   "slug": "project-seller-incentives",
-  "title": "Seller Incentives: Amazon seller fee programs | Nitish Prasad",
-  "description": "Nitish Prasad allocates $250M in Amazon seller incentives across seven programs and five experiments. A high-ASP incentive drove $40M in incremental sales, and a controlled test measured 171% higher product-level sales.",
+  "title": "Seller Incentives: $1.4B portfolio governance & causal measurement | Nitish Prasad",
+  "description": "Nitish Prasad aligned two VP organizations to move Amazon's $1.4B seller-incentive portfolio to the U.S. seller business, allocates $250M across three programs he designed and five experiments, and drove $40M in incremental Q2 2026 sales.",
   "path": "/project-seller-incentives",
   "name": "Seller Incentives",
   "heading": "Seller Incentives — Amazon seller fee programs",
-  "context": "Amazon · Seller fees and incentives",
-  "headline": "Seller Incentives is a set of Amazon seller fee programs that helps sellers add products and test regional launches. I allocate $250M of the portfolio to targeted incentives and redesigned how their results are measured.",
+  "context": "Amazon · Marketplace fees & incentives",
+  "headline": "Seller Incentives is a portfolio of Amazon fee and credit mechanisms that lowers the risk for third-party sellers adding selection or testing regional FBA launches. I aligned two VP organizations to move the $1.4B portfolio to the U.S. seller business, allocate $250M to targeted programs, and redesigned causal measurement.",
   "tile": {
-    "line": "$250M in targeted seller incentives, $40M in incremental sales from one launch, and a controlled measurement redesign."
+    "line": "$1.4B portfolio aligned across two VP orgs, $250M allocated in targeted incentives, $40M incremental Q2 2026 sales, and economist-backed causal controls."
   },
   "meta": [
-    { "label": "Role", "value": "Senior Product Manager; strategy, allocation, and measurement" },
-    { "label": "Timeframe", "value": "June 2025–present" },
-    { "label": "Scope", "value": "$250M across seven launched programs and five experiments" }
+    { "label": "Role", "value": "Senior Product Manager · Portfolio governance, capital allocation, and measurement" },
+    { "label": "Timeframe", "value": "May 2025–present" },
+    { "label": "Portfolio", "value": "$1.4B governed · $250M allocated across three programs I designed and five experiments" },
+    { "label": "Reviews", "value": "Zero allocated program budgets cut in monthly/quarterly Director & VP reviews" }
   ],
   "links": [
-    { "label": "See role and dates", "href": "resume.html#experience-title" }
+    { "label": "See role and dates on résumé", "href": "resume.html#experience-title" },
+    { "label": "Related: Amplify AI workflow", "href": "project-amplify.html" }
   ],
   "sections": [
     {
       "heading": "The seller decision",
-      "body": ["Third-party sellers decide which products to add and whether to expand beyond a regional launch. The fee and incentive programs address different barriers in those decisions."]
+      "body": [
+        "Third-party sellers constantly weigh unit-economics risk when bringing new selection to Amazon, testing Fulfillment by Amazon (FBA) in a new region, or listing higher-priced items over $50. Fee credits and targeted incentives lower those barriers—but only when program rules match real seller bottlenecks and reach sellers at the moment they decide."
+      ]
     },
     {
-      "heading": "Ownership",
-      "body": ["Seller incentives sat across two VP-level organizations. I aligned both to move ownership of the $1.4B seller-incentive portfolio to the U.S. seller business. I now allocate $250M of it to targeted incentives across seven launched programs and five experiments."]
-    },
-    {
-      "heading": "Three of the programs",
-      "list": [
-        "Value-Based Incentives rewards sellers for launching in-demand products.",
-        "FBA Jumpstart lets sellers test new products in one region before a national launch.",
-        "High-ASP Incentives removes structural barriers for sellers bringing products priced over $50 into FBA."
+      "heading": "Aligning two VP orgs on a $1.4B portfolio",
+      "body": [
+        "When I joined in May 2025, structural ownership was split: the Worldwide Fees organization held the $1.4B seller-incentive budget and designed programs because they owned the underlying fee-system tooling, while our U.S. third-party seller business owned marketplace revenue and GMS targets. Category, catalog, seller-facing, and fee teams worked in isolated silos with no shared RACI, and my initial remit was simply to stay informed.",
+        "Rather than escalating abstractly, I started by taking operational ownership of go-to-market execution for targeted programs and convened category, catalog selection, seller-facing, and fee teams to write a formal RACI and escalation mechanism. Within one month (July 2025), our team held formal go-to-market governance. Within six months, I aligned both VP-level organizations to transfer the entire $1.4B seller-incentive portfolio—along with program design, RACI, and budget approval mechanisms—to the U.S. seller business.",
+        "Within that $1.4B portfolio (which also includes open public programs whose 2026 benefit design I refreshed with finance and economists), I directly own and allocate $250M across three targeted programs I designed and five experiments. No program budget I allocated has been cut in monthly or quarterly Director and VP reviews."
       ],
-      "body": ["I launched FBA Jumpstart and the High-ASP Incentive Program. High-ASP was the first high-average-selling-price incentive the seller business owned end to end. It reached an 80% pitch rate and drove $40M in incremental sales in Q2 2026."]
+      "diagram": {
+        "kind": "budget",
+        "caption": "Six-month organizational governance transition: from siloed tooling-led design to business-owned RACI, causal controls, and Amplify-powered delivery.",
+        "steps": [
+          {
+            "title": "Month 1 · Unify GTM & RACI",
+            "body": "Convened Worldwide Fees, category, catalog, and seller-facing teams; locked July 2025 RACI and escalation path."
+          },
+          {
+            "title": "Month 6 · $1.4B VP transfer",
+            "body": "Moved full portfolio ownership, approval gates, and $250M targeted capital allocation to the U.S. seller business."
+          },
+          {
+            "title": "Economist controls + Amplify",
+            "body": "Paired statistically valid holdouts (p < 0.05) and fee-leak monitoring with end-to-end AM delivery via Amplify."
+          }
+        ],
+        "outcomes": [
+          {
+            "title": "High-ASP",
+            "body": "First program run end to end by the seller business: 80% pilot account adoption, $40M incremental Q2 2026 sales, and global template for EU, Canada, and China."
+          },
+          {
+            "title": "VBI causal lift",
+            "body": "Value-Based Incentive Program delivered 171% higher product-level sales and 41% higher merchandise sales vs. control over six months."
+          },
+          {
+            "title": "Risk guardrails",
+            "body": "Fee-share monitoring caught a misconfigured pilot refunding 100% of fees (~$4M across 50 sellers) and shut the leak within two days."
+          }
+        ]
+      }
+    },
+    {
+      "heading": "Three programs I designed",
+      "list": [
+        "High-ASP Incentive Program removes structural FBA barriers for items priced above $50. As the first program owned end to end by the U.S. seller business and delivered through Amplify, it reached 80% account adoption on the pilot team (up from 18%), generated $40M in incremental sales in Q2 2026, and became the template for launches in Canada, Europe, and China.",
+        "Value-Based Incentives (VBI) rewards sellers for launching in-demand catalog selection—pairing pre-sale advertising and coupon credits with post-sale fee credits.",
+        "FBA Jumpstart lets sellers test new selection with 100 units in a single U.S. region before committing nationally. I compressed launch from a 6–8 week standard to two weeks, ran three targeting pivots in one quarter (proving behavioral fee signals outperformed seller size with Data Science), and automated campaign setup from two weeks down to two days."
+      ],
+      "body": []
     },
     {
       "heading": "What the experiment measured",
       "body": [
-        "I redesigned how we measure incentives with a senior economist, using statistically valid control groups. Over six months, the Value-Based Incentive Program delivered 171% higher product-level sales and 41% higher merchandise sales versus control.",
+        "Historically, incentive programs were judged on gross merchandise sales without scientist-designed holdouts, baking selection bias into reported wins. I named that gap publicly, partnered with a senior economist to redesign statistically valid control groups, and traded cohort scope rather than statistical rigor to ship within one quarter.",
+        "Over a six-month run, the Value-Based Incentive Program delivered 171% higher product-level sales and 41% higher merchandise sales versus control (both p < 0.05)—establishing the portfolio’s causal measurement standard. Separately, my seller fee-share tracking caught a misconfigured pilot refunding 100% of fees (~$4M across 50 sellers), which we fixed within two days.",
         "The $40M, 171%, and 41% figures each come from a single program. I don't count the merchandise sales the wider portfolio supports as incremental sales."
       ]
     },
     {
+      "heading": "What went wrong and where I pushed back",
+      "body": [
+        "On FBA Jumpstart, senior stakeholders wanted to scale one uniform model to 10,000+ sellers. Enrollment reached 321 sellers, but only 7% of their enrolled products qualified—a leading PMF signal I caught three to four weeks late because I initially tracked seller enrollment rather than product qualification. I pulled segment variance data, proposed a two-tier model (high-touch vs. automated) with a holdout test, and when leadership chose to pause new enrollments, committed cleanly the same day—preserving the automated tier that later informed international expansion.",
+        "In a separate seasonal-inventory review, category partners asked for short-term fee incentives to clear unsold seasonal stock. Analyzing seller removal data revealed a structural root cause instead: 62% of removal orders for unsold seasonal stock were canceled or unserviced. I pushed back against masking an operational defect with temporary discounts and advocated structural storage-fee reform with Worldwide Fees; Amazon publicly announced the U.S. seasonal storage fee update in November 2026 (effective February 1, 2027)."
+      ],
+      "pull": "Incentives amplify sound unit economics; they shouldn’t subsidize a broken operational workflow."
+    },
+    {
       "heading": "Related seller workflow",
-      "body": ["In the same role, I built Amplify, a separate AI seller-insights product for account managers. Its customer workflow and measured preparation-time result are documented in the Amplify case study."]
+      "body": [
+        "Great incentive economics still fail if account managers cannot identify eligible sellers before a call. In the same role, I built Amplify—our AI seller-insights workflow for ~1,600 account managers—which lifted one 25-person team’s incentive pitch coverage from 14% to 72% within a week."
+      ]
     }
   ],
   "proof": {
     "metrics": [
-      { "value": "$40M", "label": "Incremental sales, Q2 2026", "basis": "High-ASP Incentive Program, the first owned end to end by the seller business" },
-      { "value": "171% higher", "label": "Product-level sales", "basis": "Value-Based Incentive Program versus control, six months" },
-      { "value": "41% higher", "label": "Merchandise sales", "basis": "Same Value-Based Incentive measurement" },
-      { "value": "$250M", "label": "Allocated to targeted incentives", "basis": "Seven launched programs and five experiments" }
+      { "value": "$1.4B", "label": "Portfolio moved across 2 VP orgs", "basis": "Built July 2025 RACI and transferred full governance from Worldwide Fees to the U.S. seller business within six months" },
+      { "value": "$40M", "label": "Incremental sales, Q2 2026", "basis": "High-ASP Incentive Program (80% pilot account adoption), first owned end to end by the seller business" },
+      { "value": "171% higher", "label": "Product-level sales vs. control", "basis": "Value-Based Incentive Program over six months (p < 0.05), redesigned with a senior economist" },
+      { "value": "41% higher", "label": "Merchandise sales vs. control", "basis": "Same six-month controlled Value-Based Incentive measurement" },
+      { "value": "$250M", "label": "Allocated to targeted incentives", "basis": "Three programs I designed and five experiments; zero allocated budgets cut in Director/VP reviews" }
     ],
     "media": []
   },

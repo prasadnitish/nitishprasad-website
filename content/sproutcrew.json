@@ -26,7 +26,7 @@
     },
     {
       "label": "Status",
-      "value": "Free macOS public beta · 2.1.0 · Apple Silicon"
+      "value": "Free macOS public beta · 2.3.0 · Apple Silicon"
     }
   ],
   "links": [
@@ -47,7 +47,16 @@
   ],
   "proof": {
     "metrics": [],
-    "media": []
+    "media": [
+      {
+        "type": "video",
+        "src": "assets/video/sproutcrew-2.2-trailer.mp4",
+        "poster": "assets/video/sproutcrew-2.2-trailer.jpg",
+        "aspect": "16/9",
+        "alt": "SproutCrew 2.2 trailer: the Board, an approved plan, the run and the review record",
+        "caption": "The 2.2 trailer, 33 seconds. Every screen is the real app, recorded from its preview with sample projects. The voice is generated with ElevenLabs."
+      }
+    ]
   },
   "sections": [
     {
@@ -129,7 +138,7 @@
     {
       "heading": "A workflow with explicit gates",
       "body": [
-        "Agents are roles in a plan, not separate cloud services. Each role has a route, model, effort setting, and step guide. The writing workflow is outline → draft → edit → check → final revision. A single connected provider can perform both writing and checking, but that is a second pass rather than independent verification.",
+        "Agents are roles in a plan, not separate cloud services. Each role has a route, model, effort setting, and step guide. The writing workflow is outline → draft → edit → check → final revision. A single connected provider can perform both writing and checking, but that is a second pass rather than independent verification; the app judges a second check independent only when a different company makes its model.",
         "Approval binds a canonical SHA-256 hash of the plan and execution scope: role/tool policy, source snapshots, selected capabilities, budgets, routing and request bounds. Material changes require fresh approval. The Rust core checks Allow / Ask / Deny for app-owned actions; reviewer roles remain read-only and shell stays denied. Provider output cannot grant authority. This is application-level enforcement, not an operating-system sandbox.",
         "A cross-project Decision inbox collects plans, action requests, findings, escalations, code diffs and failed steps. A native watcher updates its count and can request grouped, generic Mac alerts while the app is in the background. Clicking an alert opens the inbox; it cannot approve work. Permissions, Focus and screen-sharing settings still control actual OS delivery."
       ],
@@ -210,7 +219,7 @@
     {
       "heading": "Provider routing and cost controls",
       "body": [
-        "The public candidate constructs API engines only; subscription CLI routes are disabled. Read-only provider endpoints validate keys before Keychain storage. The Rust HTTP client uses fixed provider hosts. The interface explains that API billing is separate from a consumer chat login.",
+        "Since 2.3.0, a step can run on the person's own Claude or ChatGPT plan: the app starts their installed, signed-in Claude Code or Codex for a step they approved, from an empty environment, and never reads, stores or routes that sign-in. A plan step does not start when a plan window shows 75 percent used, and a Codex step stops if its credit balance changes while it runs. People agree to terms at first launch that make checking each provider's terms their responsibility. API keys are validated by read-only provider endpoints before Keychain storage, and the Rust HTTP client uses fixed provider hosts.",
         "Every request reserves an estimated worst case before dispatch. A shared spend book coordinates concurrent work across routes and projects. UTF-8 byte estimates conservatively bound input usage. New key connections count tokens unless explicit pricing is configured. Provider-reported dollars are retained as a separate reading, without settling token reservations or implying a dollar cap; missing dollar reports remain unknown. A token allowance is not a dollar spending guarantee.",
         "For OpenRouter's free route and explicit free variants, requests set zero prompt, completion, and request price ceilings, disable provider fallback, and deny provider data collection. If no eligible endpoint is available, the request fails. A person must deliberately select a paid model to use that route."
       ],
@@ -280,7 +289,7 @@
     {
       "heading": "What the release checks establish",
       "body": [
-        "The 8–9 November 2026 check run recorded 1,052 passing Rust tests and 66 passing UI tests, with two live-web tests intentionally ignored. Fixture checks include action-policy enforcement, failed-attempt report history, attention grouping and duplicate suppression. An earlier simulated-HTTP integration completed the five-step writing flow, edited memory, reopened the project, and exported the final Markdown. This is not a live-model quality benchmark.",
+        "The 8–9 November 2026 check run recorded 1,052 passing Rust tests and 66 passing UI tests, with two live-web tests intentionally ignored. Fixture checks include action-policy enforcement, failed-attempt report history, attention grouping and duplicate suppression. An earlier simulated-HTTP integration completed the five-step writing flow, edited memory, reopened the project, and exported the final Markdown. This is not a live-model quality benchmark. The 2.3.0 build ran 1,203 Rust tests and 231 interface tests, and a live check completed one step on each plan route: Codex wrote a draft and Claude Code reviewed it.",
         "The macOS 2.0.5 app and DMG, a universal build at the time, were signed, notarized and stapled, and passed signature and Gatekeeper checks. The exact quarantined installer copy was observed under App Translocation with its 8 November 11:48 PM build identity. Native preflight and retained connections/results passed. It generated Word, PDF and PowerPoint client files, a Markdown/PDF run report, a decision log and a 24-file package; all package hashes and sizes matched, with no missing or incomplete parts. This local QA used existing results and made no new model requests. The installer is 64,821,744 bytes, down from the preceding 131,192,807-byte candidate, and contains no Pandoc. Exact MPL dependency sources and signed-app notices are prepared locally. These checks do not establish fresh-user behavior.",
         "The saved OpenRouter key worked. Dashboard upstream logs identified Google AI Studio 429s on both free-router attempts. A separately approved check then completed all five synthetic writing stages on GPT-4.1 Mini through OpenRouter/OpenAI, with $0.009346 reported. Successful generation records matched the app. The earlier failures remain visible, and the original configuration was restored without resetting history or retaining approval. Five same-model steps are a mechanics check, not independent review or a writing-quality benchmark: the final text was about 441 words against a 500-word brief, and used generic phrasing. On 9 November the owner reported delivery in Notification Center and confirmed that clicking the notification opened the Decision inbox. A desktop banner was not observed. A separate Apple Silicon/Chrome test, relayed by the owner, confirmed normal first opening, an empty project list with no saved API connections, passing non-API preflight checks and persistence after completing Create project. The unfinished setup form does not autosave. Finder displayed Replace on the first copy despite the fresh app-data state; the exact cause remains unknown, and read-only DMG inspection found the normal Applications shortcut. The 2.0.5 free public beta followed, with exact installer, notices and dependency-source downloads. Since 17 November 2026 the public download is 2.1.0, built for Apple Silicon only; Intel Macs are not supported. Live-model quality remains unverified."
       ],

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Eval Kit · Nitish Prasad</title>
+<meta name="description" content="Run evaluation rules against recorded product outputs.">
+<link rel="canonical" href="https://www.nitishprasad.com/labs/eval-kit/">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nitish Prasad">
+<meta property="og:url" content="https://www.nitishprasad.com/labs/eval-kit/">
+<meta property="og:title" content="AI Eval Kit · Nitish Prasad">
+<meta property="og:description" content="Run evaluation rules against recorded product outputs.">
+<meta property="og:image" content="https://www.nitishprasad.com/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../../site.css?v=bafecd1162">
+</head>
+<body class="founder-site site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../index.html">Nitish Prasad</a>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../../work/">Work</a></li><li><a href="../../build/">Build</a></li><li><a href="../../labs/" aria-current="page">Labs</a></li><li><a href="../../writing/">Writing</a></li><li><a href="../../about.html">About</a></li><li><a href="../../resume.html">Résumé</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main id="main" class="kit">
+<section class="stage stage-sub" data-p="hero" data-tilt="5" data-tilt-target=".slab" aria-labelledby="hero-title">
+  <div class="wrap stage-inner">
+    <nav class="crumb fade" style="--d:80ms" aria-label="Breadcrumb"><a href="../">Labs</a><span>Product evaluation</span></nav>
+    <div class="slab-wrap"><div class="slab"><h1 id="hero-title"><span class="h1-name" data-split>AI Eval Kit</span></h1></div></div>
+    <p class="lede fade" style="--d:220ms">Turn a recorded product failure into a repeatable check you can run in the browser or CLI. The Seattle example compares a reported 7,680 miles against an illustrative daily limit of 250.</p>
+    <ul class="crumb stage-links fade" style="--d:320ms"><li><a class="more" href="../../writing/ai-evals/ai-audit-of-my-evals/#three-bugs-that-no-check-was-looking-for"><span>Read the blind audit investigation</span> <span aria-hidden="true">→</span></a></li></ul>
+  </div>
+</section>
+<section class="sec" aria-labelledby="run-check-title">
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="sticky"><div class="sec-head"><p class="sec-no">1</p><h2 id="run-check-title">Run your own check</h2><p class="rail-note">Runs locally in this browser</p></div></div></div>
+    <div class="sec-body"><div class="lab-editor"><p><a class="more" href="example.json" download="example.json"><span>Download the Seattle example brief (.json)</span> <span aria-hidden="true">↓</span></a> &nbsp; <a class="more" href="branchshelf.json" download="branchshelf.json"><span>Download the BranchShelf example brief (.json)</span> <span aria-hidden="true">↓</span></a></p>
+<details class="lab-form" id="generate-brief"><summary>Generate a brief with ChatGPT or Claude</summary>
+<label for="brief-prompt">Prompt to copy</label><textarea id="brief-prompt" readonly rows="8">Help me create a runnable AI Eval Kit brief for my product. Ask for my product name, the task it performs, a failure I want to catch, and one redacted, recorded output as a JSON object. Ask for an accepted numeric range or an independent list of approved IDs if that would help check the failure.
+
+Use my actual values and preserve the recorded output, including mistakes. If I explicitly ask for a demo instead, use synthetic data and prefix each case ID with &quot;synthetic-&quot;.
+
+Return a downloadable UTF-8 file named brief.json. If attachments are unavailable, return one JSON code block I can paste into the kit. Follow this example structure:
+{
+  &quot;product&quot;: &quot;Example support assistant&quot;,
+  &quot;task&quot;: &quot;Suggest a refund within the approved limit&quot;,
+  &quot;rules&quot;: [
+    {&quot;id&quot;: &quot;refund-limit&quot;, &quot;risk&quot;: &quot;Refund exceeds the approved limit&quot;, &quot;type&quot;: &quot;range&quot;, &quot;field&quot;: &quot;refund&quot;, &quot;min&quot;: 0, &quot;max&quot;: 50}
+  ],
+  &quot;cases&quot;: [
+    {&quot;id&quot;: &quot;synthetic-refund-01&quot;, &quot;output&quot;: {&quot;refund&quot;: 65}}
+  ]
+}
+
+Use at least one rule and one case, with unique string IDs within each list. Each rule needs id, risk, type, and field. The field is a top-level output key. Choose the rule that fits my evidence:
+- range: Use numeric min and max that I supply, inclusive. The output field must be a number.
+- allowed: The output field is a nonempty array of string IDs. Add a rule property &quot;reference&quot; naming a key such as &quot;approvedIds&quot;. On each case, put the independent list under &quot;reference&quot;: {&quot;approvedIds&quot;: [&quot;id-1&quot;, &quot;id-2&quot;]}. Use IDs from my source of truth.
+- review: Add a specific &quot;question&quot; for a human reviewer when the decision needs judgment or I have no verified limit or independent reference list.
+
+Each rule runs on every case. Check the JSON syntax, field names, and value types. Leave human verdicts open and keep explanatory prose outside the file.</textarea>
+<div class="lab-actions"><button type="button" id="copy-brief-prompt" hidden>Copy prompt</button></div><span role="status" id="copy-status"></span>
+</details><p id="cli-fallback">Download the CLI below to draft rules and run checks locally with Node.js.</p><div id="interactive-kit" hidden>
+<p>Paste a brief with rules and recorded cases, or load a sample. BranchShelf checks a synthetic library hold for an invented branch, a late pickup, and message clarity. Your inputs stay in this browser.</p>
+<details class="lab-form" open><summary>Draft rules from one of your outputs</summary><form id="draft">
+<label>Product name<input name="product" required></label><label>What should it do?<input name="task" required></label><label>What could go wrong?<input name="risk" required></label><label>One recorded output · JSON object<textarea name="output" required rows="3"></textarea></label>
+<label>Optional numeric limits · JSON object<input name="bounds" placeholder='{"dayMiles":[0,250]}'></label>
+<label>Optional source ID lists · JSON object<input name="reference" placeholder='{"citations":["approved-id"]}'></label>
+<div class="lab-actions"><button type="submit">Draft my brief →</button></div><p role="status" id="draft-status"></p></form></details>
+<label>Open a brief from your device<input type="file" id="open-brief" accept=".json,application/json"></label>
+<label for="brief">Editable rules and recorded cases · JSON</label><textarea id="brief" rows="9" spellcheck="false" placeholder='{"product": …, "task": …, "rules": […], "cases": […]}'></textarea>
+<div class="lab-actions"><button type="button" id="run">Run checks →</button><button type="button" id="load">Load Seattle example</button><button type="button" id="load-branchshelf">Load BranchShelf example</button><button type="button" id="save-brief">Save brief</button><button type="button" id="save-report" disabled>Save report</button></div>
+<p id="feedback" tabindex="-1" role="status" aria-live="polite"></p><div id="report"></div></div>
+<p class="more-wrap"><a class="more" href="../../downloads/ai-eval-kit.zip" download><span>Download CLI and source (.zip)</span> <span aria-hidden="true">↓</span></a></p></div></div>
+  </div>
+</section>
+<section class="sec contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="sec-head"><p class="sec-no">2</p><h2 id="contact-title">Contact</h2></div></div>
+    <div class="sec-body">
+      <p class="contact-h" data-r="flip">Hiring for a product area?</p>
+      <p class="contact-p" data-r="rise">I am looking for Principal / Staff IC ownership of a product area.</p>
+      <p class="cta-row" data-r="rise"><a class="cta" href="../../downloads/Nitish_Prasad_Resume.pdf" download data-done="Résumé downloading"><span data-label aria-live="polite">Download résumé</span></a></p>
+      <p class="more-wrap"><a class="more" href="mailto:hello@nitishprasad.com"><span>hello@nitishprasad.com</span> <span aria-hidden="true">→</span></a></p></div>
+  </div>
+</section>
+</main><script type="module" src="ui.mjs"></script>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© 2026 Nitish Prasad, Bellevue, WA</p>
+    <ul><li><a href="mailto:hello@nitishprasad.com">Email</a></li><li><a href="https://www.linkedin.com/in/nitishprasad/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/prasadnitish" target="_blank" rel="noopener">GitHub</a></li><li><a href="../../labs/index.html">Labs</a></li><li><a href="../../portfolio-privacy.html">Privacy</a></li><li><a href="../../terms.html">Terms</a></li></ul>
+  </div>
+</footer>
+<aside class="twin no-print" aria-label="Portfolio digital twin">
+  <button class="launcher" type="button" aria-label="Ask Nitish’s digital twin" aria-controls="twin-panel" aria-expanded="false" hidden><span>Ask twin</span></button>
+  <dialog id="twin-panel" aria-labelledby="twin-heading"><header><h2 id="twin-heading">Nitish’s digital twin</h2><button class="dismiss" type="button" aria-label="Close chat">×</button></header>
+  <p class="twin-intro">Grounded in my verified Fact Bank. Answers quote approved public evidence only and abstain when unsupported. <a href="../../labs/digital-twin/">How Contextual RAG works</a> · <a href="../../portfolio-privacy.html">Privacy</a></p>
+  <details class="twin-prompts"><summary>Suggested hiring questions</summary><div class="twin-prompts-list"><button type="button" data-question>What makes Nitish a strong Principal or Staff PM?</button><button type="button" data-question>Tell me about Amplify’s impact and metrics.</button><button type="button" data-question>How did Nitish move the $1.4B seller-incentive portfolio?</button><button type="button" data-question>What did the SproutRoute evals find?</button></div></details>
+  <form><label for="question">Ask a question</label><div class="composer"><input id="question" name="question" maxlength="400" required autocomplete="off" placeholder="e.g. What makes Nitish a fit for Principal PM?"><button type="submit">Ask</button></div></form>
+  <div class="reply" role="status" aria-live="polite"></div><p class="sources"><a href="../../about.html">About</a> · <a href="../../resume.html">Résumé</a> · <a href="../../labs/digital-twin/">Twin Lab</a> · <a href="mailto:hello@nitishprasad.com">Email Nitish</a></p></dialog></aside><script type="module" src="../../editorial.js?v=a29355a17a"></script><script src="../../site.js?v=1d4f62686d"></script>
+</body>
+</html>

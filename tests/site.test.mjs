@@ -19,12 +19,13 @@ test("committed pages match content/*.json", () => {
 
 test("home answers who, what, and proof, and drops the old sections", () => {
   const home = read("index.html");
-  assert.ok(home.includes("I own the strategy and build 0→1 products"));
+  assert.equal(text(home.match(/<h1[^>]*>(.*?)<\/h1>/s)[1]), "I own the strategy and build 0→1 products");
   assert.ok(home.includes("$40M"));
   assert.ok(home.includes("45 → 5"));
   assert.ok(home.includes('id="seller-programs"'));
   assert.ok(home.includes('id="work"'));
-  assert.doesNotMatch(home, /href="demos\//);
+  assert.match(home, /class="stage stage-home"/);
+  assert.match(home, /id="twin-panel"/);
   assert.doesNotMatch(home, /How I operate|A good place to start|2 builds/);
 });
 
@@ -32,11 +33,11 @@ test("claims use the agreed wording everywhere", () => {
   for (const path of [...built, "archive.html", "llms.txt"]) {
     assert.doesNotMatch(read(path), /associated with|fee-incentive portfolio|annualized|targeted ASIN/i, path);
   }
-  const home = read("index.html");
-  assert.ok(home.includes("171% higher"));
-  assert.ok(home.includes("product-level sales"));
+  const sellerCase = read("project-seller-incentives.html");
+  assert.ok(sellerCase.includes("171% higher"));
+  assert.ok(sellerCase.includes("product-level sales"));
   for (const path of [...built, "llms.txt", "recruiter-assistant.js"]) {
-    assert.doesNotMatch(read(path), /\$16B|more products|free cash flow|May 2025 –|May 2025–|10\+ years/, path);
+    assert.doesNotMatch(read(path), /\$16B|more products|free cash flow|Jun 2025 –|June 2025–|seven launched programs|80% pitch rate|10\+ years/i, path);
   }
 });
 

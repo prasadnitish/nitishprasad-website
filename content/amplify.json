@@ -1,34 +1,39 @@
 {
   "slug": "project-amplify",
-  "title": "Amplify: seller-call prep for Amazon account managers | Nitish Prasad",
-  "description": "Amplify is the primary AI seller-insights tool for ~1,600 Amazon account managers. Average seller-call prep fell from 45 to 5 minutes, and monthly inference cost fell 92%.",
+  "title": "Amplify: AI seller-insights workflow for Amazon account managers | Nitish Prasad",
+  "description": "Amplify is the primary AI seller-insights product for ~1,600 Amazon account managers. Average seller-call prep fell from 45 to 5 minutes, pilot pitch coverage jumped from 14% to 72% in a week, and monthly inference cost fell 92%.",
   "path": "/project-amplify",
   "name": "Amplify",
   "heading": "Amplify — AI seller-insights tool",
-  "context": "Amazon · Internal tool",
-  "headline": "Amplify is a seller-insights tool that reduced average seller-call prep from 45 to 5 minutes in a 10-account-manager study. It serves approximately 1,600 account managers across North America and Europe.",
+  "context": "Amazon · Internal AI product",
+  "headline": "Amplify is a seller-insights tool that reduced average seller-call prep from 45 to 5 minutes in a 10-account-manager study and serves approximately 1,600 account managers across North America and Europe.",
   "meta": [
     {
       "label": "Role",
-      "value": "Senior PM. Found the problem, wrote the PR-FAQ, built it"
+      "value": "Senior PM · Problem discovery, PR-FAQ, architecture, and v1 build"
     },
     {
       "label": "Timeframe",
-      "value": "2025–"
+      "value": "May 2025–present"
     },
     {
-      "label": "Context",
-      "value": "Amazon internal tool. Launched in North America; European engineering adapted it"
+      "label": "Scale",
+      "value": "~1,600 NA & EU account managers · ~20,000 sellers"
     },
     {
       "label": "Access",
-      "value": "Internal. No public link or screenshots"
+      "value": "Amazon internal system · Architecture documented below"
     }
   ],
-  "links": [],
+  "links": [
+    {
+      "label": "Related: Seller Incentives ($40M incremental sales)",
+      "href": "project-seller-incentives.html"
+    }
+  ],
   "tile": {
-    "meta": "Amazon · 2025– · Internal tool",
-    "line": "A seller-call prep workflow for Amazon account managers. The request was a dashboard; I built a tool that shows the next action and the evidence behind it.",
+    "meta": "Amazon · May 2025–present · Internal AI product",
+    "line": "The request was a dashboard; I built the AI decision workflow that cut call prep from 45 to 5 minutes and lifted one pilot team’s pitch coverage from 14% to 72% in a week.",
     "metrics": [
       "~1,600 account managers",
       "45 → 5 min prep",
@@ -39,53 +44,79 @@
     {
       "heading": "The problem",
       "body": [
-        "Marketplace account managers had seller data, dashboards, and playbooks. Before each seller call they still had to piece together what mattered and decide what to do."
+        "Marketplace account managers already had seller data, QuickSight dashboards, SQL reports, and program playbooks across five or more tools. Before every seller conversation, they still spent most of their preparation piecing signals together by hand to decide what mattered and which action to pitch."
       ]
     },
     {
       "heading": "Why it mattered",
       "body": [
-        "Account managers felt it on every call. Across 15 customer-shadowing sessions, I watched them assemble context by hand; preparation averaged 45 minutes in a 10-person time study.",
-        "The original request was a dashboard aggregating seller signals. They already had dashboards. Another reporting surface would have left them doing the same synthesis."
+        "Across 15 desk and silent-call shadowing sessions with 10 account managers across three teams, preparation averaged 45 minutes per call. Because synthesis took so long, high-value programs went unpitched: over two months, only 14% of eligible sellers on a 25-person team were pitched on a targeted incentive.",
+        "Stakeholders originally asked for another dashboard aggregating 20+ seller signals owned across ~15 teams. Another reporting surface would have left account managers doing the exact same manual synthesis before every call."
       ]
     },
     {
       "heading": "What I did",
       "list": [
-        "Changed the brief from reporting to preparation. Amplify brings seller context, a recommended action, and the evidence behind it into one place.",
-        "Rules decide, models explain. Deterministic rules handle eligibility, permissions, freshness, and routing; models synthesize and explain the evidence.",
-        "Precompute instead of generating live. Pre-computation, task-specific models, and batch processing keep it fast and cheap."
+        "Reframed the product from reporting to call-ready action. Amplify pairs seller health context, a prioritized next recommendation, the underlying evidence, and a tailored email draft in one workflow.",
+        "Built v1 myself to unblock investment. Engineering estimated 4 to 5 months and ~$500K in development funding had not arrived, so I wrote the PR-FAQ with a three-phase roadmap and built v1 (~45,000 lines across TypeScript/React, Python Lambda, and SQL on AWS Bedrock) in six weeks alongside my day job.",
+        "Rules decide, models explain. Deterministic code enforces program eligibility, seller permissions, data freshness, and routing; Bedrock RAG retrieves the seller profile, metrics, AM notes, and program catalog so models only synthesize and explain.",
+        "Precomputed batch architecture for speed and unit economics. Moving heavy synthesis to a weekly batch run, routing email drafting to Claude Haiku after evals matched Sonnet, and caching cut monthly inference spend 92% ($3,000 to $250) while holding P95 page loads under 500 ms.",
+        "Designed for multi-org scale and GDPR residency. Simplified my initial 38-column onboarding schema down to 6 columns so new AM teams could onboard via CSV, and guided six engineering contributors across North America and Europe (separate NA and EU AWS domains for GDPR compliance)."
       ],
       "body": [
-        "I wrote the PR-FAQ, made the case to leadership, and built it with AI-assisted coding. North American data engineering built the pipelines for the NA launch; European engineering adapted it for Europe."
+        "I wrote the PR-FAQ, made the case to leadership, and built v1 in six weeks with AI-assisted coding. North American data engineering built the production pipelines for the NA launch; European engineering adapted it for Europe."
       ],
-      "details": {
-        "summary": "How a recommendation is produced",
-        "body": [
-          "The workflow combines structured seller signals with policy and playbook context. The service checks permissions, seller state, eligibility, and freshness before retrieval and selective generation. The interface shows the recommended action, its evidence, and a feedback path."
+      "diagram": {
+        "kind": "execution",
+        "caption": "Amplify’s hybrid decision pipeline: deterministic code owns permissions, eligibility, and date boundaries; AWS Bedrock models synthesize evidence and draft outreach.",
+        "steps": [
+          {
+            "title": "Ingest & normalize 20+ seller signals",
+            "body": "Consolidates inventory coverage, excess/scarce stock, sales velocity, and 1–2 day delivery speed across ~15 upstream teams into a 6-column team onboarding contract."
+          },
+          {
+            "title": "Deterministic eligibility & access gate",
+            "body": "Rules verify account-manager seller scoping, program eligibility, date bounds, and freshness before any model call runs.",
+            "detail": "Account managers can access only their assigned sellers; North America and Europe run in isolated regional AWS environments for GDPR compliance."
+          },
+          {
+            "title": "Weekly batch RAG & task-routed generation",
+            "body": "Precomputes ranked recommendations against the program catalog on AWS Bedrock and routes email drafts to smaller validated models (Haiku) for sub-500 ms P95 loads."
+          },
+          {
+            "title": "Call-ready brief & eval feedback loop",
+            "body": "Surfaces the recommended action, supporting seller metrics, and editable outreach—capturing thumbs up/down and survey feedback directly into a 50-criterion eval rubric."
+          }
         ]
       }
     },
     {
+      "heading": "Commercial impact",
+      "body": [
+        "Saving 40 minutes of call prep mattered because it unlocked seller reach on time-sensitive marketplace programs. While underlying inventory signals move over multi-week cycles, launching an incentive program through Amplify lifted one 25-person account-management team’s pitch coverage from 14% (over two months) to 72% within one week on the same seller cohort.",
+        "When we delivered the High-ASP Incentive Program end to end through Amplify, account adoption on that pilot team rose from 18% to 80%, and the program generated $40M in incremental sales in Q2 2026. Amplify is now approved to feed automated Seller Central notifications in 2027."
+      ]
+    },
+    {
       "heading": "Release controls",
       "body": [
-        "I set evaluation and release controls before scaling. Two features were held back over quality and privacy failures. Incorrect recommendations fell from 40% to 3%, and off-guideline emails fell from 30% to 3%.",
-        "Amplify grew from a 40-person pilot to about 1,600 account managers serving about 20,000 sellers in North America and Europe. As of October 2026, about 75% use it weekly and over 90% monthly."
+        "I built the evaluation rubric (growing from 40 to 50 criteria across a 200-recommendation synthetic set and a 150-recommendation real-world go/no-go set) and gated launches on messy production traces rather than clean synthetic scores.",
+        "Before scaling, I held back two launch-ready features—a weekly campaign summary that pulled out-of-range dates, and a sentiment feature where an older seller ID format leaked personal data past filters—until we fixed both root causes in deterministic code. Incorrect recommendations dropped from 40% to 3%, and off-guideline emails dropped from 30% to 3% across 75 graded emails."
       ]
     },
     {
       "heading": "What went wrong",
       "body": [
-        "Our anchor customer changed leaders shortly before the PR-FAQ review. I didn't confirm the new leader's decision criteria and support, and the customer withdrew during the review.",
-        "I formed a cross-functional working group, sent weekly updates on decisions and risks, and expanded the pilot to two other account-management teams. Those pilots exposed gaps in the campaign workflow, which became a campaign-performance module. The original customer came back and asked us to launch.",
-        "Adoption slipped three months. I now brief key stakeholders before any formal review, especially after a leadership change."
+        "A week before our PR-FAQ review, the 400-account-manager anchor team changed leaders. I failed to revalidate the new leader’s decision criteria ahead of the meeting, and they withdrew support in the review citing an upcoming CRM transition.",
+        "I owned the miss, stood up a cross-functional working group with weekly risk and decision updates, and pivoted the pilot to two smaller account-management teams (40 account managers). Pilot weekly usage topped 85% against a 45% org benchmark, and pilot feedback shaped a new campaign-performance module. Three months later, the original 400-person team returned and asked to launch—scaling Amplify to ~1,600 account managers serving ~20,000 sellers.",
+        "Adoption slipped three months. I now pre-brief every material stakeholder individually before formal reviews, especially after a leadership transition."
       ],
-      "pull": "I now brief key stakeholders before any formal review, especially after a leadership change."
+      "pull": "I now pre-brief every material stakeholder individually before formal reviews, especially after a leadership transition."
     },
     {
       "heading": "Stack",
       "body": [
-        "Rules engine with task-specific models, precomputed and batch generation, built with AI-assisted coding."
+        "TypeScript, React, Python (AWS Lambda), SQL, DynamoDB, Redshift, and AWS Bedrock—combining a deterministic rules engine, precomputed batch RAG, and a 50-criterion release gate."
       ]
     }
   ],
@@ -93,31 +124,37 @@
     "metrics": [
       {
         "value": "~1,600",
-        "label": "NA/EU account managers",
-        "basis": "From a 40-person pilot; ~75% weekly and 90%+ monthly usage, October 2026"
+        "label": "NA & EU account managers",
+        "basis": "Scaled from a 40-person pilot (~1,000 NA, ~600 EU); ~75% weekly and 90%+ monthly usage, October 2026"
       },
       {
         "value": "45 → 5 min",
         "label": "Average seller-call prep (−89%)",
-        "basis": "Before-and-after time study, 10 account managers"
+        "basis": "Before-and-after time-and-motion study across the same 10 account managers"
+      },
+      {
+        "value": "14% → 72%",
+        "label": "Pilot team pitch coverage",
+        "basis": "One 25-person AM team on the same seller cohort: two months before vs. one week with Amplify"
       },
       {
         "value": "40% → 3%",
         "label": "Incorrect recommendations",
-        "basis": "After evaluation and release controls"
-      },
-      {
-        "value": "< 500 ms",
-        "label": "P95 page load",
-        "basis": "Production"
+        "basis": "After holding two features on real-world evals and moving date/PII filters into deterministic code"
       },
       {
         "value": "$3,000 → $250",
         "label": "Monthly inference cost (−92%)",
-        "basis": "Weekly batching, deterministic rules, and smaller models; quality stayed above release thresholds"
+        "basis": "Same workload via weekly batching, rules, and Claude Haiku routing; P95 page load < 500 ms"
       }
     ],
     "media": []
   },
+  "footerLinks": [
+    {
+      "label": "Read the Seller Incentives case study",
+      "href": "project-seller-incentives.html"
+    }
+  ],
   "innovation": null
 }

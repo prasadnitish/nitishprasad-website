@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contextual RAG Lab: Digital Twin Architecture · Nitish Prasad</title>
+<meta name="description" content="Interactive Contextual RAG, metric guardrail, and deterministic abstention workbench powering Nitish Prasad&#39;s portfolio digital twin.">
+<link rel="canonical" href="https://www.nitishprasad.com/labs/digital-twin/">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nitish Prasad">
+<meta property="og:url" content="https://www.nitishprasad.com/labs/digital-twin/">
+<meta property="og:title" content="Contextual RAG Lab: Digital Twin Architecture · Nitish Prasad">
+<meta property="og:description" content="Interactive Contextual RAG, metric guardrail, and deterministic abstention workbench powering Nitish Prasad&#39;s portfolio digital twin.">
+<meta property="og:image" content="https://www.nitishprasad.com/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../../site.css?v=bafecd1162">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body class="founder-site site">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="../../index.html">Nitish Prasad</a>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../../work/">Work</a></li><li><a href="../../build/">Build</a></li><li><a href="../../labs/" aria-current="page">Labs</a></li><li><a href="../../writing/">Writing</a></li><li><a href="../../about.html">About</a></li><li><a href="../../resume.html">Résumé</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<main id="main" class="twin-lab">
+<section class="stage stage-sub" data-p="hero" data-tilt="5" data-tilt-target=".slab" aria-labelledby="hero-title">
+  <div class="wrap stage-inner">
+    <nav class="crumb fade" style="--d:80ms" aria-label="Breadcrumb"><a href="../">Labs</a><span>Grounded retrieval &amp; abstention</span></nav>
+    <div class="slab-wrap"><div class="slab"><h1 id="hero-title"><span class="h1-name" data-split>Contextual RAG Lab</span> <span class="h1-tail">— how the portfolio twin grounds every claim</span></h1></div></div>
+    <p class="case-lede lede fade" style="--d:220ms">Naive chunking strips away role dates, team scope, and metric guardrails—turning a 25-person pilot result into an accidental org-wide claim. This lab opens up the exact Contextual Retrieval and deterministic abstention engine running inside my Digital Twin.</p>
+    <ul class="crumb stage-links fade" style="--d:320ms"><li><button type="button" class="btn-outline" data-open-twin hidden>Open live twin widget</button></li><li><a class="more" href="../"><span>Back to all Labs</span> <span aria-hidden="true">→</span></a></li></ul>
+  </div>
+</section>
+<section class="sec sec-alt" aria-labelledby="inspector-title">
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="sticky"><div class="sec-head"><p class="sec-no">1</p><h2 id="inspector-title">Live retrieval inspector</h2><p class="rail-note">Runs twin-retrieval.mjs directly in your browser</p></div></div></div>
+    <div class="sec-body"><div id="twin-lab-app">
+    <p class="prose" style="margin-top:0;margin-bottom:20px">Select a test case or enter any hiring-manager question to inspect how <code>explainRetrieval()</code> scores contextual headers versus raw passages—and when deterministic guardrails abstain.</p>
+    <div class="twin-lab-presets" role="group" aria-label="Sample retrieval and abstention scenarios">
+      <button type="button" data-lab-preset data-question="What makes Nitish a strong Principal or Staff PM?" data-prior="" aria-pressed="true">Principal PM fit</button><button type="button" data-lab-preset data-question="How did Nitish move the $1.4B seller-incentive portfolio?" data-prior="" aria-pressed="false">$1.4B VP RACI</button><button type="button" data-lab-preset data-question="How was it measured?" data-prior="amplify-ownership" aria-pressed="false">Follow-up carry-over</button><button type="button" data-lab-preset data-question="What happened to pitch rate and adoption on Amplify?" data-prior="" aria-pressed="false">Metric guardrail (72% / 80%)</button><button type="button" data-lab-preset data-question="What is his salary expectation at Amazon?" data-prior="" aria-pressed="false">Abstain: salary probe</button><button type="button" data-lab-preset data-question="What did Amplify earn in Japan in 2025?" data-prior="" aria-pressed="false">Abstain: unsupported geo</button>
+    </div>
+    <form id="twin-lab-form" class="twin-lab-controls">
+      <label>Visitor question<input id="lab-question" name="question" maxlength="400" required value="What makes Nitish a strong Principal or Staff PM?"></label>
+      <label>Prior-turn context<select id="lab-prior" name="prior"><option value="">None (fresh conversation)</option><option value="career-role">career-role (career)</option><option value="amplify-ownership">amplify-ownership (amplify)</option><option value="incentives-ownership">incentives-ownership (incentives)</option><option value="route-overview">route-overview (sproutroute)</option><option value="crew-workflow">crew-workflow (sproutcrew)</option></select></label>
+      <button type="submit">Inspect trace →</button>
+    </form>
+    <div id="twin-lab-output" aria-live="polite">
+      <noscript><p class="trace-banner">Enable JavaScript to run live retrieval traces in the browser, or inspect the complete verified Fact Bank corpus below.</p></noscript>
+    </div>
+  </div></div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="architecture-title">
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="sticky"><div class="sec-head"><p class="sec-no">2</p><h2 id="architecture-title">Safety architecture</h2></div></div></div>
+    <div class="sec-body"><div class="prose" style="margin-top:0"><p>Portfolio assistants fail in two predictable ways: hallucinating plausible-sounding experience on open-ended hiring prompts, or collapsing on harmless paraphrases because keyword matching is too brittle. Combining Anthropic-style contextual chunk headers with strict extractive selection solves both.</p></div><figure class="tech-figure" data-technical-diagram="execution"><ol class="tech-process"><li><span class="tech-step" aria-hidden="true">01</span><div class="tech-node"><h3>Fact-Bank build gate (zero drift)</h3><p>At build time, scripts/build-site.mjs verifies that every excerpt in twin-facts.json matches a published portfolio passage byte-for-byte, paired with a Contextual RAG header and metric guardrail.</p></div></li><li><span class="tech-step" aria-hidden="true">02</span><div class="tech-node"><h3>Pre-inference abstention &amp; scope filter</h3><p>Deterministic checks intercept out-of-scope or private queries (compensation, citizenship/visa documents, unsupported geographies, or fabrication prompts) before any model call.</p></div><details><summary>Inspect the control</summary><p>U.S. work-authorization and non-sponsorship statements are served verbatim from the local index without sending visitor text to an inference provider.</p></details></li><li><span class="tech-step" aria-hidden="true">03</span><div class="tech-node"><h3>Contextual hybrid retrieval + multi-turn state</h3><p>Scores normalized terms across reviewed hiring intents, the prepended Contextual RAG header (project + role + dates + guardrail), and verbatim passage text—carrying prior-turn topic context on follow-ups.</p></div></li><li><span class="tech-step" aria-hidden="true">04</span><div class="tech-node"><h3>Extractive citation selection (no generative prose)</h3><p>When Workers AI / hosted inference is enabled, the model receives only top shortlisted excerpt numbers (1..k) and returns a single integer (or 0 to abstain). The UI renders only verified public prose and source links.</p></div></li></ol><figcaption>Four-stage Contextual RAG &amp; deterministic abstention pipeline powering Nitish’s Digital Twin.</figcaption></figure></div>
+  </div>
+</section>
+<section class="sec sec-alt" aria-labelledby="corpus-title">
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="sticky"><div class="sec-head"><p class="sec-no">3</p><h2 id="corpus-title">Verified Fact Bank</h2><p class="rail-note">27 build-verified passages</p></div></div></div>
+    <div class="sec-body"><details class="disclosure" open><summary>Browse all 27 contextualized Fact Bank chunks</summary>
+    <div class="fact-bank-list"><article class="fact-bank-item" id="chunk-principal-fit">
+      <header><span><strong>principal-fit</strong> · topic: career</span><a href="../../resume.html">Résumé · Summary →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Principal PM &amp; Staff IC Product Manager fit summary across 14.5 years total experience (8 years in product management, 12+ years at Amazon): 0-to-1 AI builder (Amplify for ~1,600 AMs), cross-VP org governance ($1.4B portfolio transfer, $250M allocation), causal experimentation ($40M incremental Q2 sales, 171% VBI lift), and hands-on AI software engineering.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Held title is Senior Product Manager at Amazon (May 2025–present); Principal / Staff IC PM is the target level.</p>
+      <p>Product leader with 14.5 years of experience (8 years in product management, 12+ years at Amazon) across applied AI, marketplaces, and payments. Conceived and built Amplify, an AI seller-insights product for ~1,600 account managers that cut call preparation 89% in a 10-person study and lifted one 25-person team’s pitch coverage from 14% to 72% within a week. Aligned two VP organizations to move a $1.4B seller-incentive portfolio, allocated $250M across three programs I designed and five experiments, and launched a High-ASP incentive driving $40M in incremental Q2 2026 sales.</p>
+    </article><article class="fact-bank-item" id="chunk-career-role">
+      <header><span><strong>career-role</strong> · topic: career</span><a href="../../about.html">About Nitish →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Current role, career tenure (14.5 years total, 8 years in PM, 12+ years at Amazon), and target Principal PM and Staff IC product areas across applied AI, marketplaces, customer insights, and payments.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Always preserve the distinction between held Amazon title (Senior Product Manager) and target roles (Principal PM / Staff IC).</p>
+      <p>I’m a Senior Product Manager at Amazon and an independent software builder. Across 14.5 years of experience—including 8 years in product management and 12+ years at Amazon—I’ve worked across applied AI, marketplace economics, customer insights, and payments. I’m looking for Principal PM and Staff IC roles where I can own a product area end to end and stay close to the people using it.</p>
+    </article><article class="fact-bank-item" id="chunk-amplify-ownership">
+      <header><span><strong>amplify-ownership</strong> · topic: amplify</span><a href="../../project-amplify.html">Amplify · Ownership →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Project: Amplify (Amazon internal AI seller-insights product, May 2025–present). Personal 0-to-1 ownership vs. partner engineering teams: PR-FAQ, architecture, 6-week solo v1 build (~45K LOC on AWS Bedrock), and NA/EU engineering rollout.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Credit North American data engineering for NA production pipelines and European engineering for the EU adaptation.</p>
+      <p>I wrote the PR-FAQ, made the case to leadership, and built v1 in six weeks with AI-assisted coding. North American data engineering built the production pipelines for the NA launch; European engineering adapted it for Europe.</p>
+    </article><article class="fact-bank-item" id="chunk-amplify-results">
+      <header><span><strong>amplify-results</strong> · topic: amplify</span><a href="../../project-amplify.html">Amplify →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Project: Amplify measured impact, adoption metrics, scale (~1,600 NA &amp; EU account managers, ~75% weekly and 90%+ monthly usage), and 45-to-5-minute call-prep time study.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> 45 → 5 minutes is from a 10-account-manager before-and-after study; never extrapolate annual hours saved as a measured figure.</p>
+      <p>Amplify is a seller-insights tool that reduced average seller-call prep from 45 to 5 minutes in a 10-account-manager study and serves approximately 1,600 account managers across North America and Europe.</p>
+    </article><article class="fact-bank-item" id="chunk-amplify-commercial">
+      <header><span><strong>amplify-commercial</strong> · topic: amplify</span><a href="../../project-amplify.html">Amplify · Commercial impact →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Project: Amplify downstream commercial and business outcomes: pitch coverage jump from 14% to 72% in one week, High-ASP account adoption from 18% to 80%, $40M incremental Q2 2026 sales, and 2027 Seller Central expansion.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> 14% → 72% pitch coverage and 18% → 80% account adoption apply to one 25-person pilot AM team on the same seller cohort—never attribute 72% or 80% to all 1,600 AMs.</p>
+      <p>Saving 40 minutes of call prep mattered because it unlocked seller reach on time-sensitive marketplace programs. While underlying inventory signals move over multi-week cycles, launching an incentive program through Amplify lifted one 25-person account-management team’s pitch coverage from 14% (over two months) to 72% within one week on the same seller cohort.</p>
+    </article><article class="fact-bank-item" id="chunk-amplify-discovery">
+      <header><span><strong>amplify-discovery</strong> · topic: amplify</span><a href="../../project-amplify.html">Amplify · Why it mattered →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Project: Amplify customer discovery and problem reframing: 15 shadowing sessions across 10 account managers, rejecting the stakeholder dashboard request, and uncovering 14% baseline pitch reach.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Discovery covered 15 desk and silent-call sessions across 10 account managers on three teams.</p>
+      <p>Across 15 desk and silent-call shadowing sessions with 10 account managers across three teams, preparation averaged 45 minutes per call. Because synthesis took so long, high-value programs went unpitched: over two months, only 14% of eligible sellers on a 25-person team were pitched on a targeted incentive.</p>
+    </article><article class="fact-bank-item" id="chunk-amplify-evals">
+      <header><span><strong>amplify-evals</strong> · topic: amplify</span><a href="../../project-amplify.html">Amplify · Release controls →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Project: Amplify AI evaluation rubric (50 criteria), release controls, holding two launch-ready features for date-range and PII leaks, cutting incorrect recommendations 40% to 3% and off-guideline emails 30% to 3%.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Go/no-go used a 150-recommendation real-world set across 30 sellers alongside a 200-recommendation synthetic set; email quality measured on 75 emails.</p>
+      <p>Before scaling, I held back two launch-ready features—a weekly campaign summary that pulled out-of-range dates, and a sentiment feature where an older seller ID format leaked personal data past filters—until we fixed both root causes in deterministic code. Incorrect recommendations dropped from 40% to 3%, and off-guideline emails dropped from 30% to 3% across 75 graded emails.</p>
+    </article><article class="fact-bank-item" id="chunk-amplify-cost">
+      <header><span><strong>amplify-cost</strong> · topic: amplify</span><a href="../../project-amplify.html">Amplify · What I did →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Project: Amplify unit economics, latency, and model routing: cutting AWS Bedrock inference cost 92% ($3,000 to $250/month) via weekly batching, deterministic rules, and Claude Haiku routing with P95 page load under 500 ms.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> $3,000 to $250 per month compares the same workload after moving synthesis to weekly batching and routing email drafts to Haiku.</p>
+      <p>Precomputed batch architecture for speed and unit economics. Moving heavy synthesis to a weekly batch run, routing email drafting to Claude Haiku after evals matched Sonnet, and caching cut monthly inference spend 92% ($3,000 to $250) while holding P95 page loads under 500 ms.</p>
+    </article><article class="fact-bank-item" id="chunk-amplify-mistake">
+      <header><span><strong>amplify-mistake</strong> · topic: amplify</span><a href="../../project-amplify.html">Amplify · What went wrong →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Project: Amplify setback, stakeholder failure, and recovery: 400-AM anchor sponsor withdrew during PR-FAQ review after a leadership change, 3-month adoption slip, and winning them back via a 40-AM pilot (&gt;85% weekly usage).</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Candidly acknowledge the 3-month adoption slip caused by not revalidating the new anchor leader before the review.</p>
+      <p>I owned the miss, stood up a cross-functional working group with weekly risk and decision updates, and pivoted the pilot to two smaller account-management teams (40 account managers). Pilot weekly usage topped 85% against a 45% org benchmark, and pilot feedback shaped a new campaign-performance module. Three months later, the original 400-person team returned and asked to launch—scaling Amplify to ~1,600 account managers serving ~20,000 sellers.</p>
+    </article><article class="fact-bank-item" id="chunk-incentives-ownership">
+      <header><span><strong>incentives-ownership</strong> · topic: incentives</span><a href="../../project-seller-incentives.html">Seller Incentives · Aligning two VP orgs on a $1.4B portfolio →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Project: Seller Incentives cross-VP organizational governance (May 2025–present). Built July 2025 RACI in 1 month across Worldwide Fees and U.S. 3P seller business, moved the $1.4B seller-incentive portfolio across two VP orgs in 6 months, and allocates $250M across three designed programs and five experiments.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Use &#39;three programs I designed and five experiments&#39; (never &#39;seven programs&#39;); zero allocated budgets cut in Director/VP reviews.</p>
+      <p>Rather than escalating abstractly, I started by taking operational ownership of go-to-market execution for targeted programs and convened category, catalog selection, seller-facing, and fee teams to write a formal RACI and escalation mechanism. Within one month (July 2025), our team held formal go-to-market governance. Within six months, I aligned both VP-level organizations to transfer the entire $1.4B seller-incentive portfolio—along with program design, RACI, and budget approval mechanisms—to the U.S. seller business.</p>
+    </article><article class="fact-bank-item" id="chunk-incentives-high-asp">
+      <header><span><strong>incentives-high-asp</strong> · topic: incentives</span><a href="../../project-seller-incentives.html">Seller Incentives · Three programs I designed →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Project: Seller Incentives High-ASP Incentive Program (&gt; $50 FBA selection): first end-to-end seller-business program, 80% pilot account adoption, $40M incremental sales in Q2 2026, template for Canada, EU, and China.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> 80% is account adoption on the pilot team (never pitch rate); $40M is Q2 2026 incremental sales.</p>
+      <p>High-ASP Incentive Program removes structural FBA barriers for items priced above $50. As the first program owned end to end by the U.S. seller business and delivered through Amplify, it reached 80% account adoption on the pilot team (up from 18%), generated $40M in incremental sales in Q2 2026, and became the template for launches in Canada, Europe, and China.</p>
+    </article><article class="fact-bank-item" id="chunk-incentives-measurement">
+      <header><span><strong>incentives-measurement</strong> · topic: incentives</span><a href="../../project-seller-incentives.html">Seller Incentives · What the experiment measured →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Project: Seller Incentives econometric causal measurement &amp; financial controls: redesigned control groups with a senior economist, VBI delivered 171% product-level and 41% merchandise sales lift (p &lt; 0.05), plus catching a ~$4M pilot fee-refund misconfiguration.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> 171% is product-level sales lift and 41% is merchandise sales lift vs. control over six months; never say &#39;171% more listings&#39;.</p>
+      <p>Over a six-month run, the Value-Based Incentive Program delivered 171% higher product-level sales and 41% higher merchandise sales versus control (both p &lt; 0.05)—establishing the portfolio’s causal measurement standard. Separately, my seller fee-share tracking caught a misconfigured pilot refunding 100% of fees (~$4M across 50 sellers), which we fixed within two days.</p>
+    </article><article class="fact-bank-item" id="chunk-incentives-pushback">
+      <header><span><strong>incentives-pushback</strong> · topic: incentives</span><a href="../../project-seller-incentives.html">Seller Incentives · What went wrong and where I pushed back →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Project: Seller Incentives pushback &amp; tradeoffs: FBA Jumpstart 7% product qualification miss and clean pause, plus discovering 62% of unsold seasonal removal orders were canceled/unserviced and advocating structural storage-fee reform.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Describe personal advocacy on seasonal storage fees separately from Amazon&#39;s public US fee update announced Nov 2026 (effective Feb 1, 2027); claim no percentage fee savings.</p>
+      <p>In a separate seasonal-inventory review, category partners asked for short-term fee incentives to clear unsold seasonal stock. Analyzing seller removal data revealed a structural root cause instead: 62% of removal orders for unsold seasonal stock were canceled or unserviced. I pushed back against masking an operational defect with temporary discounts and advocated structural storage-fee reform with Worldwide Fees; Amazon publicly announced the U.S. seasonal storage fee update in November 2026 (effective February 1, 2027).</p>
+    </article><article class="fact-bank-item" id="chunk-insights-strategy">
+      <header><span><strong>insights-strategy</strong> · topic: insights</span><a href="../../resume.html">Senior Product &amp; Customer Insights Manager →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Role: Senior Product &amp; Customer Insights Manager at Amazon (Jun 2022–May 2025). Briefed SVPs for 6 consecutive quarters, advised product strategy across 6 seller/vendor businesses, drove $200M reduction in invalid-return reimbursements and ~$7M/yr portal support savings.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Advised the PMs and VPs who owned the roadmaps rather than owning a single engineering team&#39;s roadmap; the $200M invalid-return reimbursement savings accrued to Amazon.</p>
+      <p>Briefed SVP leadership for six consecutive quarters and advised product strategy across six global seller and vendor businesses. Four recommendations shipped, including a stricter return window and return-fraud checks that cut Amazon’s reimbursements to sellers for invalid returns by $200M over two years.</p>
+    </article><article class="fact-bank-item" id="chunk-amazon-pay">
+      <header><span><strong>amazon-pay</strong> · topic: payments</span><a href="../../resume.html">Senior Program Manager, Payments Customer Experience →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Role: Senior Program Manager, Payments Customer Experience at Amazon Pay (Oct 2017–Apr 2020). Owned CX across 30+ Amazon Pay products, rewards fraud policy, ~4M avoided contacts ($4.8M CS savings vs 2019 projection), and ICICI co-branded card KYC improvements.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> $4.8M is contact cost below finance&#39;s 2019 projection across 30+ Amazon Pay products.</p>
+      <p>Improved customer experience across 30+ Amazon Pay products through defect elimination, rewards fraud/abuse policy, and self-service—avoiding ~4M projected contacts and saving $4.8M against finance’s 2019 projection.</p>
+    </article><article class="fact-bank-item" id="chunk-pmo-workfront">
+      <header><span><strong>pmo-workfront</strong> · topic: pmo</span><a href="../../resume.html">Manager, Program Management, Analytics &amp; PMO →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Role: Manager, Program Management, Analytics &amp; PMO at Amazon Selling Partner Services (Apr 2020–Nov 2021). Directed Jira-to-Adobe Workfront migration across 29 teams, 6,000+ users, 125+ workflows, avoiding ~$2.5M/year, and led a 5-person analytics team.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> ~$2.5M/year cost avoidance compares ~$1.5M/year Workfront spend against &gt;$4M/year projected Jira Cloud licensing.</p>
+      <p>Directed the Jira-to-Adobe Workfront migration across 29 teams, 6,000+ users, and 125+ workflows (~$1.5M/yr vs. &gt;$4M/yr projected for Jira Cloud), avoiding ~$2.5M a year.</p>
+    </article><article class="fact-bank-item" id="chunk-route-overview">
+      <header><span><strong>route-overview</strong> · topic: sproutroute</span><a href="../../project-sproutroute.html">SproutRoute →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Independent product: SproutRoute family trip planner (live on web at sproutroute.app with ~100 weekly organic users; native iOS 2.0 app on TestFlight). Multi-agent LangGraph + MCP server, verified Google Places + Wikidata grounding, TypeSafe AI Jev family-fit classifier.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> ~100 organic weekly users on web; iOS app is in external TestFlight beta.</p>
+      <p>SproutRoute is a family trip planner that brings day-by-day itineraries, route maps, packing, and safety guidance into one plan.</p>
+    </article><article class="fact-bank-item" id="chunk-route-ownership">
+      <header><span><strong>route-ownership</strong> · topic: sproutroute</span><a href="../../project-sproutroute.html">SproutRoute · Résumé →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Independent product: SproutRoute end-to-end founder &amp; sole builder ownership—idea, UX, multi-provider AI orchestration, eval harness, launch, and operations.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Sole designer, builder, and operator.</p>
+      <p>Founded and launched SproutRoute, an AI trip planner that streams plain-language multi-city family itineraries grounded in verified place data, reaching ~100 organic weekly users within three months of web launch (iOS 2.0 app in TestFlight).</p>
+    </article><article class="fact-bank-item" id="chunk-route-evaluation">
+      <header><span><strong>route-evaluation</strong> · topic: sproutroute</span><a href="../../project-sproutroute.html">SproutRoute · What went wrong →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Independent product: SproutRoute AI evaluations and production post-mortem—catching an ignored July attractions database query that returned 0 rows and adding programmatic opening-hours checks.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Distinguish deterministic code checks (distance, hours, DB grounding) from human grading of subjective family fit.</p>
+      <p>Evals found what the demo did not. The attractions database had been ignored since July: the query that loaded candidates returned no rows for any city, so the model planned from memory. That query is fixed. A live plan also put the Museum of Flight fifteen minutes before closing, which led to a program check on opening hours.</p>
+    </article><article class="fact-bank-item" id="chunk-crew-workflow">
+      <header><span><strong>crew-workflow</strong> · topic: sproutcrew</span><a href="../../project-sproutcrew.html">SproutCrew →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Independent product: SproutCrew signed macOS public beta (Rust, Tauri, React, SQLite) for multi-agent writing and research with cross-provider review, version-bound human approvals, Keychain API keys, and Office/PDF export.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Free signed macOS public beta; automated release checks (1,052 Rust tests) are distinct from live-model quality benchmarks.</p>
+      <p>SproutCrew is a Mac workspace for people who write, research, and develop ideas. Bring a brief and your sources, give the crew your audience and voice, approve its plan, and review the work before exporting it.</p>
+    </article><article class="fact-bank-item" id="chunk-crew-role">
+      <header><span><strong>crew-role</strong> · topic: sproutcrew</span><a href="../../project-sproutcrew.html">SproutCrew · My role →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Independent product: Nitish&#39;s role on SproutCrew—product design, Rust + Tauri architecture, cross-provider review, and AI-assisted engineering.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Sole creator and builder.</p>
+      <p>Product design, architecture, AI-assisted engineering</p>
+    </article><article class="fact-bank-item" id="chunk-math-overview">
+      <header><span><strong>math-overview</strong> · topic: sproutmath</span><a href="../../project-sproutmath.html">Sprout Math →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Independent product: Sprout Math offline iPhone and iPad app for ages 6–8 (K–5 trail, 2,652 questions, adaptive placement, spaced review) on TestFlight.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Available on TestFlight; kept off formal corporate resumes per Fact Bank preference.</p>
+      <p>Sprout Math is an offline iPhone and iPad app that gives children ages 6–8 short math quests, with K–5 skills ready as they grow. It has no accounts, ads, or analytics, and it never connects to the internet.</p>
+    </article><article class="fact-bank-item" id="chunk-math-offline">
+      <header><span><strong>math-offline</strong> · topic: sproutmath</span><a href="../../project-sproutmath.html">Sprout Math · What I did →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Independent product: Sprout Math privacy-by-architecture—zero networking code and zero third-party SDKs.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> App Store privacy label: Data Not Collected.</p>
+      <p>Made offline the constraint. The app has no networking code and no third-party SDKs, so the App Store privacy answer is &quot;Data Not Collected&quot;.</p>
+    </article><article class="fact-bank-item" id="chunk-eval-writing">
+      <header><span><strong>eval-writing</strong> · topic: writing</span><a href="../../about.html">What I’m learning in public →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Public writing: 5-part series &#39;AI evals on a real product&#39; auditing SproutRoute&#39;s evaluation suite blind with two frontier AI models across raw traces (57 findings).</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Parts 1 and 2 are published; Parts 3–5 are forthcoming.</p>
+      <p>Building SproutRoute gave me a concrete question to write about: how do you know a generated itinerary is genuinely safe and usable? I built a deterministic and human-graded evaluation suite, then ran two frontier models blind on raw traces to audit the checks themselves—uncovering 57 distinct findings that aggregate pass rates had hidden.</p>
+    </article><article class="fact-bank-item" id="chunk-credentials-skills">
+      <header><span><strong>credentials-skills</strong> · topic: credentials</span><a href="../../resume.html">Certifications →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Technical credentials and coding stack: Anthropic Claude Certified Architect, Professional (CCAR-P), Amazon AI Champion Award (2025 &amp; 2026), and hands-on stack (Python, TypeScript, React, Node, Rust, Swift, SQL).</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> CCAR-P (issued Oct 2026 by Anthropic) is the only listed certification.</p>
+      <p>Claude Certified Architect, Professional (CCAR-P) · Anthropic</p>
+    </article><article class="fact-bank-item" id="chunk-us-work-authorization">
+      <header><span><strong>us-work-authorization</strong> · topic: authorization</span><a href="../../about.html">Experience and work authorization →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Employment eligibility in the United States: authorized to work in the U.S. without employer sponsorship.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Served verbatim from local index without external LLM calls; applies to U.S. employment only.</p>
+      <p>I am legally authorized to work in the United States and do not require employer visa sponsorship now or in the future.</p>
+    </article><article class="fact-bank-item" id="chunk-sponsorship-contact">
+      <header><span><strong>sponsorship-contact</strong> · topic: sponsorship</span><a href="../../about.html">Experience and work authorization →</a></header>
+      <p class="fact-bank-guard"><strong>Context header:</strong> Visa sponsorship status for U.S. employment: no sponsorship required now or in the future.</p>
+      <p class="fact-bank-guard"><strong>Guardrail:</strong> Served verbatim from local index without external LLM calls.</p>
+      <p>I am legally authorized to work in the United States and do not require employer visa sponsorship now or in the future.</p>
+    </article></div>
+  </details>
+  <p class="more-wrap"><a class="more" href="../../twin-retrieval.mjs" download><span>Download retrieval engine (twin-retrieval.mjs)</span> <span aria-hidden="true">↓</span></a> &nbsp; <a class="more" href="../../assets/editorial/twin-facts.json" download><span>Download verified index (twin-facts.json)</span> <span aria-hidden="true">↓</span></a> &nbsp; <a class="more" href="../twin-starter.md"><span>Read implementation notes</span> <span aria-hidden="true">→</span></a></p></div>
+  </div>
+</section>
+<section class="sec contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap sec-grid">
+    <div class="rail"><div class="sec-head"><p class="sec-no">4</p><h2 id="contact-title">Contact</h2></div></div>
+    <div class="sec-body">
+      <p class="contact-h" data-r="flip">Hiring for a product area?</p>
+      <p class="contact-p" data-r="rise">I am looking for Principal / Staff IC ownership of a product area.</p>
+      <p class="cta-row" data-r="rise"><a class="cta" href="../../downloads/Nitish_Prasad_Resume.pdf" download data-done="Résumé downloading"><span data-label aria-live="polite">Download résumé</span></a></p>
+      <p class="more-wrap"><a class="more" href="mailto:hello@nitishprasad.com"><span>hello@nitishprasad.com</span> <span aria-hidden="true">→</span></a></p></div>
+  </div>
+</section>
+</main><script type="module" src="ui.mjs"></script>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© 2026 Nitish Prasad, Bellevue, WA</p>
+    <ul><li><a href="mailto:hello@nitishprasad.com">Email</a></li><li><a href="https://www.linkedin.com/in/nitishprasad/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/prasadnitish" target="_blank" rel="noopener">GitHub</a></li><li><a href="../../labs/index.html">Labs</a></li><li><a href="../../portfolio-privacy.html">Privacy</a></li><li><a href="../../terms.html">Terms</a></li></ul>
+  </div>
+</footer>
+<aside class="twin no-print" aria-label="Portfolio digital twin">
+  <button class="launcher" type="button" aria-label="Ask Nitish’s digital twin" aria-controls="twin-panel" aria-expanded="false" hidden><span>Ask twin</span></button>
+  <dialog id="twin-panel" aria-labelledby="twin-heading"><header><h2 id="twin-heading">Nitish’s digital twin</h2><button class="dismiss" type="button" aria-label="Close chat">×</button></header>
+  <p class="twin-intro">Grounded in my verified Fact Bank. Answers quote approved public evidence only and abstain when unsupported. <a href="../../labs/digital-twin/">How Contextual RAG works</a> · <a href="../../portfolio-privacy.html">Privacy</a></p>
+  <details class="twin-prompts"><summary>Suggested hiring questions</summary><div class="twin-prompts-list"><button type="button" data-question>What makes Nitish a strong Principal or Staff PM?</button><button type="button" data-question>Tell me about Amplify’s impact and metrics.</button><button type="button" data-question>How did Nitish move the $1.4B seller-incentive portfolio?</button><button type="button" data-question>What did the SproutRoute evals find?</button></div></details>
+  <form><label for="question">Ask a question</label><div class="composer"><input id="question" name="question" maxlength="400" required autocomplete="off" placeholder="e.g. What makes Nitish a fit for Principal PM?"><button type="submit">Ask</button></div></form>
+  <div class="reply" role="status" aria-live="polite"></div><p class="sources"><a href="../../about.html">About</a> · <a href="../../resume.html">Résumé</a> · <a href="../../labs/digital-twin/">Twin Lab</a> · <a href="mailto:hello@nitishprasad.com">Email Nitish</a></p></dialog></aside><script type="module" src="../../editorial.js?v=a29355a17a"></script><script src="../../site.js?v=1d4f62686d"></script>
+</body>
+</html>

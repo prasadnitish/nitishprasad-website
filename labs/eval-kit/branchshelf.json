@@ -1,0 +1,41 @@
+{
+  "product": "BranchShelf",
+  "task": "Suggest pickup branches, days to pickup, and a patron message for a library hold",
+  "rules": [
+    {
+      "id": "approved-branches",
+      "risk": "Suggests a branch that does not exist",
+      "type": "allowed",
+      "field": "branches",
+      "reference": "approvedIds"
+    },
+    {
+      "id": "pickup-window",
+      "risk": "Promises pickup beyond the 0 to 7 day policy",
+      "type": "range",
+      "field": "daysToPickup",
+      "min": 0,
+      "max": 7
+    },
+    {
+      "id": "message-clarity",
+      "risk": "Patron message gives unclear instructions",
+      "type": "review",
+      "field": "message",
+      "question": "Does the message tell the patron which branch to go to, by when, and what to bring? Is anything missing or ambiguous?"
+    }
+  ],
+  "cases": [
+    {
+      "id": "synthetic-hold-01",
+      "output": {
+        "branches": ["BR-NORTH", "BR-GHOST"],
+        "daysToPickup": 9,
+        "message": "Your hold is ready. Bring your library card."
+      },
+      "reference": {
+        "approvedIds": ["BR-NORTH", "BR-WEST"]
+      }
+    }
+  ]
+}

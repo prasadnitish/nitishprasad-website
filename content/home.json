@@ -21,19 +21,19 @@
     "value": "$40M",
     "label": "Incremental sales in Q2 2026 from a high-ASP seller incentive I launched."
   },
-  "sub": "Senior Product Manager at Amazon building applied AI products and leading marketplace initiatives. My work spans AI-powered seller workflows, product strategy, experimentation, and payments.",
+  "sub": "Senior Product Manager at Amazon building applied AI products and leading marketplace initiatives. Across 14.5 years (8 in product management, 12+ at Amazon), my work spans AI-powered seller workflows, marketplace economics, experimentation, and payments.",
   "stats": {
     "heading": "The numbers behind the work",
     "items": [
       {
         "value": "45 → 5 min",
         "label": "Average seller-call prep (−89%)",
-        "basis": "Amplify, 10-account-manager study"
+        "basis": "Amplify, before-and-after 10-account-manager study"
       },
       {
         "value": "~1,600",
         "label": "Account managers on Amplify",
-        "basis": "~75% weekly and 90%+ monthly usage, North America and Europe, October 2026"
+        "basis": "~75% weekly and 90%+ monthly usage across North America and Europe, October 2026"
       },
       {
         "value": "$3,000 → $250",
@@ -43,7 +43,7 @@
       {
         "value": "$250M",
         "label": "Seller incentives allocated",
-        "basis": "Seven launched programs and five experiments"
+        "basis": "Three programs I designed and five experiments within a $1.4B portfolio"
       }
     ]
   },
@@ -51,21 +51,21 @@
     {
       "id": "amplify",
       "href": "project-amplify.html",
-      "context": "Amazon · 2025– · Internal tool",
+      "context": "Amazon · May 2025–present · Internal AI product",
       "title": "Amplify",
-      "tension": "The request was a dashboard; I built the tool that shows the next action and the evidence behind it.",
+      "tension": "The request was a dashboard; I built the AI decision workflow that shows the next action, the evidence behind it, and lifted one pilot team’s pitch coverage from 14% to 72% in a week.",
       "metrics": [
         {
           "value": "~1,600",
-          "label": "account managers"
+          "label": "account managers (NA & EU)"
         },
         {
           "value": "45 → 5 min",
-          "label": "seller-call prep"
+          "label": "seller-call prep (−89%)"
         },
         {
           "value": "$3,000 → $250",
-          "label": "per month, inference"
+          "label": "per month, inference (−92%)"
         }
       ],
       "link": "Read the Amplify case study"
@@ -73,9 +73,9 @@
     {
       "id": "seller-programs",
       "href": "project-seller-incentives.html",
-      "context": "Amazon · June 2025–present · Seller fees and incentives",
+      "context": "Amazon · May 2025–present · Marketplace fees & incentives",
       "title": "Seller Incentives",
-      "tension": "I allocate $250M in targeted seller incentives and redesigned how we measure them, with statistically valid controls.",
+      "tension": "I built the cross-org governance to move a $1.4B seller-incentive portfolio across two VP orgs, allocate $250M in targeted programs, and establish economist-backed causal controls.",
       "metrics": [
         {
           "value": "$40M",
@@ -90,57 +90,38 @@
           "label": "merchandise sales vs. control"
         }
       ],
-      "note": "The $40M is incremental sales from the High-ASP Incentive Program. The 171% and 41% come from a six-month Value-Based Incentive measurement against a control group.",
+      "note": "The $40M is incremental Q2 2026 sales from the High-ASP Incentive Program (80% account adoption on the pilot team). The 171% and 41% come from a six-month Value-Based Incentive measurement against a statistically valid control group.",
       "link": "Read the Seller Incentives case study"
-    },
-    {
-      "id": "sproutroute",
-      "href": "project-sproutroute.html",
-      "context": "Independent · Live on web · iOS beta on TestFlight",
-      "title": "SproutRoute",
-      "tension": "Plans family trips: day-by-day itinerary, route maps, packing, and safety guidance in one plan.",
-      "metrics": [
-        {
-          "value": "12.2 s",
-          "label": "first city ready"
-        },
-        {
-          "value": "25.0 s",
-          "label": "full three-city route ready"
-        }
-      ],
-      "note": "One production run: Tokyo → Kyoto → Hakone, 8 days, Sep 9, 2026.",
-      "link": "Read the SproutRoute case study"
     }
   ],
   "builder": {
-    "intro": "I build with Python, TypeScript, React, Node, and Swift.",
+    "intro": "I build with Python, TypeScript, React, Node, Rust, and Swift.",
     "items": [
       {
         "name": "SproutCrew",
-        "line": "A Mac workspace for AI writing and research. A Rust backend, version-bound approvals, shared project memory, and a React interface inside Tauri.",
-        "status": "Free public beta in preparation · Bring your own API key",
+        "line": "A Mac workspace for AI writing and research with cross-provider agent review, version-bound approvals, shared project memory, and local Office/PDF export inside Rust + Tauri.",
+        "status": "Free macOS public beta · Claude Code, Codex, or BYO API key",
         "link": {
           "label": "Read the SproutCrew technical case study",
           "href": "project-sproutcrew.html"
         }
       },
       {
-        "name": "Sprout Math",
-        "line": "Offline math practice for children ages 6–8, with a K–5 range. No accounts, ads, or analytics; progress stays on the device.",
-        "status": "Preparing for App Store review",
+        "name": "SproutRoute",
+        "line": "Plans family trips grounded in verified place data: streaming multi-city itineraries, ordered daily street routes, weather-based packing, and sourced car-seat safety guidance.",
+        "status": "Live on web (~100 weekly organic users) · iOS app on TestFlight",
         "link": {
-          "label": "Read the Sprout Math case study",
-          "href": "project-sproutmath.html"
+          "label": "Read the SproutRoute case study",
+          "href": "project-sproutroute.html"
         }
       },
       {
-        "name": "Jev and model routing",
-        "line": "Model-routing work behind the LLM Gateway: privacy controls, quotas, fallbacks, and cost attribution in one layer.",
-        "status": "Local prototype: −66.41% cost on a 50-request synthetic benchmark; 47 gateway tests passing. Not production traffic.",
+        "name": "Sprout Math",
+        "line": "Offline math quests for children ages 6–8 with adaptive placement and spaced review across a K–5 trail. No accounts, ads, or analytics; progress stays on the device.",
+        "status": "Available on TestFlight",
         "link": {
-          "label": "Read the LLM Gateway case study",
-          "href": "project-llm-gateway.html"
+          "label": "Read the Sprout Math case study",
+          "href": "project-sproutmath.html"
         }
       }
     ]

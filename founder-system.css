@@ -261,3 +261,9 @@
 .founder-site.detail-page .evidence-status{margin-top:28px}
 
 .amplify-workflow{margin:32px 0;max-width:440px}.amplify-workflow img{display:block;width:100%;height:auto}.amplify-workflow figcaption{margin-top:12px;font-size:13px;color:var(--muted)}
+
+@media screen {
+  body.founder-site{color-scheme:dark;--paper:#0a0a0a;--surface:#161616;--ink:#f4f4f2;--muted:#c4c4c4;--line:#565656;--red:#c4c4c4}
+  .founder-site .primary-nav .nav-cta:hover,.founder-site .button.red,.founder-site .button:hover{background:var(--ink);color:var(--paper)}
+  .founder-site .platform-cases a:hover{background:var(--paper)}
+}

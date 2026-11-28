@@ -29,3 +29,10 @@
 @media(max-width:1000px){.technical-case .tech-map{grid-template-columns:1fr}.technical-case .tech-transfer{text-align:left;padding:24px 0}.technical-case .tech-transfer>span{display:none}.technical-case .tech-transfer p:before{content:'↓ ';font-family:var(--sans)}.technical-case .tech-external{padding:0}.technical-case .tech-inputs,.technical-case .tech-budget-path{grid-template-columns:1fr;gap:24px}.technical-case .tech-stores{gap:24px}}
 @media(max-width:640px){.technical-case .tech-outputs,.technical-case .tech-stores{grid-template-columns:1fr}.technical-case .tech-outcomes>div{grid-template-columns:1fr;gap:0}.technical-case .tech-process>li{grid-template-columns:32px 1fr;gap:0 8px}.technical-case .tech-boundary{padding:24px 16px}.technical-case .tech-figure h3,.technical-case .tech-figure p,.technical-case .tech-figure dd,.technical-case .tech-process summary,.technical-case .tech-stores dt,.technical-case .tech-outcomes dt{font-size:var(--fs-body)}}
 @media print{.technical-case .tech-process details{display:block}.technical-case .tech-process details p{display:block}.technical-case .tech-figure{break-inside:avoid}}
+
+@media screen and (max-width: 640px) {
+  .technical-case .next .t {
+    font-size: var(--fs-sub);
+    overflow-wrap: anywhere;
+  }
+}

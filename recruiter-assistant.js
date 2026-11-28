@@ -10,7 +10,7 @@ function portfolioGuideAnswer(key) {
     fees: {
       question: 'Fees portfolio',
       title: 'Commercial mechanisms for third-party sellers.',
-      body: 'Since June 2025, Nitish has been a Senior Product Manager at Amazon for seller fees and incentives. He aligned two VP-level organizations to move the $1.4B seller-incentive portfolio to the U.S. seller business and allocates $250M to targeted incentives across seven launched programs and five experiments. A high-ASP incentive he launched drove $40M in incremental sales in Q2 2026. In a six-month controlled measurement, the Value-Based Incentive Program delivered 171% higher product-level sales and 41% higher merchandise sales versus control. Earlier, at Amazon Pay, he saved $4.8M in customer-service costs against the 2019 forecast.',
+      body: 'Since May 2025, Nitish has been a Senior Product Manager at Amazon for seller fees and incentives. He aligned two VP-level organizations to move the $1.4B seller-incentive portfolio to the U.S. seller business and allocates $250M to targeted incentives across three programs he designed and five experiments. A high-ASP incentive he launched reached 80% account adoption on the pilot team and drove $40M in incremental sales in Q2 2026. In a six-month controlled measurement, the Value-Based Incentive Program delivered 171% higher product-level sales and 41% higher merchandise sales versus control. Earlier, at Amazon Pay, he saved $4.8M in customer-service costs against the 2019 forecast.',
       sources: [{ label: 'Seller incentive programs', url: '/index.html#seller-programs' }, { label: 'Experience and results', url: '/resume.html#experience-title' }]
     },
     ninety: {

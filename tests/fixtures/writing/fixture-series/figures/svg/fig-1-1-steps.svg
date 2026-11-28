@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0a0a0a"/></marker></defs>
+  <style>.lbl{font-family:'Archivo',Arial,sans-serif;font-size:30px;font-weight:700;fill:#0a0a0a}.k{font-family:'IBM Plex Mono',monospace;font-size:22px;fill:#595959}</style>
+  <rect width="1200" height="420" fill="#fff"/>
+  <text class="k" x="64" y="80">FIXTURE · FIG 1.1</text>
+  <rect x="64" y="140" width="300" height="120" fill="#fff" stroke="#0a0a0a" stroke-width="2"/><text class="lbl" x="96" y="210">Read</text>
+  <rect x="450" y="140" width="300" height="120" fill="#fff" stroke="#0a0a0a" stroke-width="2"/><text class="lbl" x="482" y="210">Plan</text>
+  <rect x="836" y="140" width="300" height="120" fill="#fff" stroke="#e3131b" stroke-width="2"/><text class="lbl" x="868" y="210" style="fill:#e3131b">Check</text>
+  <line x1="364" y1="200" x2="446" y2="200" stroke="#0a0a0a" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="750" y1="200" x2="832" y2="200" stroke="#0a0a0a" stroke-width="3" marker-end="url(#arrow)"/>
+  <text class="k" x="64" y="370">Source: fixture. All trips synthetic.</text>
+</svg>
