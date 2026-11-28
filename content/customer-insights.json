@@ -1,0 +1,69 @@
+{
+  "slug": "project-customer-insights",
+  "title": "Customer & Competitive Insights: $200M return-policy impact & marketplace strategy | Nitish Prasad",
+  "description": "How Nitish Prasad briefed SVP leadership for six consecutive quarters and advised multi-year roadmaps across six Amazon seller and vendor businesses, driving a $200M reduction in invalid-return reimbursements.",
+  "path": "/project-customer-insights",
+  "name": "Customer and Competitive Insights",
+  "heading": "Customer and Competitive Insights — marketplace product strategy",
+  "context": "Amazon · Marketplace strategy",
+  "headline": "Customer and Competitive Insights is a global Amazon product-strategy function where I briefed SVP leadership for six consecutive quarters and advised multi-year roadmaps across six seller and vendor businesses, driving a return-policy change that cut invalid-return reimbursements by $200M over two years.",
+  "tile": {
+    "line": "Briefed SVPs for six consecutive quarters, advised six global seller and vendor businesses, and drove a return-policy recommendation that cut invalid-return reimbursements $200M over two years."
+  },
+  "meta": [
+    { "label": "Role", "value": "Senior Product & Customer Insights Manager" },
+    { "label": "Timeframe", "value": "Jun 2022 – May 2025" },
+    { "label": "Scope", "value": "6 global seller & vendor businesses · NA, Europe, India, South America" },
+    { "label": "Cadence", "value": "6 consecutive quarterly SVP strategy briefings · 4 recommendations shipped" }
+  ],
+  "links": [
+    { "label": "See role and dates on résumé", "href": "resume.html#experience-title" },
+    { "label": "Next Amazon role: Seller Incentives ($1.4B portfolio)", "href": "project-seller-incentives.html" }
+  ],
+  "sections": [
+    {
+      "heading": "The problem",
+      "body": [
+        "Individual marketplace product teams optimize for their own surface—returns, account management, seller reporting, or inventory forecasting—without a cross-market view of where seller and vendor friction actually compounds. Leadership needed rigorous, privacy-compliant external and internal evidence to decide which multi-year bets belonged on VP and SVP roadmaps."
+      ]
+    },
+    {
+      "heading": "Why it mattered",
+      "body": [
+        "Policy and portal blind spots carried nine-figure balance-sheet and support costs: overly permissive return windows and gaps in return-fraud checks drove high invalid-return reimbursements, fragmented portal permissions generated avoidable support contacts, and sellers lacked native SKU-level profitability visibility."
+      ]
+    },
+    {
+      "heading": "What I did",
+      "list": [
+        "Built the privacy-attestation process with Legal and Privacy to conduct blind qualitative interviews alongside quantitative research across North America, Europe, India, and South America.",
+        "Synthesized consumer, seller, and vendor evidence into quarterly SVP briefings for six consecutive quarters, advising the product leaders who owned multi-year roadmaps across six global seller and vendor businesses.",
+        "Recommended a stricter return window paired with stronger return-fraud checks—cutting Amazon’s reimbursements to sellers for invalid returns by $200M over two years—and proposed seller-controlled return grading (launched as a paid program projected at over $100M in first-year revenue).",
+        "Identified Seller Central and Vendor Central account and user-management friction, leading to portal changes that cut support contacts 2% (~$7M a year), and surfaced reporting gaps that became a profit analytics tool used weekly by 10% of sellers.",
+        "Investigated drivers of excess and short retail vendor inventory, leading to holiday policy updates weighting vendor forecasts more heavily and increased investment in forecasting systems."
+      ],
+      "body": []
+    },
+    {
+      "heading": "What went wrong and scope limits",
+      "body": [
+        "Advising roadmaps across six businesses meant influencing without direct engineering authority: recommendations only shipped when backed by undeniable customer and financial evidence and co-owned with the roadmap PMs.",
+        "On a multi-stage Vendor Central overhaul I recommended in 2024, delivery spanned staged releases through Q3 2026 after I transitioned to Seller Fees & Incentives in May 2025—so I claim only the four completed recommendations with verified post-launch measurements."
+      ],
+      "pull": "Influence without roadmap authority only works when you hand partner PMs customer evidence sharp enough to survive SVP review."
+    }
+  ],
+  "proof": {
+    "metrics": [
+      { "value": "$200M", "label": "Invalid-return reimbursements cut", "basis": "Two-year reduction in Amazon’s reimbursements to sellers after tighter return-window and fraud-check changes" },
+      { "value": "6 businesses", "label": "Multi-year roadmaps advised", "basis": "Six consecutive quarterly SVP briefings; four strategic recommendations shipped into production" },
+      { "value": "~$7M / yr", "label": "Support-contact cost savings", "basis": "2% reduction in seller and vendor support contacts from portal account and user-management improvements" },
+      { "value": "10% WAU", "label": "Weekly seller adoption on profit tool", "basis": "Profit analytics product built from reporting gaps identified in seller research" }
+    ],
+    "media": []
+  },
+  "footerLinks": [
+    { "label": "Read the Seller Incentives case study", "href": "project-seller-incentives.html" },
+    { "label": "Read the Amplify case study", "href": "project-amplify.html" }
+  ]
+}

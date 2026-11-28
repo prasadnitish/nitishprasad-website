@@ -14,6 +14,7 @@ Nitish Prasad is a Senior Product Manager at Amazon (May 2025–present) with 14
 - https://www.nitishprasad.com/labs/eval-kit/ — Run evaluation rules against recorded product outputs in the browser or CLI.
 - https://www.nitishprasad.com/project-amplify — Amplify seller-insights tool and measured account-manager preparation time.
 - https://www.nitishprasad.com/project-seller-incentives — Amazon seller incentive ownership, the $250M allocation, the $40M High-ASP result, and the Value-Based Incentive controlled measurement.
+- https://www.nitishprasad.com/project-customer-insights — Amazon Customer & Competitive Insights product strategy: six consecutive quarterly SVP briefings, six global seller and vendor roadmaps advised, and $200M invalid-return reimbursement reduction.
 - https://www.nitishprasad.com/project-sproutroute — SproutRoute family trip planner, implementation decisions, and observed run evidence.
 - https://www.nitishprasad.com/project-sproutcrew — SproutCrew technical architecture: local Rust backend, Tauri, SQLite events, persistent project memory, provider routing, and dated release checks.
 - https://www.nitishprasad.com/project-sproutmath — Sprout Math, an offline iPhone and iPad math practice app for children ages 6–8 with a K–5 range, preparing for App Store review: what was built, testing, and privacy choices.

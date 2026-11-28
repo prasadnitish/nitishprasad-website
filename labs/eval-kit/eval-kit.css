@@ -1,0 +1,43 @@
+/* Styles for /labs/eval-kit/ — Interactive AI Eval Kit Workbench (Signal palette). */
+.eval-step-box{border:1px solid var(--ink);background:var(--paper);padding:24px;margin-bottom:20px}
+.eval-step-box.alt{background:var(--paper-2)}
+.eval-step-tag{display:inline-block;padding:3px 10px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+.eval-step-title{font-size:var(--fs-sub);font-weight:800;font-stretch:112%;letter-spacing:-.02em;margin-top:8px}
+.eval-step-help{color:var(--muted);font-size:15px;line-height:1.55;max-width:68ch;margin:8px 0 16px}
+
+.eval-scenarios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.eval-scenario-btn{display:grid;align-content:start;gap:6px;text-align:left;padding:16px 18px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;transition:background-color .15s,color .15s}
+.eval-scenario-btn strong{font-size:16px;font-weight:800;font-stretch:112%}
+.eval-scenario-btn span{font-size:14px;color:var(--muted);line-height:1.45}
+.eval-scenario-btn code{font-family:var(--mono);font-size:12px}
+.eval-scenario-btn:hover,.eval-scenario-btn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.eval-scenario-btn:hover span,.eval-scenario-btn[aria-pressed="true"] span{color:var(--stage-muted)}
+@media (max-width:720px){.eval-scenarios{grid-template-columns:minmax(0,1fr)}}
+
+.eval-gate-banner{padding:20px 24px;border:1px solid var(--ink);background:var(--paper);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+.eval-gate-banner[data-gate="blocked"]{border-left:5px solid var(--accent)}
+.eval-gate-banner[data-gate="ready"]{border-left:5px solid var(--ink)}
+.eval-gate-pill{display:inline-block;padding:4px 10px;font-family:var(--mono);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;background:var(--ink);color:var(--paper)}
+.eval-gate-banner[data-gate="blocked"] .eval-gate-pill{background:var(--accent);color:#fff}
+.eval-gate-counts{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+
+.eval-cards{display:grid;gap:16px}
+.eval-card{border:1px solid var(--ink);background:var(--paper);padding:20px 24px}
+.eval-card[data-status="fail"]{border-left:4px solid var(--accent)}
+.eval-card[data-status="review"],.eval-card[data-status="incomplete"]{border-left:4px solid #b45309}
+.eval-card[data-status="pass"]{border-left:4px solid var(--ink)}
+.eval-card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.eval-card-head h3{font-size:18px;font-weight:800;font-stretch:112%}
+.eval-status-badge{padding:3px 9px;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;border:1px solid var(--ink);background:var(--paper-2)}
+.eval-card[data-status="fail"] .eval-status-badge{background:var(--accent);border-color:var(--accent);color:#fff}
+.eval-card[data-status="pass"] .eval-status-badge{background:var(--ink);color:var(--paper)}
+.eval-io-grid{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.eval-io-box{padding:12px;background:var(--paper-2);border:1px solid var(--rule);font-family:var(--mono);font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}
+.eval-io-box b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+@media (max-width:640px){.eval-io-grid{grid-template-columns:minmax(0,1fr)}}
+.eval-evidence{margin-top:12px;font-size:14.5px;line-height:1.55}
+.eval-review-box{margin-top:16px;padding:16px;background:var(--paper-2);border:1px dashed var(--ink)}
+.eval-review-box p{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.eval-review-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.eval-review-actions button{min-height:40px;padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:13px;font-weight:700;cursor:pointer}
+.eval-review-actions button[value="fail"]{background:var(--paper);color:var(--ink)}

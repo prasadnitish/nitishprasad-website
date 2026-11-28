@@ -16,7 +16,7 @@ const load = (name) => JSON.parse(readFileSync(join(root, "content", `${name}.js
 const version = (file) => createHash("sha256").update(readFileSync(join(root, file))).digest("hex").slice(0, 10);
 
 const content = Object.fromEntries(
-  ["collections", "home", "resume", "amplify", "sproutroute", "sproutmath", "sproutcrew", "seller-incentives", "about", "ai-os"].map((name) => [name, load(name)]),
+  ["collections", "home", "resume", "amplify", "seller-incentives", "customer-insights", "sproutroute", "sproutmath", "sproutcrew", "about", "ai-os"].map((name) => [name, load(name)]),
 );
 const ctx = {
   exists: (src) => Boolean(src) && existsSync(join(root, src)),
@@ -24,8 +24,8 @@ const ctx = {
   editorialJsVersion: version("editorial.js"),
   cssVersion: version("site.css"),
   jsVersion: version("site.js"),
-  // Case-study order for "Case study 2 of 4" and the next-case panel.
-  caseOrder: ["amplify", "seller-incentives", "sproutroute", "sproutmath", "sproutcrew"].map((key) => ({
+  // Case-study order for "Case study X of Y" and the next-case panel.
+  caseOrder: ["amplify", "seller-incentives", "customer-insights", "sproutroute", "sproutmath", "sproutcrew"].map((key) => ({
     slug: content[key].slug, name: content[key].name, line: content[key].tile?.line || content[key].headline,
   })),
 };
@@ -55,6 +55,7 @@ const pages = {
   "project-sproutmath.html": caseStudy(content.sproutmath, ctx),
   "project-sproutcrew.html": caseStudy(content.sproutcrew, ctx),
   "project-seller-incentives.html": caseStudy(content["seller-incentives"], ctx),
+  "project-customer-insights.html": caseStudy(content["customer-insights"], ctx),
   "resume.html": resume(content.resume, ctx),
   "about.html": about(content.about, content.resume, ctx),
   "enterprise-ai-platform.html": stub(content["ai-os"], ctx),

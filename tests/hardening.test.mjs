@@ -7,7 +7,7 @@ import { home, link } from "../scripts/templates.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (path) => readFileSync(join(root, path), "utf8");
-const names = ["collections", "home", "resume", "amplify", "sproutroute", "sproutmath", "seller-incentives", "about", "ai-os"];
+const names = ["collections", "home", "resume", "amplify", "sproutroute", "sproutmath", "seller-incentives", "customer-insights", "about", "ai-os"];
 const loadContent = () => Object.fromEntries(names.map((name) => [name, JSON.parse(read(`content/${name}.json`))]));
 const ctx = { exists: () => false, cssVersion: "t", jsVersion: "t" };
 

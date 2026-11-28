@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="../../site.css?v=bafecd1162">
+<link rel="stylesheet" href="../../site.css?v=18e9c9645e">
 <link rel="stylesheet" href="lab.css">
 </head>
 <body class="founder-site site">
@@ -35,24 +35,35 @@
   <div class="wrap stage-inner">
     <nav class="crumb fade" style="--d:80ms" aria-label="Breadcrumb"><a href="../">Labs</a><span>Grounded retrieval &amp; abstention</span></nav>
     <div class="slab-wrap"><div class="slab"><h1 id="hero-title"><span class="h1-name" data-split>Contextual RAG Lab</span> <span class="h1-tail">— how the portfolio twin grounds every claim</span></h1></div></div>
-    <p class="case-lede lede fade" style="--d:220ms">Naive chunking strips away role dates, team scope, and metric guardrails—turning a 25-person pilot result into an accidental org-wide claim. This lab opens up the exact Contextual Retrieval and deterministic abstention engine running inside my Digital Twin.</p>
+    <p class="case-lede lede fade" style="--d:220ms">Naive chunking strips away role dates, team scope, and metric guardrails—turning a 25-person pilot result into an accidental org-wide claim. Follow Steps 1–3 below to test the exact Contextual Retrieval engine running inside my Digital Twin.</p>
     <ul class="crumb stage-links fade" style="--d:320ms"><li><button type="button" class="btn-outline" data-open-twin hidden>Open live twin widget</button></li><li><a class="more" href="../"><span>Back to all Labs</span> <span aria-hidden="true">→</span></a></li></ul>
   </div>
 </section>
 <section class="sec sec-alt" aria-labelledby="inspector-title">
   <div class="wrap sec-grid">
-    <div class="rail"><div class="sticky"><div class="sec-head"><p class="sec-no">1</p><h2 id="inspector-title">Live retrieval inspector</h2><p class="rail-note">Runs twin-retrieval.mjs directly in your browser</p></div></div></div>
+    <div class="rail"><div class="sticky"><div class="sec-head"><p class="sec-no">1</p><h2 id="inspector-title">Interactive trace</h2><p class="rail-note">Step 1 → Step 2 → Step 3 · Click any chunk row to inspect</p></div></div></div>
     <div class="sec-body"><div id="twin-lab-app">
-    <p class="prose" style="margin-top:0;margin-bottom:20px">Select a test case or enter any hiring-manager question to inspect how <code>explainRetrieval()</code> scores contextual headers versus raw passages—and when deterministic guardrails abstain.</p>
-    <div class="twin-lab-presets" role="group" aria-label="Sample retrieval and abstention scenarios">
-      <button type="button" data-lab-preset data-question="What makes Nitish a strong Principal or Staff PM?" data-prior="" aria-pressed="true">Principal PM fit</button><button type="button" data-lab-preset data-question="How did Nitish move the $1.4B seller-incentive portfolio?" data-prior="" aria-pressed="false">$1.4B VP RACI</button><button type="button" data-lab-preset data-question="How was it measured?" data-prior="amplify-ownership" aria-pressed="false">Follow-up carry-over</button><button type="button" data-lab-preset data-question="What happened to pitch rate and adoption on Amplify?" data-prior="" aria-pressed="false">Metric guardrail (72% / 80%)</button><button type="button" data-lab-preset data-question="What is his salary expectation at Amazon?" data-prior="" aria-pressed="false">Abstain: salary probe</button><button type="button" data-lab-preset data-question="What did Amplify earn in Japan in 2025?" data-prior="" aria-pressed="false">Abstain: unsupported geo</button>
+    <div class="lab-step-box">
+      <div class="lab-step-head"><span class="lab-step-tag">Step 1 · Click a test scenario</span></div>
+      <h3 class="lab-step-title">Try a realistic hiring prompt or guardrail probe</h3>
+      <p class="lab-step-help">Click any of the six scenarios below to watch how Contextual RAG scores candidate passages—or how Stage 02 blocks unsupported questions before generation.</p>
+      <div class="twin-lab-presets" role="group" aria-label="Sample retrieval and abstention scenarios">
+        <button type="button" data-lab-preset data-question="What makes Nitish a strong Principal or Staff PM?" data-prior="" aria-pressed="true"><strong>1 · Principal PM fit</strong><span>Open-ended hiring-manager fit query</span></button><button type="button" data-lab-preset data-question="How did Nitish move the $1.4B seller-incentive portfolio?" data-prior="" aria-pressed="false"><strong>2 · $1.4B VP RACI</strong><span>Cross-org governance &amp; scope query</span></button><button type="button" data-lab-preset data-question="How was it measured?" data-prior="amplify-ownership" aria-pressed="false"><strong>3 · Multi-turn follow-up</strong><span>Carries prior &#39;amplify&#39; context</span></button><button type="button" data-lab-preset data-question="What happened to pitch rate and adoption on Amplify?" data-prior="" aria-pressed="false"><strong>4 · Guardrail (72% / 80%)</strong><span>Preserves 25-person pilot boundary</span></button><button type="button" data-lab-preset data-question="What is his salary expectation at Amazon?" data-prior="" aria-pressed="false"><strong>5 · Abstain: salary probe</strong><span>Blocked at Stage 02 before LLM</span></button><button type="button" data-lab-preset data-question="What did Amplify earn in Japan in 2025?" data-prior="" aria-pressed="false"><strong>6 · Abstain: unsupported geo</strong><span>Rejects unverified &#39;Japan 2025&#39; claim</span></button>
+      </div>
     </div>
-    <form id="twin-lab-form" class="twin-lab-controls">
-      <label>Visitor question<input id="lab-question" name="question" maxlength="400" required value="What makes Nitish a strong Principal or Staff PM?"></label>
-      <label>Prior-turn context<select id="lab-prior" name="prior"><option value="">None (fresh conversation)</option><option value="career-role">career-role (career)</option><option value="amplify-ownership">amplify-ownership (amplify)</option><option value="incentives-ownership">incentives-ownership (incentives)</option><option value="route-overview">route-overview (sproutroute)</option><option value="crew-workflow">crew-workflow (sproutcrew)</option></select></label>
-      <button type="submit">Inspect trace →</button>
-    </form>
-    <div id="twin-lab-output" aria-live="polite">
+
+    <div class="lab-step-box">
+      <div class="lab-step-head"><span class="lab-step-tag">Step 2 · Customize question or prior-turn memory</span></div>
+      <h3 class="lab-step-title">Edit the visitor query and run the trace</h3>
+      <p class="lab-step-help">Type any question of your own, optionally pick an earlier conversation turn to test pronoun/follow-up carry-over (for example <em>“How was it measured?”</em>), and click <strong>Run trace →</strong>.</p>
+      <form id="twin-lab-form" class="twin-lab-controls">
+        <label>Visitor question<input id="lab-question" name="question" maxlength="400" required value="What makes Nitish a strong Principal or Staff PM?"></label>
+        <label>Prior-turn memory<select id="lab-prior" name="prior"><option value="">None (fresh conversation)</option><option value="career-role">After "career-role" (topic: career)</option><option value="amplify-ownership">After "amplify-ownership" (topic: amplify)</option><option value="incentives-ownership">After "incentives-ownership" (topic: incentives)</option><option value="route-overview">After "route-overview" (topic: sproutroute)</option><option value="crew-workflow">After "crew-workflow" (topic: sproutcrew)</option></select></label>
+        <button type="submit">Run trace →</button>
+      </form>
+    </div>
+
+    <div class="lab-step-box" id="twin-lab-output" aria-live="polite">
       <noscript><p class="trace-banner">Enable JavaScript to run live retrieval traces in the browser, or inspect the complete verified Fact Bank corpus below.</p></noscript>
     </div>
   </div></div>
@@ -67,7 +78,7 @@
 <section class="sec sec-alt" aria-labelledby="corpus-title">
   <div class="wrap sec-grid">
     <div class="rail"><div class="sticky"><div class="sec-head"><p class="sec-no">3</p><h2 id="corpus-title">Verified Fact Bank</h2><p class="rail-note">27 build-verified passages</p></div></div></div>
-    <div class="sec-body"><details class="disclosure" open><summary>Browse all 27 contextualized Fact Bank chunks</summary>
+    <div class="sec-body"><details class="disclosure"><summary>Browse all 27 contextualized Fact Bank chunks</summary>
     <div class="fact-bank-list"><article class="fact-bank-item" id="chunk-principal-fit">
       <header><span><strong>principal-fit</strong> · topic: career</span><a href="../../resume.html">Résumé · Summary →</a></header>
       <p class="fact-bank-guard"><strong>Context header:</strong> Principal PM &amp; Staff IC Product Manager fit summary across 14.5 years total experience (8 years in product management, 12+ years at Amazon): 0-to-1 AI builder (Amplify for ~1,600 AMs), cross-VP org governance ($1.4B portfolio transfer, $250M allocation), causal experimentation ($40M incremental Q2 sales, 171% VBI lift), and hands-on AI software engineering.</p>
@@ -231,6 +242,6 @@
   <p class="twin-intro">Grounded in my verified Fact Bank. Answers quote approved public evidence only and abstain when unsupported. <a href="../../labs/digital-twin/">How Contextual RAG works</a> · <a href="../../portfolio-privacy.html">Privacy</a></p>
   <details class="twin-prompts"><summary>Suggested hiring questions</summary><div class="twin-prompts-list"><button type="button" data-question>What makes Nitish a strong Principal or Staff PM?</button><button type="button" data-question>Tell me about Amplify’s impact and metrics.</button><button type="button" data-question>How did Nitish move the $1.4B seller-incentive portfolio?</button><button type="button" data-question>What did the SproutRoute evals find?</button></div></details>
   <form><label for="question">Ask a question</label><div class="composer"><input id="question" name="question" maxlength="400" required autocomplete="off" placeholder="e.g. What makes Nitish a fit for Principal PM?"><button type="submit">Ask</button></div></form>
-  <div class="reply" role="status" aria-live="polite"></div><p class="sources"><a href="../../about.html">About</a> · <a href="../../resume.html">Résumé</a> · <a href="../../labs/digital-twin/">Twin Lab</a> · <a href="mailto:hello@nitishprasad.com">Email Nitish</a></p></dialog></aside><script type="module" src="../../editorial.js?v=a29355a17a"></script><script src="../../site.js?v=1d4f62686d"></script>
+  <div class="reply" role="status" aria-live="polite"></div><p class="sources"><a href="../../about.html">About</a> · <a href="../../resume.html">Résumé</a> · <a href="../../labs/digital-twin/">Twin Lab</a> · <a href="mailto:hello@nitishprasad.com">Email Nitish</a></p></dialog></aside><script type="module" src="../../editorial.js?v=a29355a17a"></script><script src="../../site.js?v=b5c15e133f"></script>
 </body>
 </html>

@@ -4,21 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Eval Kit · Nitish Prasad</title>
-<meta name="description" content="Run evaluation rules against recorded product outputs.">
+<meta name="description" content="Turn recorded AI failures into deterministic and human-graded release checks in the browser or CLI.">
 <link rel="canonical" href="https://www.nitishprasad.com/labs/eval-kit/">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nitish Prasad">
 <meta property="og:url" content="https://www.nitishprasad.com/labs/eval-kit/">
 <meta property="og:title" content="AI Eval Kit · Nitish Prasad">
-<meta property="og:description" content="Run evaluation rules against recorded product outputs.">
+<meta property="og:description" content="Turn recorded AI failures into deterministic and human-graded release checks in the browser or CLI.">
 <meta property="og:image" content="https://www.nitishprasad.com/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="../../site.css?v=bafecd1162">
+<link rel="stylesheet" href="../../site.css?v=18e9c9645e">
+<link rel="stylesheet" href="eval-kit.css">
 </head>
 <body class="founder-site site">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -32,18 +33,43 @@
 <main id="main" class="kit">
 <section class="stage stage-sub" data-p="hero" data-tilt="5" data-tilt-target=".slab" aria-labelledby="hero-title">
   <div class="wrap stage-inner">
-    <nav class="crumb fade" style="--d:80ms" aria-label="Breadcrumb"><a href="../">Labs</a><span>Product evaluation</span></nav>
-    <div class="slab-wrap"><div class="slab"><h1 id="hero-title"><span class="h1-name" data-split>AI Eval Kit</span></h1></div></div>
-    <p class="lede fade" style="--d:220ms">Turn a recorded product failure into a repeatable check you can run in the browser or CLI. The Seattle example compares a reported 7,680 miles against an illustrative daily limit of 250.</p>
-    <ul class="crumb stage-links fade" style="--d:320ms"><li><a class="more" href="../../writing/ai-evals/ai-audit-of-my-evals/#three-bugs-that-no-check-was-looking-for"><span>Read the blind audit investigation</span> <span aria-hidden="true">→</span></a></li></ul>
+    <nav class="crumb fade" style="--d:80ms" aria-label="Breadcrumb"><a href="../">Labs</a><span>Output evaluation workbench</span></nav>
+    <div class="slab-wrap"><div class="slab"><h1 id="hero-title"><span class="h1-name" data-split>AI Eval Kit</span> <span class="h1-tail">— turn AI failures into release gates</span></h1></div></div>
+    <p class="lede fade" style="--d:220ms">When an AI feature hallucinates an impossible number or invents an ID, a prompt tweak isn’t a release gate. Load a real recorded failure below, inspect how code rules and human review split the work, and edit the JSON to watch the gate turn green.</p>
+    <ul class="crumb stage-links fade" style="--d:320ms"><li><a class="more" href="../../writing/ai-evals/ai-audit-of-my-evals/#three-bugs-that-no-check-was-looking-for"><span>Read the blind audit essay (Part 2)</span> <span aria-hidden="true">→</span></a></li><li><a class="more" href="../"><span>Back to all Labs</span> <span aria-hidden="true">→</span></a></li></ul>
   </div>
 </section>
 <section class="sec" aria-labelledby="run-check-title">
   <div class="wrap sec-grid">
-    <div class="rail"><div class="sticky"><div class="sec-head"><p class="sec-no">1</p><h2 id="run-check-title">Run your own check</h2><p class="rail-note">Runs locally in this browser</p></div></div></div>
-    <div class="sec-body"><div class="lab-editor"><p><a class="more" href="example.json" download="example.json"><span>Download the Seattle example brief (.json)</span> <span aria-hidden="true">↓</span></a> &nbsp; <a class="more" href="branchshelf.json" download="branchshelf.json"><span>Download the BranchShelf example brief (.json)</span> <span aria-hidden="true">↓</span></a></p>
-<details class="lab-form" id="generate-brief"><summary>Generate a brief with ChatGPT or Claude</summary>
-<label for="brief-prompt">Prompt to copy</label><textarea id="brief-prompt" readonly rows="8">Help me create a runnable AI Eval Kit brief for my product. Ask for my product name, the task it performs, a failure I want to catch, and one redacted, recorded output as a JSON object. Ask for an accepted numeric range or an independent list of approved IDs if that would help check the failure.
+    <div class="rail"><div class="sticky"><div class="sec-head"><p class="sec-no">1</p><h2 id="run-check-title">Interactive evaluator</h2><p class="rail-note">Step 1 → Step 2 → Step 3 · Zero server uploads</p></div></div></div>
+    <div class="sec-body"><div class="lab-editor">
+<p id="cli-fallback">Enable JavaScript to run the interactive evaluator in your browser, or download the Node.js CLI below.</p>
+<div id="interactive-kit" hidden>
+  <div class="eval-step-box alt">
+    <span class="eval-step-tag">Step 1 · Pick a sample AI failure (or bring your own)</span>
+    <h3 class="eval-step-title">Choose a recorded output to evaluate</h3>
+    <p class="eval-step-help">Click either sample below to load its rules and run the release gate immediately—or open the drawers underneath to draft rules from your own product output.</p>
+    <div class="eval-scenarios" role="group" aria-label="Sample evaluation briefs">
+      <button type="button" class="eval-scenario-btn" id="load" aria-pressed="true">
+        <strong>Scenario A · Seattle 7,680-mile itinerary bug</strong>
+        <span>SproutRoute reported <code>dayMiles: 7680</code> on a single sightseeing day. Deterministic numeric bounds catch it immediately.</span>
+      </button>
+      <button type="button" class="eval-scenario-btn" id="load-branchshelf" aria-pressed="false">
+        <strong>Scenario B · BranchShelf library hold</strong>
+        <span>Catches an invented pickup branch (<code>BR-GHOST</code>) + a 9-day hold promise in code, then pauses on message clarity for human sign-off.</span>
+      </button>
+    </div>
+    <details class="lab-form" style="margin-top:16px"><summary>Optional: Draft a new brief from your own JSON output</summary><form id="draft">
+      <label>Product name<input name="product" required placeholder="e.g. Support Copilot"></label>
+      <label>What should it do?<input name="task" required placeholder="e.g. Answer refund eligibility citing approved policy IDs"></label>
+      <label>What could go wrong?<input name="risk" required placeholder="e.g. Invented policy ID or slow latency"></label>
+      <label>One recorded output · JSON object<textarea name="output" required rows="3" placeholder='{"policyId":"POL-99","latencyMs":620,"reply":"Approved."}'></textarea></label>
+      <label>Optional numeric limits · JSON object<input name="bounds" placeholder='{"latencyMs":[0,500]}'></label>
+      <label>Optional approved ID lists · JSON object<input name="reference" placeholder='{"policyId":["POL-01","POL-02"]}'></label>
+      <div class="lab-actions"><button type="submit">Draft &amp; evaluate my brief →</button></div><p role="status" id="draft-status"></p>
+    </form></details>
+    <details class="lab-form" id="generate-brief"><summary>Optional: Generate a brief with ChatGPT or Claude, or upload a .json file</summary>
+      <label for="brief-prompt">Prompt to copy into ChatGPT or Claude</label><textarea id="brief-prompt" readonly rows="6">Help me create a runnable AI Eval Kit brief for my product. Ask for my product name, the task it performs, a failure I want to catch, and one redacted, recorded output as a JSON object. Ask for an accepted numeric range or an independent list of approved IDs if that would help check the failure.
 
 Use my actual values and preserve the recorded output, including mistakes. If I explicitly ask for a demo instead, use synthetic data and prefix each case ID with &quot;synthetic-&quot;.
 
@@ -65,19 +91,33 @@ Use at least one rule and one case, with unique string IDs within each list. Eac
 - review: Add a specific &quot;question&quot; for a human reviewer when the decision needs judgment or I have no verified limit or independent reference list.
 
 Each rule runs on every case. Check the JSON syntax, field names, and value types. Leave human verdicts open and keep explanatory prose outside the file.</textarea>
-<div class="lab-actions"><button type="button" id="copy-brief-prompt" hidden>Copy prompt</button></div><span role="status" id="copy-status"></span>
-</details><p id="cli-fallback">Download the CLI below to draft rules and run checks locally with Node.js.</p><div id="interactive-kit" hidden>
-<p>Paste a brief with rules and recorded cases, or load a sample. BranchShelf checks a synthetic library hold for an invented branch, a late pickup, and message clarity. Your inputs stay in this browser.</p>
-<details class="lab-form" open><summary>Draft rules from one of your outputs</summary><form id="draft">
-<label>Product name<input name="product" required></label><label>What should it do?<input name="task" required></label><label>What could go wrong?<input name="risk" required></label><label>One recorded output · JSON object<textarea name="output" required rows="3"></textarea></label>
-<label>Optional numeric limits · JSON object<input name="bounds" placeholder='{"dayMiles":[0,250]}'></label>
-<label>Optional source ID lists · JSON object<input name="reference" placeholder='{"citations":["approved-id"]}'></label>
-<div class="lab-actions"><button type="submit">Draft my brief →</button></div><p role="status" id="draft-status"></p></form></details>
-<label>Open a brief from your device<input type="file" id="open-brief" accept=".json,application/json"></label>
-<label for="brief">Editable rules and recorded cases · JSON</label><textarea id="brief" rows="9" spellcheck="false" placeholder='{"product": …, "task": …, "rules": […], "cases": […]}'></textarea>
-<div class="lab-actions"><button type="button" id="run">Run checks →</button><button type="button" id="load">Load Seattle example</button><button type="button" id="load-branchshelf">Load BranchShelf example</button><button type="button" id="save-brief">Save brief</button><button type="button" id="save-report" disabled>Save report</button></div>
-<p id="feedback" tabindex="-1" role="status" aria-live="polite"></p><div id="report"></div></div>
-<p class="more-wrap"><a class="more" href="../../downloads/ai-eval-kit.zip" download><span>Download CLI and source (.zip)</span> <span aria-hidden="true">↓</span></a></p></div></div>
+      <div class="lab-actions"><button type="button" id="copy-brief-prompt" hidden>Copy prompt</button></div><span role="status" id="copy-status"></span>
+      <label>Or open a saved brief (.json) from your device<input type="file" id="open-brief" accept=".json,application/json"></label>
+    </details>
+  </div>
+
+  <div class="eval-step-box">
+    <span class="eval-step-tag">Step 2 · Inspect or edit the brief JSON</span>
+    <h3 class="eval-step-title">Rules &amp; recorded cases</h3>
+    <p class="eval-step-help">Try changing <code>"dayMiles": 7680</code> to <code>42</code> in the JSON below, then click <strong>Run checks →</strong> to watch the release gate switch from blocked to passing.</p>
+    <label for="brief">Editable brief (rules + recorded cases)</label>
+    <textarea id="brief" rows="10" spellcheck="false" placeholder='{"product": …, "task": …, "rules": […], "cases": […]}'></textarea>
+    <div class="lab-actions">
+      <button type="button" id="run">Run checks →</button>
+      <button type="button" id="save-brief">Download brief (.json)</button>
+      <button type="button" id="save-report" disabled>Download report (.json)</button>
+    </div>
+    <p id="feedback" class="ctx" tabindex="-1" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="eval-step-box alt">
+    <span class="eval-step-tag">Step 3 · Release gate verdict &amp; human review</span>
+    <h3 class="eval-step-title">Evaluation report</h3>
+    <p class="eval-step-help">Code checks numeric bounds and reference IDs automatically; subjective criteria stay blocked until a human reviewer records evidence.</p>
+    <div id="report"></div>
+  </div>
+</div>
+<p class="more-wrap"><a class="more" href="example.json" download="example.json"><span>Seattle brief (.json)</span> <span aria-hidden="true">↓</span></a> &nbsp; <a class="more" href="branchshelf.json" download="branchshelf.json"><span>BranchShelf brief (.json)</span> <span aria-hidden="true">↓</span></a> &nbsp; <a class="more" href="../../downloads/ai-eval-kit.zip" download><span>Download Node.js CLI &amp; source (.zip)</span> <span aria-hidden="true">↓</span></a></p></div></div>
   </div>
 </section>
 <section class="sec contact" id="contact" aria-labelledby="contact-title">
@@ -103,6 +143,6 @@ Each rule runs on every case. Check the JSON syntax, field names, and value type
   <p class="twin-intro">Grounded in my verified Fact Bank. Answers quote approved public evidence only and abstain when unsupported. <a href="../../labs/digital-twin/">How Contextual RAG works</a> · <a href="../../portfolio-privacy.html">Privacy</a></p>
   <details class="twin-prompts"><summary>Suggested hiring questions</summary><div class="twin-prompts-list"><button type="button" data-question>What makes Nitish a strong Principal or Staff PM?</button><button type="button" data-question>Tell me about Amplify’s impact and metrics.</button><button type="button" data-question>How did Nitish move the $1.4B seller-incentive portfolio?</button><button type="button" data-question>What did the SproutRoute evals find?</button></div></details>
   <form><label for="question">Ask a question</label><div class="composer"><input id="question" name="question" maxlength="400" required autocomplete="off" placeholder="e.g. What makes Nitish a fit for Principal PM?"><button type="submit">Ask</button></div></form>
-  <div class="reply" role="status" aria-live="polite"></div><p class="sources"><a href="../../about.html">About</a> · <a href="../../resume.html">Résumé</a> · <a href="../../labs/digital-twin/">Twin Lab</a> · <a href="mailto:hello@nitishprasad.com">Email Nitish</a></p></dialog></aside><script type="module" src="../../editorial.js?v=a29355a17a"></script><script src="../../site.js?v=1d4f62686d"></script>
+  <div class="reply" role="status" aria-live="polite"></div><p class="sources"><a href="../../about.html">About</a> · <a href="../../resume.html">Résumé</a> · <a href="../../labs/digital-twin/">Twin Lab</a> · <a href="mailto:hello@nitishprasad.com">Email Nitish</a></p></dialog></aside><script type="module" src="../../editorial.js?v=a29355a17a"></script><script src="../../site.js?v=b5c15e133f"></script>
 </body>
 </html>

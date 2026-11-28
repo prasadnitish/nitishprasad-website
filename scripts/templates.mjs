@@ -68,11 +68,11 @@ function media(item, ctx) {
 const secHead = (no, id, title, note = "") =>
   `<div class="sec-head"><p class="sec-no">${no}</p><h2 id="${id}">${esc(title)}</h2>${note ? `<p class="rail-note">${esc(note)}</p>` : ""}</div>`;
 
-// A numbered section: left rail with number + title, content in columns 4-12.
-export const section = (no, id, title, body, { cls = "", sticky = false, note = "", attrs = "" } = {}) =>
+// A numbered section: left rail with number + title (+ optional railExtra jump list / toggle), content in columns 4-12.
+export const section = (no, id, title, body, { cls = "", sticky = false, note = "", attrs = "", railExtra = "" } = {}) =>
   `<section class="sec${cls ? ` ${cls}` : ""}"${attrs} aria-labelledby="${id}">
   <div class="wrap sec-grid">
-    <div class="rail">${sticky ? `<div class="sticky">${secHead(no, id, title, note)}</div>` : secHead(no, id, title, note)}</div>
+    <div class="rail">${sticky ? `<div class="sticky">${secHead(no, id, title, note)}${railExtra}</div>` : `${secHead(no, id, title, note)}${railExtra}`}</div>
     <div class="sec-body">${body}</div>
   </div>
 </section>`;
@@ -167,6 +167,7 @@ ${includeTwin ? `${renderTwin(root)}<script type="module" src="${root}editorial.
 export function home(c, ctx) {
   const { home: h, resume: r } = c;
   const cert = (r.certifications || [])[0];
+  const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
   const stats = join(h.stats.items, (s, i) =>
     `<li class="stat" data-r="flip" style="--i:${i}"><p class="stat-v" data-odo>${esc(s.value)}</p><div class="stat-d"><p class="stat-l">${esc(s.label)}</p><p class="stat-b">${esc(s.basis)}</p></div></li>`);
   const sheets = join(h.work, (w, i) => `<article class="sheet" id="${esc(w.id)}" data-p="sheet" style="--k:${i}" aria-labelledby="case-${esc(w.id)}">
@@ -183,18 +184,35 @@ export function home(c, ctx) {
           </div>
         </div>
       </article>`);
-  const builds = [...h.builder.items, ...(cert ? [{ name: cert.name, line: `Issued by ${cert.issuer}.`, badge: cert }] : [])];
-  const builder = join(builds, (b, i) => `<article class="bld" data-r="flip" style="--i:${i}">
+  const workRail = `<ol class="toc">${join(h.work, (w, i) => `<li><a href="#${esc(w.id)}"><span>2.${i + 1}</span>${esc(w.title)}</a></li>`)}</ol><button type="button" class="view-toggle" data-toggle-sheets="home-work-sheets" aria-pressed="false" hidden>Expand all at once</button>`;
+
+  const builderSheets = join(h.builder.items, (b, i) => {
+    const bid = `build-${slugify(b.name)}`;
+    return `<article class="sheet" id="${esc(bid)}" data-p="sheet" style="--k:${i}" aria-labelledby="bld-${esc(bid)}">
+        <div class="sheet-top"><span>3.${i + 1}</span><span>${esc(b.status || "Independent software")}</span></div>
+        <div class="sheet-cols">
+          <div>
+            <h3 id="bld-${esc(bid)}">${b.link ? `<a href="${esc(safeHref(b.link.href))}">${esc(b.name)}</a>` : esc(b.name)}</h3>
+            <p class="sheet-copy">${esc(b.line)}</p>
+            ${b.link ? `<p class="more-wrap">${more(b.link)}</p>` : ""}
+          </div>
+          <div>
+            <p class="note">${esc(b.status || "")}</p>
+          </div>
+        </div>
+      </article>`;
+  });
+  const certBlock = cert
+    ? `<article class="bld" style="margin-top:40px;border-top:1px solid var(--rule);padding-top:32px" data-r="flip">
         <div>
-          <p class="idx">3.${i + 1}</p>
-          <h3>${esc(b.name)}</h3>${b.badge && ctx.exists(b.badge.logo) ? `\n          <img src="${esc(b.badge.logo)}" alt="${esc(b.badge.alt)}" width="120" height="120" data-r="coin">` : ""}
+          <p class="idx">3.${h.builder.items.length + 1} · Credential</p>
+          <h3>${esc(cert.name)}</h3>${ctx.exists(cert.logo) ? `\n          <img src="${esc(cert.logo)}" alt="${esc(cert.alt)}" width="120" height="120" data-r="coin">` : ""}
         </div>
-        <div class="bld-r">
-          <p>${esc(b.line)}</p>
-          ${b.status ? `<p class="ctx">${esc(b.status)}</p>` : ""}
-          ${b.link ? `<p class="more-wrap">${more(b.link)}</p>` : ""}
-        </div>
-      </article>`);
+        <div class="bld-r"><p>Issued by ${esc(cert.issuer)}.</p></div>
+      </article>`
+    : "";
+  const builderRail = `<ol class="toc">${join(h.builder.items, (b, i) => `<li><a href="#build-${esc(slugify(b.name))}"><span>3.${i + 1}</span>${esc(b.name)}</a></li>`)}</ol><button type="button" class="view-toggle" data-toggle-sheets="home-builder-sheets" aria-pressed="false" hidden>Expand all at once</button>`;
+
   const xp = join(r.roles, (role, i) =>
     `<li class="tl-row" data-r="flip" style="--i:${i % 3}"><p class="tl-dt">${esc(role.dates)}</p><div><p class="tl-role">${esc(role.ledgerRole)}</p><p class="tl-org">${esc(role.org)}</p></div><p>${esc(role.ledgerResult)}</p></li>`);
 
@@ -211,8 +229,8 @@ export function home(c, ctx) {
   const main = `<main id="main">
 ${hero}
 ${section(1, "stats-title", h.stats.heading, `<ul>${stats}</ul>`)}
-${section(2, "work-title", "Case studies", `<div class="sheets home-sheets">${sheets}</div>`, { cls: "sec-alt", sticky: true, attrs: ' id="work"' })}
-${section(3, "builder-title", "Builder", builder, { sticky: true, note: h.builder.intro, attrs: ' id="builder"' })}
+${section(2, "work-title", "Case studies", `<div class="sheets" id="home-work-sheets">${sheets}</div>`, { cls: "sec-alt", sticky: true, note: `${h.work.length} Amazon case studies`, attrs: ' id="work"', railExtra: workRail })}
+${section(3, "builder-title", "Builder", `<div class="sheets" id="home-builder-sheets">${builderSheets}</div>${certBlock}`, { sticky: true, note: h.builder.intro, attrs: ' id="builder"', railExtra: builderRail })}
 ${section(4, "experience-title", "Experience", `<ol class="tl" data-p="tl">${xp}</ol>
       <p class="more-wrap">${more({ label: "Read the full résumé", href: "resume.html" })}</p>`, { cls: "sec-dark", attrs: ' id="experience"' })}
 ${contactSection(5)}

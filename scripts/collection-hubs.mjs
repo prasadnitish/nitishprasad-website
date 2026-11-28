@@ -33,7 +33,7 @@ export function hub(group, ctx) {
       ? `<div class="hub-media">${productMedia[item.name]}</div>`
       : "";
 
-    return `<article class="sheet" id="${esc(id)}" data-r="flip" style="--i:${i}" aria-labelledby="hub-${esc(id)}">
+    return `<article class="sheet" id="${esc(id)}" data-p="sheet" style="--k:${i}" aria-labelledby="hub-${esc(id)}">
       <div class="sheet-top"><span>1.${i + 1}</span><span>${esc(item.context)}</span></div>
       ${mediaBlock}
       <div class="sheet-cols">
@@ -49,6 +49,11 @@ export function hub(group, ctx) {
     </article>`;
   }).join("");
 
+  const railNav = `<ol class="toc">${group.entries.map((item, i) => {
+    const id = item.id || slugify(item.name);
+    return `<li><a href="#${esc(id)}"><span>1.${i + 1}</span>${esc(item.name)}</a></li>`;
+  }).join("")}</ol><button type="button" class="view-toggle" data-toggle-sheets="hub-sheets" aria-pressed="false" hidden>Expand all at once</button>`;
+
   const hero = stage({
     crumb: `<p class="crumb fade" style="--d:80ms"><span>${esc(group.label)}</span><span>${group.entries.length} ${isBuild ? "shipped products" : "initiatives"}</span></p>`,
     title: `<span class="h1-name" data-split>${esc(group.title)}</span>`,
@@ -57,7 +62,7 @@ export function hub(group, ctx) {
 
   const main = `<main id="main" class="hub">
 ${hero}
-${section(1, "hub-items-title", isBuild ? "Shipped products" : "Selected initiatives", `<div class="sheets">${cards}</div>`, { cls: "sec-alt", sticky: true, note: isBuild ? "Designed, built, and operated independently" : "Amazon · 2014–Present" })}
+${section(1, "hub-items-title", isBuild ? "Shipped products" : "Selected initiatives", `<div class="sheets" id="hub-sheets">${cards}</div>`, { cls: "sec-alt", sticky: true, note: isBuild ? "Designed, built, and operated independently" : "Amazon · 2014–Present", railExtra: railNav })}
 ${contactSection(2, { root: "../" })}
 </main>`;
 

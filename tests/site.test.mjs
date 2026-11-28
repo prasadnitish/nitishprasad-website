@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (path) => readFileSync(join(root, path), "utf8");
 const text = (html) => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 const topHtml = readdirSync(root).filter((name) => name.endsWith(".html"));
-const built = ["index.html", "project-amplify.html", "project-sproutroute.html", "project-sproutmath.html", "project-seller-incentives.html", "resume.html", "about.html", "enterprise-ai-platform.html"];
+const built = ["index.html", "project-amplify.html", "project-sproutroute.html", "project-sproutmath.html", "project-seller-incentives.html", "project-customer-insights.html", "resume.html", "about.html", "enterprise-ai-platform.html"];
 
 test("committed pages match content/*.json", () => {
   const result = spawnSync(process.execPath, [join(root, "scripts/build-site.mjs"), "--check"], { encoding: "utf8" });
@@ -77,6 +77,7 @@ test("project pages identify themselves in one H1 and the opening sentence", () 
     ["project-sproutroute.html", "SproutRoute"],
     ["project-sproutmath.html", "Sprout Math"],
     ["project-seller-incentives.html", "Seller Incentives"],
+    ["project-customer-insights.html", "Customer and Competitive Insights"],
     ["project-llm-gateway.html", "LLM Gateway"],
     ["project-graphrag.html", "GraphRAG Ontology Workbench"],
     ["project-agent-observability.html", "Agent Runtime Observability"],

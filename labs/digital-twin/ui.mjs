@@ -7,6 +7,7 @@ if (root) {
   const priorSelect = root.querySelector("#lab-prior");
   const output = root.querySelector("#twin-lab-output");
   const presetButtons = [...root.querySelectorAll("[data-lab-preset]")];
+  let runCount = 0;
 
   let factsCache;
   async function loadFacts() {
@@ -24,6 +25,7 @@ if (root) {
       if (v == null) continue;
       if (k === "className") node.className = v;
       else if (k === "dataset") Object.assign(node.dataset, v);
+      else if (k === "onclick") node.addEventListener("click", v);
       else node.setAttribute(k, v);
     }
     for (const child of children) {
@@ -33,76 +35,164 @@ if (root) {
     return node;
   }
 
+  function renderComparison(row, rankIndex) {
+    const chips = row.matchedTerms?.length
+      ? el(
+          "div",
+          { className: "matched-chips", "aria-label": "Matched terms in this chunk" },
+          ...row.matchedTerms.map((t) => el("span", { className: "matched-chip" }, `matched: ${t}`)),
+        )
+      : el("p", { className: "trace-tokens" }, "Matched via reviewed intent phrasing.");
+
+    const naiveCard = el(
+      "article",
+      { className: "chunk-card" },
+      el("p", { className: "chunk-kicker" }, `Inspecting Rank #${rankIndex + 1} · Without Contextual RAG`),
+      el("p", { style: "font-weight:700" }, `${row.fact.id} (raw isolated excerpt)`),
+      el("p", { className: "chunk-excerpt" }, row.fact.text),
+      el(
+        "p",
+        { className: "chunk-guardrail" },
+        `Passage-only score: ${row.passageScore.toFixed(2)} / 2.40. Without a context header, isolated prose can lose project names, dates, or cohort boundaries.`,
+      ),
+    );
+
+    const contextualCard = el(
+      "article",
+      { className: "chunk-card contextual" },
+      el("p", { className: "chunk-kicker" }, `Inspecting Rank #${rankIndex + 1} · With Contextual RAG + Guardrail`),
+      el("div", { className: "chunk-header-tag" }, `Context header (+${row.contextScore.toFixed(2)}): ${row.fact.context}`),
+      el("div", { className: "chunk-guardrail" }, `Fact Bank guardrail: ${row.fact.guardrail}`),
+      el("p", { className: "chunk-excerpt" }, row.fact.text),
+      chips,
+      el(
+        "div",
+        { style: "display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:4px" },
+        el(
+          "a",
+          { className: "more", href: `../../${row.fact.href}` },
+          el("span", {}, `Open published source: ${row.fact.label}`),
+          el("span", { "aria-hidden": "true" }, "→"),
+        ),
+        el("a", { className: "chunk-source-link", href: `#chunk-${row.fact.id}` }, "Jump to full Fact Bank entry ↓"),
+      ),
+    );
+
+    return el("div", { className: "chunk-compare", id: "active-chunk-comparison" }, naiveCard, contextualCard);
+  }
+
   async function runInspector(question, previousId = "") {
+    const currentRun = ++runCount;
     output.replaceChildren(el("p", { className: "trace-tokens" }, "Running Contextual RAG trace…"));
     try {
+      const t0 = performance.now();
       const facts = await loadFacts();
       const trace = explainRetrieval(question, previousId || null, facts);
+      const elapsed = Math.max(0.1, performance.now() - t0).toFixed(1);
       output.replaceChildren();
 
       const answered = trace.candidates.length > 0 && !trace.abstentionReason;
-      const top = trace.candidates[0];
+      let activeIndex = 0;
 
+      const stepHead = el(
+        "div",
+        { className: "lab-step-head" },
+        el("span", { className: "lab-step-tag" }, `Step 3 · Trace #${currentRun} result (${elapsed} ms)`),
+        el("span", { className: "trace-tokens" }, `${facts.length} verified Fact Bank passages evaluated`),
+      );
+      output.append(stepHead);
+
+      const top = trace.candidates[0];
       const banner = el(
         "div",
         { className: "trace-banner", dataset: { verdict: answered ? "answered" : "abstained" } },
         el(
           "div",
           {},
-          el("span", { className: "trace-badge" }, answered ? `Selected · ${top.fact.id}` : "Abstained before generation"),
+          el("span", { className: "trace-badge" }, answered ? `Winner · ${top.fact.id}` : "Abstained before generation"),
           el(
             "p",
-            { style: "margin-top:8px;font-weight:600" },
+            { style: "margin-top:8px;font-weight:700;font-size:16px" },
             answered
-              ? `Matched "${top.fact.label}" (total score ${top.totalScore.toFixed(2)}) — ready for extractive citation.`
+              ? `Top match: "${top.fact.label}" (total score ${top.totalScore.toFixed(2)}) — passed to extractive citation.`
               : trace.abstentionReason,
           ),
         ),
         el(
           "div",
           { className: "trace-tokens" },
-          `Normalized terms: [${trace.tokens.join(", ") || "none"}]`,
-          trace.followUpTopic ? ` · Prior-turn topic carried: ${trace.followUpTopic}` : "",
+          `Normalized query terms: [${trace.tokens.join(", ") || "none"}]`,
+          trace.followUpTopic ? ` · Inherited prior topic: "${trace.followUpTopic}"` : "",
         ),
       );
       output.append(banner);
 
       if (answered) {
-        const naiveCard = el(
-          "article",
-          { className: "chunk-card" },
-          el("p", { className: "chunk-kicker" }, "Without Contextual RAG (raw isolated chunk)"),
-          el("p", { className: "chunk-excerpt" }, top.fact.text),
-          el(
-            "p",
-            { className: "chunk-guardrail" },
-            `Passage-only lexical score: ${top.passageScore.toFixed(2)}. Isolated sentences often omit role dates, project names, or scope boundaries.`,
-          ),
-        );
+        const compareMount = el("div", {});
+        compareMount.append(renderComparison(trace.candidates[0], 0));
+        output.append(compareMount);
 
-        const contextualCard = el(
-          "article",
-          { className: "chunk-card contextual" },
-          el("p", { className: "chunk-kicker" }, "With Contextual RAG + Fact Bank Guardrail"),
-          el("div", { className: "chunk-header-tag" }, `Context: ${top.fact.context}`),
-          el("div", { className: "chunk-guardrail" }, `Guardrail: ${top.fact.guardrail}`),
-          el("p", { className: "chunk-excerpt" }, top.fact.text),
-          el("a", { className: "more", href: `../../${top.fact.href}` }, el("span", {}, `Source: ${top.fact.label}`), el("span", { "aria-hidden": "true" }, "→")),
+        const helper = el(
+          "div",
+          { className: "score-helper" },
+          el("h3", {}, `Candidate chunk scores (${trace.candidates.length} shortlisted)`),
+          el("p", {}, "Click any row or Chunk ID button below to inspect that chunk’s Context Header & Guardrail above."),
         );
-
-        output.append(el("div", { className: "chunk-compare" }, naiveCard, contextualCard));
+        output.append(helper);
 
         const tbody = el("tbody");
+        const updateSelection = (newIndex) => {
+          activeIndex = newIndex;
+          compareMount.replaceChildren(renderComparison(trace.candidates[activeIndex], activeIndex));
+          [...tbody.querySelectorAll("tr")].forEach((rowEl, idx) => {
+            const isSelected = idx === activeIndex;
+            rowEl.classList.toggle("inspected", isSelected);
+            const btn = rowEl.querySelector(".chunk-select-btn");
+            if (btn) {
+              btn.setAttribute("aria-pressed", String(isSelected));
+              btn.textContent = isSelected ? `✓ Inspecting: ${trace.candidates[idx].fact.id}` : `Inspect: ${trace.candidates[idx].fact.id}`;
+            }
+          });
+        };
+
         trace.candidates.forEach((row, index) => {
+          const isFirst = index === 0;
+          const selectBtn = el(
+            "button",
+            {
+              type: "button",
+              className: "chunk-select-btn",
+              "aria-pressed": String(isFirst),
+              onclick: (e) => {
+                e.stopPropagation();
+                updateSelection(index);
+              },
+            },
+            isFirst ? `✓ Inspecting: ${row.fact.id}` : `Inspect: ${row.fact.id}`,
+          );
+
+          const sourceLink = el(
+            "a",
+            {
+              className: "chunk-source-link",
+              href: `../../${row.fact.href}`,
+              onclick: (e) => e.stopPropagation(),
+            },
+            `Source: ${row.fact.label} (${row.fact.href}) ↗`,
+          );
+
           const tr = el(
             "tr",
-            { className: index === 0 ? "winner" : "" },
-            el("td", { className: "num" }, String(index + 1)),
-            el("td", {}, el("strong", {}, row.fact.id), el("div", { className: "trace-tokens" }, `${row.fact.topic} · ${row.fact.label}`)),
+            {
+              className: isFirst ? "inspected" : "",
+              onclick: () => updateSelection(index),
+            },
+            el("td", { className: "num" }, index === 0 ? "1 ★" : String(index + 1)),
+            el("td", {}, el("div", {}, selectBtn), sourceLink),
             el("td", { className: "num" }, row.questionScore.toFixed(2)),
             el("td", { className: "num" }, row.contextScore.toFixed(2)),
             el("td", { className: "num" }, row.passageScore.toFixed(2)),
-            el("td", { className: "num" }, row.totalScore.toFixed(2)),
+            el("td", { className: "num" }, el("strong", {}, row.totalScore.toFixed(2))),
           );
           tbody.append(tr);
         });
@@ -119,8 +209,8 @@ if (root) {
               el(
                 "tr",
                 {},
-                el("th", { scope: "col", className: "num" }, "#"),
-                el("th", { scope: "col" }, "Chunk ID & source"),
+                el("th", { scope: "col", className: "num" }, "Rank"),
+                el("th", { scope: "col" }, "Chunk ID & source (click to inspect)"),
                 el("th", { scope: "col", className: "num" }, "Intent"),
                 el("th", { scope: "col", className: "num" }, "Context hdr"),
                 el("th", { scope: "col", className: "num" }, "Passage"),
@@ -152,6 +242,5 @@ if (root) {
     });
   });
 
-  // Auto-run the first preset on load so visitors immediately see a live trace.
   if (presetButtons[0]) presetButtons[0].click();
 }

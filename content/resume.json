@@ -82,6 +82,9 @@
       "title": "Senior Product & Customer Insights Manager",
       "ledgerRole": "Senior Product & Customer Insights Manager",
       "ledgerResult": "Advised 6 business roadmaps · return-policy change cut invalid-return reimbursements $200M over two years",
+      "caseStudies": [
+        { "label": "Customer Insights case study", "href": "project-customer-insights.html" }
+      ],
       "bullets": [
         "Briefed SVP leadership for six consecutive quarters and advised product strategy across six global seller and vendor businesses. Four recommendations shipped, including a stricter return window and return-fraud checks that cut Amazon’s reimbursements to sellers for invalid returns by $200M over two years.",
         "Recommended Seller Central and Vendor Central portal improvements that reduced support contacts 2% (~$7M a year) and identified reporting gaps that led to a profit analytics tool used weekly by 10% of sellers."

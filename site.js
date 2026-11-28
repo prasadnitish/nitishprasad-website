@@ -61,6 +61,20 @@
     });
   });
 
+  /* ---- Stack vs. Expand all toggle on sticky .sheets sections ---- */
+  document.querySelectorAll('[data-toggle-sheets]').forEach(function (btn) {
+    var targetId = btn.getAttribute('data-toggle-sheets');
+    var container = targetId ? document.getElementById(targetId) : btn.closest('.sec-grid')?.querySelector('.sheets');
+    if (!container) return;
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      var expanded = container.classList.toggle('sheets-expanded');
+      btn.setAttribute('aria-pressed', String(expanded));
+      btn.textContent = expanded ? 'Stack cards on scroll' : 'Expand all at once';
+      window.dispatchEvent(new Event('scroll'));
+    });
+  });
+
   /* ---- header state + page progress (also without motion) ---- */
   var stage = document.querySelector('.stage');
   if (stage && 'IntersectionObserver' in window) {

@@ -30,6 +30,11 @@
 
     <section id="csv-workspace" aria-labelledby="csv-title" class="trace-panel">
       <h2 id="csv-title">Build with your CSVs</h2>
+      <div class="conversion-strip" aria-label="Three-step CSV walkthrough" style="grid-template-columns:repeat(3,1fr);margin:14px 0 18px">
+        <div class="is-done"><span>STEP 01</span><strong>Load CSVs</strong><small>Click a sample button below or upload two UTF-8 CSVs</small></div>
+        <div class="is-done"><span>STEP 02</span><strong>Approve schema</strong><small>Confirm the item → owner join columns</small></div>
+        <div class="is-done"><span>STEP 03</span><strong>Query provenance</strong><small>Ask “Who owns …” to get row-cited answers</small></div>
+      </div>
       <p>Choose UTF-8, comma-separated files with column headers, up to 2 MiB each. Each item needs one owner ID that matches a record in the owners file.</p>
       <p>Tidal Atlas sample files: <a class="text-link" href="samples/collections.csv" download>Items CSV (collections.csv)</a> · <a class="text-link" href="samples/groups.csv" download>Owners CSV (groups.csv)</a></p>
       <p>BranchShelf sample files: <a class="text-link" href="samples/branchshelf/items.csv" download>Pickup stations (items.csv)</a> · <a class="text-link" href="samples/branchshelf/owners.csv" download>Operations teams (owners.csv)</a></p>

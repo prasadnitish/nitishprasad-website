@@ -92,6 +92,28 @@
       ],
       "note": "The $40M is incremental Q2 2026 sales from the High-ASP Incentive Program (80% account adoption on the pilot team). The 171% and 41% come from a six-month Value-Based Incentive measurement against a statistically valid control group.",
       "link": "Read the Seller Incentives case study"
+    },
+    {
+      "id": "customer-insights",
+      "href": "project-customer-insights.html",
+      "context": "Amazon · Jun 2022–May 2025 · Marketplace product strategy",
+      "title": "Customer & Competitive Insights",
+      "tension": "I briefed SVP leadership for six consecutive quarters and advised multi-year roadmaps across six seller and vendor businesses—driving a return-policy change that cut invalid-return reimbursements $200M over two years.",
+      "metrics": [
+        {
+          "value": "$200M",
+          "label": "invalid-return reimbursements cut (2 yrs)"
+        },
+        {
+          "value": "6 businesses",
+          "label": "global seller & vendor roadmaps advised"
+        },
+        {
+          "value": "~$7M / yr",
+          "label": "support savings + 10% seller WAU profit tool"
+        }
+      ],
+      "link": "Read the Customer Insights case study"
     }
   ],
   "builder": {
