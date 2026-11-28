@@ -162,7 +162,7 @@ export function twinLab(facts, ctx) {
       <p>${esc(f.text)}</p>
     </article>`).join("")}</div>
   </details>
-  <p class="more-wrap"><a class="more" href="../../twin-retrieval.mjs" download><span>Download retrieval engine (twin-retrieval.mjs)</span> <span aria-hidden="true">↓</span></a> &nbsp; <a class="more" href="../../assets/editorial/twin-facts.json" download><span>Download verified index (twin-facts.json)</span> <span aria-hidden="true">↓</span></a> &nbsp; ${more({ label: "Read implementation notes", href: "../twin-starter.md" })}</p>`;
+  <p class="more-wrap"><a class="more" href="../../twin-retrieval.mjs" download><span>Download retrieval engine (twin-retrieval.mjs)</span> <span aria-hidden="true">↓</span></a> &nbsp; <a class="more" href="../../assets/editorial/twin-facts.json" download><span>Download verified index (twin-facts.json)</span> <span aria-hidden="true">↓</span></a> &nbsp; <a class="more" href="../twin-starter.md" download="twin-starter.md"><span>Download starter README (.md)</span> <span aria-hidden="true">↓</span></a></p>`;
 
   const hero = stage({
     crumb: `<nav class="crumb fade" style="--d:80ms" aria-label="Breadcrumb"><a href="../">Labs</a><span>Grounded retrieval &amp; abstention</span></nav>`,
@@ -192,7 +192,7 @@ ${contactSection(4, { root: "../../" })}
   );
 }
 
-export function labs(ctx) {
+export function labs(facts, ctx) {
   const hero = stage({
     crumb: `<p class="crumb fade" style="--d:80ms"><span>Applied AI architecture</span><span>Grounding · Evaluation · Provenance</span></p>`,
     title: `<span class="h1-name" data-split>Labs</span>`,
@@ -206,11 +206,11 @@ export function labs(ctx) {
         <div>
           <h3 id="lab-twin-h"><a href="digital-twin/">Contextual RAG Lab</a></h3>
           <p class="sheet-copy">Test how my Fact Bank attaches contextual headers and scope guardrails to every passage, scores hiring-manager paraphrases, carries multi-turn memory, and abstains before generation.</p>
-          <div class="sheet-actions">${more({ label: "Open the Contextual RAG Lab", href: "digital-twin/" })} ${more({ label: "Setup notes", href: "twin-starter.md" })}</div>
+          <div class="sheet-actions">${more({ label: "Open the Contextual RAG Lab", href: "digital-twin/" })} ${more({ label: "Safety architecture", href: "digital-twin/#architecture-title" })}</div>
         </div>
         <div>
           <ul class="metrics">
-            <li><span class="m-v">26 chunks</span><span class="m-l">Build-verified against published pages with explicit Fact Bank guardrails</span></li>
+            <li><span class="m-v">${facts.length} chunks</span><span class="m-l">Build-verified against published pages with explicit Fact Bank guardrails</span></li>
             <li><span class="m-v">0 prose</span><span class="m-l">Extractive citation contract: Llama 3.3 70B selects a verified ID or abstains</span></li>
           </ul>
         </div>
@@ -271,7 +271,7 @@ export function labs(ctx) {
     <div><p class="idx">3.1 · Reusable code</p><h3>Starter downloads</h3></div>
     <div class="bld-r">
       <p>Reuse the standalone JavaScript modules behind these labs in your own product or portfolio—zero external runtime dependencies.</p>
-      <p class="more-wrap"><a class="more" href="../twin-retrieval.mjs" download><span>Contextual RAG module (.mjs)</span> <span aria-hidden="true">↓</span></a> &nbsp; <a class="more" href="../assets/editorial/twin-facts.json" download><span>Fact Bank schema (.json)</span> <span aria-hidden="true">↓</span></a> &nbsp; <a class="more" href="../downloads/ai-eval-kit.zip" download><span>AI Eval Kit CLI (.zip)</span> <span aria-hidden="true">↓</span></a> &nbsp; ${more({ label: "Twin setup guide", href: "twin-starter.md" })}</p>
+      <p class="more-wrap"><a class="more" href="../twin-retrieval.mjs" download><span>Contextual RAG module (.mjs)</span> <span aria-hidden="true">↓</span></a> &nbsp; <a class="more" href="../assets/editorial/twin-facts.json" download><span>Fact Bank schema (.json)</span> <span aria-hidden="true">↓</span></a> &nbsp; <a class="more" href="../downloads/ai-eval-kit.zip" download><span>AI Eval Kit CLI (.zip)</span> <span aria-hidden="true">↓</span></a> &nbsp; <a class="more" href="twin-starter.md" download="twin-starter.md"><span>Twin setup guide (.md)</span> <span aria-hidden="true">↓</span></a></p>
     </div>
   </article>
   <article class="bld" id="model-routing">

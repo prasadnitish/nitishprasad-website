@@ -88,6 +88,7 @@ h1,.slab .layer{font-size:var(--fs-head);font-weight:800;font-stretch:112%;line-
 .w{display:inline-block;perspective:800px;padding-bottom:.08em;margin-bottom:-.08em}
 .wi{display:inline-block;transform-origin:50% 100%}
 .js-motion .stage .wi{animation:hinge .55s var(--ease) both;animation-delay:calc(60ms + var(--i) * 35ms)}
+.js-motion .stage-sub .wi{animation-duration:.36s;animation-delay:calc(16ms + var(--i) * 18ms)}
 @keyframes hinge{from{transform:rotateX(-70deg) translateY(.18em);opacity:0}to{transform:none;opacity:1}}
 
 .hero-row{margin-top:48px;border-top:1px solid var(--stage-rule);padding-top:24px;row-gap:32px;align-items:start}
@@ -98,7 +99,9 @@ h1,.slab .layer{font-size:var(--fs-head);font-weight:800;font-stretch:112%;line-
 .hero-sub p{font-size:var(--fs-sub);font-weight:500;line-height:1.3;letter-spacing:-.01em;max-width:680px}
 .hero-sub .cta-row{margin-top:32px}
 .js-motion .stage .fade{animation:rise .55s var(--ease) both;animation-delay:min(var(--d,240ms),420ms)}
+.js-motion .stage-sub .fade{animation:riseSub .3s var(--ease) both;animation-delay:min(var(--d,40ms),80ms)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes riseSub{from{opacity:.82;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (max-width:1023px){.proof,.hero-sub{grid-column:1 / 13}}
 
 /* subpage stage & About portrait hero */

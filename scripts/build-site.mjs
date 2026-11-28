@@ -46,7 +46,7 @@ const pages = {
   "work/index.html": hub(content.collections.find(g => g.title === "Work"), ctx),
   "build/index.html": hub(content.collections.find(g => g.title === "Build"), ctx),
   "assets/editorial/passages.json": JSON.stringify(passages) + "\n",
-  "labs/index.html": labs(ctx),
+  "labs/index.html": labs(facts, ctx),
   "labs/eval-kit/index.html": evalKit(ctx),
   "labs/digital-twin/index.html": twinLab(facts, ctx),
   "index.html": home(content, ctx),
