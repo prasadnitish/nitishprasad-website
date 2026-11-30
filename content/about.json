@@ -35,7 +35,7 @@
       "heading": "What I build for my family and other builders",
       "body": [
         "I live on the Eastside in Bellevue with my family. Most weekends we’re exploring a trail or playground my kids spotted first.",
-        "Outside work, I build and operate software from scratch to stay sharp on modern AI architecture: SproutRoute (a multi-agent family trip planner with ~100 organic weekly users and an iOS app on TestFlight), SproutCrew (a signed macOS Rust + Tauri workspace for cross-provider AI agent review), and Sprout Math (a 100% offline K–5 math app)."
+        "Outside work, I build and operate software from scratch to stay sharp on modern AI architecture: SproutRoute (a multi-agent family trip planner with ~100 organic weekly users and an iOS app on TestFlight), SproutCrew (a signed macOS Rust + Tauri workspace where one model writes, another checks, and send-ready Word, PDF, PowerPoint, and Excel files come out), and Sprout Math (a 100% offline K–5 math app)."
       ],
       "link": {
         "label": "Explore independent products",

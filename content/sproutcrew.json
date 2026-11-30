@@ -4,8 +4,8 @@
   "title": "SproutCrew: an AI review board built with Rust and Tauri | Nitish Prasad",
   "description": "How SproutCrew was built: a Rust backend inside a Tauri Mac app, React UI, SQLite event journal, version-bound approvals, provider routing, and persistent project memory.",
   "name": "SproutCrew",
-  "heading": "SproutCrew — the review board for your AI agents",
-  "headline": "SproutCrew is a Mac workspace for people who write, research, and develop ideas. Bring a brief and your sources, give the crew your audience and voice, approve its plan, and review the work before exporting it.",
+  "heading": "SproutCrew — finished docs, decks, and spreadsheets",
+  "headline": "SproutCrew is a local Mac workspace where one model writes and another checks. Bring a brief and CSVs or docs, approve the exact plan and budget cap, review the second check, and export send-ready Word, PDF, PowerPoint, and live-formula Excel files.",
   "context": "Independent product · Technical case study",
   "technical": true,
   "styles": [
@@ -53,8 +53,29 @@
         "src": "assets/video/sproutcrew-2.2-trailer.mp4",
         "poster": "assets/video/sproutcrew-2.2-trailer.jpg",
         "aspect": "16/9",
-        "alt": "SproutCrew 2.2 trailer: the Board, an approved plan, the run and the review record",
-        "caption": "The 2.2 trailer, 33 seconds. Every screen is the real app, recorded from its preview with sample projects. The voice is generated with ElevenLabs."
+        "alt": "SproutCrew product trailer: the Board, an approved plan, the run and the review record",
+        "caption": "Product trailer, 33 seconds. Recorded from the app preview with sample projects."
+      },
+      {
+        "type": "image",
+        "src": "assets/gallery/crew-plan.webp",
+        "aspect": "16/10",
+        "alt": "SproutCrew 2.3.0 Board showing the hash-bound Approval Plan card with Claude writing, Mistral checking, and a $5.00 cap",
+        "caption": "The Board in SproutCrew 2.3.0 (Alabaster & Rose with the Approval Portal mark): editable steps, cross-provider models, $5 cap, and hash-bound approval before anything runs."
+      },
+      {
+        "type": "image",
+        "src": "assets/gallery/crew-findings.webp",
+        "aspect": "16/10",
+        "alt": "SproutCrew 2.3.0 Results & sharing view showing Second check Fix first verdict and Word and PDF deliverables",
+        "caption": "Second check verdict and local deliverables: claims checked against supplied sources before send-ready Word, PDF, PowerPoint, and Excel files are written."
+      },
+      {
+        "type": "image",
+        "src": "assets/gallery/crew-brief.webp",
+        "aspect": "16/10",
+        "alt": "SproutCrew 2.3.0 New project composer with brief and Launch or strategy plan deliverable selected",
+        "caption": "New project composer: describe the outcome, attach briefs or CSVs for local deterministic analysis, and choose from built-in deliverables."
       }
     ]
   },
@@ -274,7 +295,7 @@
     {
       "heading": "Local files without a conversion service",
       "body": [
-        "The writing workflow ends with files the person can keep and edit. Word generation uses docx-rs in Rust. PowerPoint generation uses PptxGenJS inside a fresh embedded QuickJS runtime; the same Rust application core owns direct exports, final-file caching and portable packages. Users do not need Node, Pandoc or a cloud document-conversion account.",
+        "The writing workflow ends with files the person can keep and edit. Word generation uses docx-rs in Rust, live-formula Excel workbooks use rust_xlsxwriter with deterministic local CSV analytics, and PowerPoint generation uses PptxGenJS inside a fresh embedded QuickJS runtime; the same Rust application core owns direct exports, final-file caching and portable packages. Users do not need Node, Pandoc or a cloud document-conversion account.",
         "Markdown becomes typed blocks and spans before rendering. The app passes JSON data to fixed JavaScript layout code; model output is never evaluated as code. The embedded runtime has no filesystem, process or network bindings, with explicit heap, stack, time and slide-count limits. Word and PowerPoint preserve editable text and tables. Typst remains the PDF engine, with client documents using the same parsed structure for tables, links and list numbering.",
         "The export path scans complete inputs before writing, refuses existing destinations and records file hashes and sizes in the package. Images remain labelled references rather than being fetched from a model-supplied URL or local path. Run reports retain a separate conservative Markdown/PDF renderer. These choices trade broad converter compatibility for a smaller, explicitly scoped local export surface."
       ],
