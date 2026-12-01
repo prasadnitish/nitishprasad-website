@@ -5,12 +5,12 @@ function capture(file, alt) {
 }
 
 function film(name, poster, label, captions = "") {
-  return `<video controls muted playsinline preload="none" poster="../assets/gallery/${poster}" aria-label="${esc(label)}"><source src="../assets/gallery/${name}" type="video/mp4">${captions ? `<track default kind="captions" srclang="en" label="English" src="../assets/gallery/${captions}">` : ""}</video>`;
+  return `<video controls playsinline preload="none" poster="../assets/${poster}" aria-label="${esc(label)}"><source src="../assets/${name}" type="video/mp4">${captions ? `<track default kind="captions" srclang="en" label="English" src="../assets/${captions}">` : ""}</video>`;
 }
 
 const productMedia = {
   SproutRoute: capture("editorial/route.webp", "SproutRoute’s Tokyo itinerary with the day’s stops mapped in order"),
-  SproutCrew: film("sproutcrew-writing-beta.mp4", "crew-film.webp", "SproutCrew writing beta walkthrough", "writing-beta.vtt"),
+  SproutCrew: film("video/sproutcrew-2.3-trailer.mp4", "video/sproutcrew-2.3-trailer.jpg", "SproutCrew 2.3.0 product trailer", "video/sproutcrew-2.3-trailer.vtt"),
   "Sprout Math": capture("gallery/math-map.webp", "Sprout Math’s quest map with available practice chapters"),
 };
 

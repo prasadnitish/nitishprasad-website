@@ -170,8 +170,8 @@
         "name": "SproutCrew",
         "context": "Free macOS public beta · 2.3.0 · Rust + Tauri + React",
         "body": "A signed Mac workspace where one model writes and another checks—with version-bound approvals, spend caps, local CSV analytics, built-in skills, and send-ready Word, PDF, PowerPoint, and live-formula Excel export.",
-        "metric": "1,052 tests",
-        "basis": "Rust core & application checks passing; runs on a key-free sample project, Claude/ChatGPT plans, or Keychain API keys.",
+        "metric": "1,203 tests",
+        "basis": "Rust core tests in the 2.3.0 build; runs on a key-free sample project, Claude/ChatGPT plans, or Keychain API keys.",
         "links": [
           {
             "label": "Read the technical case study",

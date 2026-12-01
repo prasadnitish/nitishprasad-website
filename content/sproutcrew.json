@@ -50,11 +50,12 @@
     "media": [
       {
         "type": "video",
-        "src": "assets/video/sproutcrew-2.2-trailer.mp4",
-        "poster": "assets/video/sproutcrew-2.2-trailer.jpg",
+        "src": "assets/video/sproutcrew-2.3-trailer.mp4",
+        "poster": "assets/video/sproutcrew-2.3-trailer.jpg",
         "aspect": "16/9",
-        "alt": "SproutCrew product trailer: the Board, an approved plan, the run and the review record",
-        "caption": "Product trailer, 33 seconds. Recorded from the app preview with sample projects."
+        "alt": "SproutCrew 2.3.0 product trailer: one model writes, a model from another company checks, the plan waits for approval, and the finished Word, PDF, PowerPoint and Excel files",
+        "caption": "Product trailer for SproutCrew 2.3.0, 33 seconds, with captions.",
+        "captions": "assets/video/sproutcrew-2.3-trailer.vtt"
       },
       {
         "type": "image",
@@ -84,14 +85,14 @@
       "heading": "From interview notes to a newsletter",
       "body": [
         "Consider a product manager who has customer interview notes and wants a 500-word newsletter for the team. The piece needs a clear point of view, the right voice, and claims that can be traced to the supplied notes.",
-        "SproutCrew keeps the brief, sources, plan, drafts, and checking passes together in one project. The crew is a set of writing and checking roles that the person can inspect and configure. The same workspace also supports proposals, research briefs from supplied sources, and brainstorming.",
+        "SproutCrew keeps the brief, sources, plan, drafts, and checking passes together in one project. The crew is a set of writing and checking roles that the person can inspect and configure. The same workspace also handles proposals, research briefs, decks, financial models and product specs; five built-in skills and six starter templates cover those formats. A bundled sample project shows a finished launch plan and its exports before any key or plan is connected.",
         "The aim is a finished piece the person can edit and review. Here is the user journey for this illustrative example; the engineering sections below explain the controls behind each step."
       ],
       "list": [
         "Bring the context: add the interview notes, describe the audience and length, and save voice preferences in shared project memory.",
         "Review the plan: see the outline, draft, edit, check, and final-revision steps, choose the models, then approve the work.",
         "Shape the result: read the draft and checking pass, ask questions, and rerun a step with feedback when it needs another pass.",
-        "Take the work with you: export the finished text in a supported format, such as Word or PDF, and make the final decision about sharing it."
+        "Take the work with you: export the finished piece as Word, PDF, PowerPoint or Excel, and make the final decision about sharing it."
       ],
       "details": {
         "summary": "Example brief",
@@ -106,7 +107,7 @@
       "body": [
         "Supporting this user journey means coordinating context, ownership, cost, and review across multiple steps. I designed the product and built it with AI-assisted engineering, keeping that coordination in a local Rust backend.",
         "The backend runs inside the desktop app. React and TypeScript render the interface; Tauri commands cross the native IPC boundary; a Rust application layer owns planning, dispatch, sources, artifacts, and approvals. The UI does not persist provider credentials or call inference APIs directly.",
-        "Cloudflare is the distribution layer: the product website runs on Pages and release files use R2. It is not a hosted inference backend. Requests leave the Mac over HTTPS to the selected provider. OpenRouter forwards inference to an upstream model provider."
+        "Cloudflare is the distribution layer: the product website runs on Pages and release files use R2. It is not a hosted inference backend. Requests leave the Mac over HTTPS to the selected provider. OpenRouter forwards inference to an upstream model provider. A plan step instead starts the person's own installed Claude Code or Codex on the Mac, which sends the request under their plan."
       ],
       "diagram": {
         "kind": "architecture",
@@ -144,22 +145,22 @@
         ],
         "services": [
           {
-            "title": "Inference APIs",
-            "body": "OpenRouter first; direct OpenAI and Anthropic alternatives. Selected context leaves the device."
+            "title": "Inference routes",
+            "body": "OpenRouter, direct OpenAI, Anthropic and xAI keys, any OpenAI-compatible endpoint, or the person's own Claude Code or Codex plan. Selected context leaves the device."
           },
           {
             "title": "Cloudflare Pages + R2",
             "body": "Website and versioned release delivery. Separate from project execution."
           }
         ],
-        "boundary": "Project storage is local. Inference is remote. There is no SproutCrew account or built-in cloud project sync.",
+        "boundary": "Project storage is local. Inference is remote. There is no SproutCrew account or built-in cloud project sync, and product analytics stay off unless the person opts in.",
         "caption": "Architecture and trust boundaries. UI actions enter Rust through Tauri IPC. The native backend manages local state and sends bounded requests to fixed provider endpoints; Cloudflare serves distribution assets separately."
       }
     },
     {
       "heading": "A workflow with explicit gates",
       "body": [
-        "Agents are roles in a plan, not separate cloud services. Each role has a route, model, effort setting, and step guide. The writing workflow is outline → draft → edit → check → final revision. A single connected provider can perform both writing and checking, but that is a second pass rather than independent verification; the app judges a second check independent only when a different company makes its model.",
+        "Agents are roles in a plan, not separate cloud services. Each role has a route, model, effort setting, and step guide. Before approving, the person can reorder steps and edit their titles, roles and guides on the Plan tab. The writing workflow is outline → draft → edit → check → final revision. A single connected provider can perform both writing and checking, but that is a second pass rather than independent verification; the app judges a second check independent only when a different company makes its model.",
         "Approval binds a canonical SHA-256 hash of the plan and execution scope: role/tool policy, source snapshots, selected capabilities, budgets, routing and request bounds. Material changes require fresh approval. The Rust core checks Allow / Ask / Deny for app-owned actions; reviewer roles remain read-only and shell stays denied. Provider output cannot grant authority. This is application-level enforcement, not an operating-system sandbox.",
         "A cross-project Decision inbox collects plans, action requests, findings, escalations, code diffs and failed steps. A native watcher updates its count and can request grouped, generic Mac alerts while the app is in the background. Clicking an alert opens the inbox; it cannot approve work. Permissions, Focus and screen-sharing settings still control actual OS delivery."
       ],
@@ -296,6 +297,7 @@
       "heading": "Local files without a conversion service",
       "body": [
         "The writing workflow ends with files the person can keep and edit. Word generation uses docx-rs in Rust, live-formula Excel workbooks use rust_xlsxwriter with deterministic local CSV analytics, and PowerPoint generation uses PptxGenJS inside a fresh embedded QuickJS runtime; the same Rust application core owns direct exports, final-file caching and portable packages. Users do not need Node, Pandoc or a cloud document-conversion account.",
+        "Charts come out native to each format: Word embeds charts drawn with resvg, PDFs use vector SVG charts, and PowerPoint and Excel get editable charts. Uploaded CSV and Excel files are profiled on the Mac, with exact row and column counts, sums, means, medians and grouped rollups, and that summary reaches the crew as data without any AI call.",
         "Markdown becomes typed blocks and spans before rendering. The app passes JSON data to fixed JavaScript layout code; model output is never evaluated as code. The embedded runtime has no filesystem, process or network bindings, with explicit heap, stack, time and slide-count limits. Word and PowerPoint preserve editable text and tables. Typst remains the PDF engine, with client documents using the same parsed structure for tables, links and list numbering.",
         "The export path scans complete inputs before writing, refuses existing destinations and records file hashes and sizes in the package. Images remain labelled references rather than being fetched from a model-supplied URL or local path. Run reports retain a separate conservative Markdown/PDF renderer. These choices trade broad converter compatibility for a smaller, explicitly scoped local export surface."
       ],
@@ -310,15 +312,16 @@
     {
       "heading": "What the release checks establish",
       "body": [
-        "The 8–9 November 2026 check run recorded 1,052 passing Rust tests and 66 passing UI tests, with two live-web tests intentionally ignored. Fixture checks include action-policy enforcement, failed-attempt report history, attention grouping and duplicate suppression. An earlier simulated-HTTP integration completed the five-step writing flow, edited memory, reopened the project, and exported the final Markdown. This is not a live-model quality benchmark. The 2.3.0 build ran 1,203 Rust tests and 231 interface tests, and a live check completed one step on each plan route: Codex wrote a draft and Claude Code reviewed it.",
+        "The 2.3.0 build ran 1,203 Rust tests and 231 interface tests, and a live check completed one step on each plan route: Codex wrote a draft and Claude Code reviewed it. The app and its installer were signed with a Developer ID, notarized and stapled, and start-up was checked on the build Mac. The installer is 38,236,960 bytes, runs on Apple Silicon only and bundles Typst. These are implementation checks, not a live-model quality benchmark.",
+        "For the first public beta, the 8–9 November 2026 check run recorded 1,052 passing Rust tests and 66 passing UI tests, with two live-web tests intentionally ignored. Fixture checks include action-policy enforcement, failed-attempt report history, attention grouping and duplicate suppression. An earlier simulated-HTTP integration completed the five-step writing flow, edited memory, reopened the project, and exported the final Markdown. This is not a live-model quality benchmark.",
         "The macOS 2.0.5 app and DMG, a universal build at the time, were signed, notarized and stapled, and passed signature and Gatekeeper checks. The exact quarantined installer copy was observed under App Translocation with its 8 November 11:48 PM build identity. Native preflight and retained connections/results passed. It generated Word, PDF and PowerPoint client files, a Markdown/PDF run report, a decision log and a 24-file package; all package hashes and sizes matched, with no missing or incomplete parts. This local QA used existing results and made no new model requests. The installer is 64,821,744 bytes, down from the preceding 131,192,807-byte candidate, and contains no Pandoc. Exact MPL dependency sources and signed-app notices are prepared locally. These checks do not establish fresh-user behavior.",
-        "The saved OpenRouter key worked. Dashboard upstream logs identified Google AI Studio 429s on both free-router attempts. A separately approved check then completed all five synthetic writing stages on GPT-4.1 Mini through OpenRouter/OpenAI, with $0.009346 reported. Successful generation records matched the app. The earlier failures remain visible, and the original configuration was restored without resetting history or retaining approval. Five same-model steps are a mechanics check, not independent review or a writing-quality benchmark: the final text was about 441 words against a 500-word brief, and used generic phrasing. On 9 November the owner reported delivery in Notification Center and confirmed that clicking the notification opened the Decision inbox. A desktop banner was not observed. A separate Apple Silicon/Chrome test, relayed by the owner, confirmed normal first opening, an empty project list with no saved API connections, passing non-API preflight checks and persistence after completing Create project. The unfinished setup form does not autosave. Finder displayed Replace on the first copy despite the fresh app-data state; the exact cause remains unknown, and read-only DMG inspection found the normal Applications shortcut. The 2.0.5 free public beta followed, with exact installer, notices and dependency-source downloads. Since 17 November 2026 the public download is 2.1.0, built for Apple Silicon only; Intel Macs are not supported. Live-model quality remains unverified."
+        "The saved OpenRouter key worked. Dashboard upstream logs identified Google AI Studio 429s on both free-router attempts. A separately approved check then completed all five synthetic writing stages on GPT-4.1 Mini through OpenRouter/OpenAI, with $0.009346 reported. Successful generation records matched the app. The earlier failures remain visible, and the original configuration was restored without resetting history or retaining approval. Five same-model steps are a mechanics check, not independent review or a writing-quality benchmark: the final text was about 441 words against a 500-word brief, and used generic phrasing. On 9 November the owner reported delivery in Notification Center and confirmed that clicking the notification opened the Decision inbox. A desktop banner was not observed. A separate Apple Silicon/Chrome test, relayed by the owner, confirmed normal first opening, an empty project list with no saved API connections, passing non-API preflight checks and persistence after completing Create project. The unfinished setup form does not autosave. Finder displayed Replace on the first copy despite the fresh app-data state; the exact cause remains unknown, and read-only DMG inspection found the normal Applications shortcut. The 2.0.5 free public beta followed, with exact installer, notices and dependency-source downloads. 2.1.0 moved to Apple Silicon only on 17 November 2026; Intel Macs are not supported. 2.3.0 has been the public download since 29 November 2026. Live-model quality remains unverified."
       ],
       "details": {
         "summary": "Engineering tradeoffs and next checks",
         "body": [
-          "A local backend avoids operating a central project-data service, but makes macOS packaging, native credential storage, and cross-architecture verification part of the product. API-first routing simplifies the public access model, while adding key setup and provider billing friction for users.",
-          "Explicit project notes are easier to inspect and correct than automatic global memory, but require the person to decide what persists. A second model pass adds scrutiny; using the same provider does not establish independence. Automatic web search and computer control are unavailable. Advanced code roles can stage worktree drafts for exact-diff review; dependency installs, generated shell commands and tests remain blocked without proven isolation."
+          "A local backend avoids operating a central project-data service, but makes macOS packaging, native credential storage, and cross-architecture verification part of the product. Offering API keys and personal plans side by side widens access, but each person still sets up a key or signs in to Claude Code or Codex themselves and checks each provider's terms. The sample project lets them look before doing either.",
+          "Explicit project notes are easier to inspect and correct than automatic global memory, but require the person to decide what persists. A second model pass adds scrutiny; using the same provider does not establish independence. Web research is an opt-in step that needs a paid model or a Claude plan that can search; computer control is unavailable. Advanced code roles can stage worktree drafts for exact-diff review; dependency installs, generated shell commands and tests remain blocked without proven isolation."
         ]
       }
     }

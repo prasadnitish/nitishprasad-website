@@ -292,7 +292,7 @@
     "id": "crew-workflow",
     "topic": "sproutcrew",
     "context": "Independent product: SproutCrew 2.3.0 signed macOS public beta (Rust, Tauri, React, SQLite) where one model writes and another checks—version-bound human approvals, $5 spend caps, local CSV analytics, Keychain API keys, and Word/PDF/PowerPoint/Excel export.",
-    "guardrail": "Free signed macOS public beta; automated release checks (1,052 Rust tests) are distinct from live-model quality benchmarks.",
+    "guardrail": "Free signed macOS public beta; automated release checks (1,203 Rust tests in the 2.3.0 build) are distinct from live-model quality benchmarks.",
     "questions": [
       "How does SproutCrew work?",
       "What is SproutCrew?",

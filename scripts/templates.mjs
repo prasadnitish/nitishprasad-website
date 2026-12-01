@@ -59,7 +59,7 @@ function media(item, ctx) {
   const [w, h] = item.aspect.split("/").map(Number);
   const portrait = w < h ? ' data-shape="portrait"' : "";
   const box = item.type === "video"
-    ? `<video controls preload="none" playsinline${ctx.exists(item.poster) ? ` poster="${esc(item.poster)}"` : ""} aria-label="${esc(item.alt)}"><source src="${esc(item.src)}" type="video/mp4"></video>`
+    ? `<video controls preload="none" playsinline${ctx.exists(item.poster) ? ` poster="${esc(item.poster)}"` : ""} aria-label="${esc(item.alt)}"><source src="${esc(item.src)}" type="video/mp4">${ctx.exists(item.captions) ? `<track default kind="captions" srclang="en" label="English" src="${esc(item.captions)}">` : ""}</video>`
     : `<img src="${esc(item.src)}" alt="${esc(item.alt)}" loading="lazy" decoding="async"${item.position ? ` style="object-position:${esc(item.position)}"` : ""}>`;
   const caption = item.caption ? `<figcaption>${esc(item.caption)}</figcaption>` : "";
   return `<figure class="media-fig plane-wrap"${portrait}><div class="media plane" data-p="plane" style="--ar:${esc(item.aspect)}">${box}</div>${caption}</figure>`;
